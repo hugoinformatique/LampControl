@@ -1,0 +1,12 @@
+# Le .gitignore racine exclut src/, package.json, tsconfig.json (restes Electron) :
+# le site Astro en a besoin.
+!src/
+!package.json
+!package-lock.json
+!tsconfig.json
+!*.log.md
+
+node_modules/
+dist/
+.astro/
+.lighthouse/
