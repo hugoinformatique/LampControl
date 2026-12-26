@@ -32,11 +32,16 @@ final class HomeAssistantTokenTests: XCTestCase {
         return state
     }
 
-    /// Authorization headers received by an address.
-    private func tokens(sentTo address: String) -> [String?] {
-        StubServer.requests
-            .filter { HomeAssistantURL.origin(of: $0.url) == HomeAssistantURL.origin(of: URL(string: address)) }
-            .map { $0.value(forHTTPHeaderField: "Authorization") }
+    private func requests(sentTo address: String) -> [URLRequest] {
+        StubServer.requests.filter { HomeAssistantURL.origin(of: $0.url) == HomeAssistantURL.origin(of: URL(string: address)) }
+    }
+
+    /// Authorization headers received by an address. The WebSocket handshake has none:
+    /// the token follows only when the server asks for it.
+    private func tokens(sentTo address: String) -> [String] {
+        requests(sentTo: address)
+            .filter { $0.url?.path != "/api/websocket" }
+            .map { $0.value(forHTTPHeaderField: "Authorization") ?? "none: \($0)" }
     }
 
     func testNewAddressWithoutTokenErasesTheSavedOneAndAsksAgain() async throws {
@@ -47,7 +52,7 @@ final class HomeAssistantTokenTests: XCTestCase {
 
             await state.connectHomeAssistant(address: address, token: " ")
 
-            XCTAssertEqual(tokens(sentTo: address), [], "nothing may be sent to \(address)")
+            XCTAssertEqual(requests(sentTo: address), [], "nothing may be sent to \(address)")
             XCTAssertTrue(secrets.secrets.isEmpty, "token erased from the Keychain")
             XCTAssertFalse(state.hasHomeAssistantToken)
             XCTAssertEqual(state.errorMessage, HomeAssistantError.missingToken.localizedDescription)
@@ -68,9 +73,7 @@ final class HomeAssistantTokenTests: XCTestCase {
             isUp = true
             await state.connectHomeAssistant(address: address, token: "new")
             XCTAssertTrue(state.hasHomeAssistantToken, state.message)
-            let sent = tokens(sentTo: address)
-            XCTAssertGreaterThanOrEqual(sent.count, 2)
-            XCTAssertTrue(sent.allSatisfy { $0 == "Bearer new" }, "\(sent)")
+            XCTAssertEqual(Set(tokens(sentTo: address)), ["Bearer new"])
             XCTAssertEqual(try state.homeAssistantSettingsStore.token(for: XCTUnwrap(URL(string: address))), "new")
         }
     }
@@ -85,7 +88,7 @@ final class HomeAssistantTokenTests: XCTestCase {
 
         XCTAssertTrue(state.hasHomeAssistantToken, state.message)
         XCTAssertFalse(secrets.secrets.isEmpty)
-        XCTAssertTrue(tokens(sentTo: home).allSatisfy { $0 == "Bearer old" })
+        XCTAssertEqual(Set(tokens(sentTo: home)), ["Bearer old"])
     }
 
     /// The address is in a plain file: editing it must not redirect the token at next launch.
