@@ -28,9 +28,9 @@ token Polar ne doit être ajouté dans l'app ni dans le dépôt.
 Sandbox et production sont deux environnements séparés : les identifiants
 changent tous au passage en production.
 
-`scripts/build_app.sh` refuse de construire si `Info.plist` pointe vers le
-sandbox (sinon Premium se débloque avec la carte de test 4242). Pour un build de
-test : `ALLOW_SANDBOX_LICENSES=1 scripts/build_app.sh`.
+`Info.plist` pointe vers la production. Pour un build de test branché sur le
+sandbox : `POLAR_ENV=sandbox scripts/build_app.sh` (achat avec la carte 4242).
+Ne jamais publier ce build : Premium s'y débloque gratuitement.
 
 ## Parcours utilisateur
 

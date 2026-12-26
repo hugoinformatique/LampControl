@@ -45,12 +45,12 @@
   <key>SUAllowsAutomaticUpdates</key>
   <true/>
   <key>LCPolarAPIBase</key>
-  <string>https://sandbox-api.polar.sh</string>
+  <string>https://api.polar.sh</string>
   <key>LCPolarOrganizationID</key>
-  <string>d581cbb1-10ea-450f-b480-8a4e53973ff0</string>
+  <string>2eb66fef-8b75-4950-b410-d067e9f09853</string>
   <key>LCPolarBenefitID</key>
-  <string>74f585ff-06b4-4522-a45f-87bdff2e1594</string>
+  <string>1622751a-adb0-481b-b303-76f4496ebe35</string>
   <key>LCLicenseCheckoutURL</key>
-  <string>https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_D7xBcf2IH323vdJMXP91b6H9gENK4xrJrcGw5491fG4/redirect</string>
+  <string>https://buy.polar.sh/polar_cl_noD3PCwR1KwI1IjUMjaVs1jwcJC5NiqlcEla42IKkh3</string>
 </dict>
 </plist>
