@@ -1,7 +1,7 @@
 # Rapport : site lampcontrol.app
 
 Fait le 26 décembre 2026 sur la branche `feat/landing-astro`. Rien n'est fusionné ni déployé.
-PR en brouillon : LIEN_PR
+PR en brouillon : https://github.com/hugoinformatique/LampControl/pull/15
 
 ## À traiter en premier
 
