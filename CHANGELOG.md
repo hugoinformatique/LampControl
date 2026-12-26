@@ -8,6 +8,21 @@ All notable changes to LampControl are documented here. The format follows
 
 ### Planned
 
+## [1.4.0] - 2026-12-26
+
+### Changed
+
+- **LampControl Premium is now sold through Polar** (Merchant of Record) instead
+  of Lemon Squeezy. One-time purchase, 5.99 EUR, lifetime license. The license
+  key arrives by email and activates in Settings > Premium, on up to 3 Macs.
+- Landing purchase links point to the new Polar checkout.
+
+### Fixed
+
+- Premium was unlocked for free by default during Early Access. Early Access is
+  over: existing beta installs fall back to the free plan.
+- The purchase button could try to activate an empty license key.
+
 ## [1.3.3] - 2026-05-14
 
 ### Fixed
