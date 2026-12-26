@@ -13,3 +13,7 @@ Recherches faites avant le premier écran, avec des requêtes génériques, sans
 Ce que la direction en garde : l'interface réelle visible dès le premier écran, de grands titres sur peu d'éléments, la couleur qui vient du contenu et non de la charte. Le mur éclairé, les faisceaux calculés et la démonstration jouable sont propres à ce site.
 
 Le carnet des sites déjà livrés a été relu pour éviter de reprendre une direction existante.
+
+## Mise à jour pour la 2.0
+
+La section « maison », la roadmap et les mentions légales reprennent les composants existants (mur, faisceaux, fiches, grandes listes). Aucune nouvelle recherche de références n'a été faite.

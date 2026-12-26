@@ -14,7 +14,7 @@ const url = page && abs(ROUTES[page][lang]);
 const og = `${SITE}/og-${lang}.png`;
 const links = [
   { href: `${ROUTES.home[lang]}#${t.nav.brands.toLowerCase()}`, label: t.nav.brands },
-  ...(['pricing', 'faq', 'changelog', 'support'] as const).map((k) => ({ href: ROUTES[k][lang], label: t.nav[k], key: k as PageKey })),
+  ...(['pricing', 'faq', 'changelog', 'roadmap', 'support'] as const).map((k) => ({ href: ROUTES[k][lang], label: t.nav[k], key: k as PageKey })),
 ];
 const langHref = (l: Lang) => ROUTES[page ?? 'home'][l];
 ---
@@ -67,7 +67,6 @@ const langHref = (l: Lang) => ROUTES[page ?? 'home'][l];
           <summary>{t.nav.menu}</summary>
           <div>
             {links.map((l) => <a href={l.href}>{l.label}</a>)}
-            <a href={ROUTES.soon[lang]}>{t.nav.soon}</a>
             <p>{LANGS.map((l) => <a href={langHref(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{CONTENT[l].langName}</a>)}</p>
           </div>
         </details>
@@ -78,7 +77,7 @@ const langHref = (l: Lang) => ROUTES[page ?? 'home'][l];
       <div class="cols">
         <ul>{BRANDS.map((b) => <li><a href={ROUTES[b][lang]}>{BRAND_NAME[b]}</a></li>)}</ul>
         <ul>
-          {(['pricing', 'faq', 'support', 'changelog', 'soon', 'privacy'] as const).map((k) => <li><a href={ROUTES[k][lang]}>{t.nav[k]}</a></li>)}
+          {(['pricing', 'faq', 'support', 'changelog', 'roadmap', 'privacy', 'legal'] as const).map((k) => <li><a href={ROUTES[k][lang]}>{t.nav[k]}</a></li>)}
         </ul>
         <ul>
           <li><a href={`mailto:${SUPPORT}`}>{SUPPORT}</a></li>

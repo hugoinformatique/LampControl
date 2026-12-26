@@ -6,8 +6,9 @@ import Pricing from '../views/Pricing.astro';
 import Faq from '../views/Faq.astro';
 import Support from '../views/Support.astro';
 import Changelog from '../views/Changelog.astro';
-import Soon from '../views/Soon.astro';
+import Roadmap from '../views/Roadmap.astro';
 import Privacy from '../views/Privacy.astro';
+import Legal from '../views/Legal.astro';
 
 export function getStaticPaths() {
   return PAGE_KEYS.flatMap((key) => LANGS.map((lang) => ({
@@ -17,7 +18,7 @@ export function getStaticPaths() {
 }
 interface Props { key: PageKey; lang: Lang }
 const { key, lang } = Astro.props;
-const views = { home: Home, pricing: Pricing, faq: Faq, support: Support, changelog: Changelog, soon: Soon, privacy: Privacy };
+const views = { home: Home, pricing: Pricing, faq: Faq, support: Support, changelog: Changelog, roadmap: Roadmap, privacy: Privacy, legal: Legal };
 const View = isBrand(key) ? null : views[key];
 ---
 {isBrand(key) ? <Brand lang={lang} brand={key} /> : View && <View lang={lang} />}

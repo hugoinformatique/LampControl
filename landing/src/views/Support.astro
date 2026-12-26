@@ -21,6 +21,11 @@ const s = t.support;
     <p class="term">{s.install.terminal}</p>
     <pre tabindex="0"><code>{TERMINAL}</code></pre>
   </section>
+  <section class="section wrap" id="connect">
+    <h2>{s.connect.h2}</h2>
+    <ol class="steps">{s.connect.steps.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    <dl class="rows notes">{s.connect.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+  </section>
   {[s.issues, s.licence].map((b) => (
     <section class="section wrap split">
       <h2>{b.h2}</h2>
@@ -40,6 +45,7 @@ const s = t.support;
 <style>
   .head { margin-top: 1.75rem; }
   .steps { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .notes { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .term { margin: 3.5rem 0 .75rem; }
   pre { padding: 1.25rem; border-radius: .75rem; background: var(--deep); font: 400 .875rem/1.6 ui-monospace, 'SF Mono', Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
   .list { list-style: disc; padding-left: 1.2em; margin: 1rem 0 2rem; }

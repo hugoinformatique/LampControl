@@ -12,12 +12,13 @@ export function GET() {
 
 - Platform: macOS 13 or later, Mac only
 - Current version: ${VERSION}
-- Price: free with up to 2 lights; Premium is a one-time EUR 5.99 lifetime licence (3 Macs), sold by Polar
+- Price: free with up to 2 lights and 3 Home Assistant entities; Premium is a one-time EUR 5.99 lifetime licence (3 Macs), sold by Polar
 - App languages: English, French, Spanish
 - Source code: open, MIT licence
-- Local network, no Internet needed for control: ${BRANDS.filter((b) => LOCAL[b]).map((b) => BRAND_NAME[b]).join(', ')}
+- Local network, no Internet needed for control: ${[...BRANDS.filter((b) => LOCAL[b]).map((b) => BRAND_NAME[b]), ...t.home.brands.direct.map((d) => d.name)].join(', ')}
 - Through the maker's cloud: ${BRANDS.filter((b) => !LOCAL[b]).map((b) => BRAND_NAME[b]).join(', ')}
-- Not available yet: Home Assistant, air conditioners, robot vacuums (planned, no date announced)
+- Through Home Assistant: lights, plugs, climate, covers, vacuums, fans, scenes and scripts
+- Not available, under study, no date and no promise: ${t.roadmap.study.items.map((i) => i.name).join(', ')}
 
 ## Main pages
 
@@ -26,7 +27,7 @@ export function GET() {
 - [FAQ](${abs(ROUTES.faq.en)}): ${t.faq.description}
 - [Support](${abs(ROUTES.support.en)}): ${t.support.description}
 - [What's new](${abs(ROUTES.changelog.en)}): ${t.changelog.description}
-- [Coming soon](${abs(ROUTES.soon.en)}): ${t.soon.description}
+- [Roadmap](${abs(ROUTES.roadmap.en)}): ${t.roadmap.description}
 - [Privacy](${abs(ROUTES.privacy.en)}): ${t.privacy.description}
 
 ## Supported brands

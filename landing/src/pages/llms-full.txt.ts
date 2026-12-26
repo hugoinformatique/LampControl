@@ -2,9 +2,10 @@ import { CONTENT } from '../content/index.ts';
 import { BRANDS, ROUTES, abs } from '../lib/routes.ts';
 import { BRAND_NAME, KEYFRAMES, LOCAL, WHITE_RANGE } from '../lib/light.ts';
 import { CHECKOUT, DOWNLOAD, REPO, SUPPORT, VERSION } from '../lib/site.ts';
-import type { QA, Row } from '../content/types.ts';
+import type { QA, Row, Topic } from '../content/types.ts';
 
 const rows = (r: Row[]) => r.map((x) => `- ${x.label}: ${x.value}`).join('\n');
+const topics = (x: Topic[]) => x.map((i) => `- ${i.name}: ${i.text}`).join('\n');
 const steps = (s: { title: string; text: string }[]) => s.map((x, i) => `${i + 1}. ${x.title}. ${x.text}`).join('\n');
 const qa = (q: QA[], h: string) => q.map((x) => `${h} ${x.q}\n\n${x.a}`).join('\n\n');
 
@@ -32,6 +33,12 @@ ${rows(p.details.rows)}
 ## Features
 
 ${t.home.brands.text} ${t.home.brands.oem}
+
+### Home devices
+
+${t.home.house.text} ${t.home.house.plan}
+
+${rows(t.home.house.rows)}
 
 ### Keyboard shortcuts
 
@@ -71,6 +78,12 @@ ${qa(c.faq, '####')}`;
 ${steps(t.support.install.steps)}
 - Download: ${DOWNLOAD}
 
+## ${t.support.connect.h2}
+
+${steps(t.support.connect.steps)}
+
+${rows(t.support.connect.rows)}
+
 ## Troubleshooting
 
 ${rows([...t.support.issues.rows, ...t.support.licence.rows])}
@@ -79,9 +92,19 @@ ${rows([...t.support.issues.rows, ...t.support.licence.rows])}
 
 ${qa(t.faq.items, '###')}
 
-## Coming soon
+## Roadmap
 
-${t.soon.answer}
+${t.roadmap.answer}
+
+### ${t.roadmap.done.h2}
+
+${topics(t.roadmap.done.items)}
+
+### ${t.roadmap.study.h2}
+
+${t.roadmap.study.text}
+
+${topics(t.roadmap.study.items)}
 
 ## Release notes
 

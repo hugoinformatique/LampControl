@@ -13,15 +13,17 @@ import Keys from '../components/Keys.astro';
 import Day from '../components/Day.astro';
 import Offers from '../components/Offers.astro';
 import Faq from '../components/Faq.astro';
+import Topics from '../components/Topics.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = CONTENT[lang];
 const h = t.home;
 const lamps = BRANDS.map((b) => ({ c: DEMO_LAMPS[b].c, b: DEMO_LAMPS[b].b / 100 }));
+const connect = `${ROUTES.support[lang]}#connect`;
 const groups = [
-  { title: h.brands.local, text: h.brands.localText, items: BRANDS.filter((b) => LOCAL[b]) },
-  { title: h.brands.cloud, text: h.brands.cloudText, items: BRANDS.filter((b) => !LOCAL[b]) },
+  { title: h.brands.local, text: h.brands.localText, items: BRANDS.filter((b) => LOCAL[b]), direct: h.brands.direct },
+  { title: h.brands.cloud, text: h.brands.cloudText, items: BRANDS.filter((b) => !LOCAL[b]), direct: [] },
 ];
 ---
 <Base lang={lang} page="home" meta={h} graph={[organization(t), softwareApplication(t, lang)]}>
@@ -52,11 +54,23 @@ const groups = [
             {g.items.map((b) => (
               <li><a href={ROUTES[b][lang]} style={`--c:${DEMO_LAMPS[b].c}`}><span class="big">{BRAND_NAME[b]}</span><span class="needs">{t.brands[b].needs}</span></a></li>
             ))}
+            {g.direct.map((d) => (
+              <li><a href={connect} style={`--c:${css(kelvin(4000))}`}><span class="big">{d.name}</span><span class="needs">{d.needs}</span></a></li>
+            ))}
           </ul>
         </div>
       ))}
     </div>
-    <p class="after">{h.brands.oem} <a href={ROUTES.soon[lang]}>{h.brands.soon}</a>.</p>
+    <p class="after">{h.brands.oem}</p>
+  </section>
+
+  <section class="section wrap split">
+    <div class="house"><h2>{h.house.h2}</h2><p class="lead">{h.house.text}</p></div>
+    <div>
+      <dl class="rows">{h.house.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+      <p class="after">{h.house.plan}</p>
+      <a class="link more" href={connect}>{h.house.link}</a>
+    </div>
   </section>
 
   <section class="section wrap">
@@ -83,6 +97,11 @@ const groups = [
     <blockquote>{h.quote.text}</blockquote>
     <figcaption class="mute">{h.quote.by}</figcaption>
   </figure>
+
+  <section class="section wrap">
+    <div class="split intro"><h2>{h.roadmap.h2}</h2><div class="lead"><p>{h.roadmap.text}</p><a class="link more" href={ROUTES.roadmap[lang]}>{h.roadmap.link}</a></div></div>
+    <Topics t={t} />
+  </section>
 
   <section class="section wrap split">
     <h2>{h.faq.h2}</h2>
@@ -128,6 +147,7 @@ const groups = [
   @media (hover: hover) { .nets li a:hover { background-size: 100% 3px; } .nets li a:hover .needs { color: var(--ink); } }
   .nets li a:focus-visible { background-size: 100% 3px; }
   .after { margin-top: 2rem; max-width: 46em; }
+  .house .lead { margin-top: 1.5rem; }
   .try { margin-top: 1rem; font-weight: 600; }
   blockquote { font: 500 clamp(1.625rem, 3.5vw, 3.25rem)/1.14 var(--display); letter-spacing: -.028em; max-width: 24em; text-wrap: pretty; }
   figcaption { margin-top: 1.5rem; }

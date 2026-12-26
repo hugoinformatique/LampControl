@@ -7,7 +7,7 @@ export const BRANDS = ['hue', 'lifx', 'nanoleaf', 'govee', 'wiz', 'yeelight', 't
 export type BrandKey = (typeof BRANDS)[number];
 
 export type PageKey =
-  | 'home' | 'pricing' | 'faq' | 'support' | 'changelog' | 'soon' | 'privacy' | BrandKey;
+  | 'home' | 'pricing' | 'faq' | 'support' | 'changelog' | 'roadmap' | 'privacy' | 'legal' | BrandKey;
 
 const brandSlug: Record<BrandKey, string> = {
   hue: 'philips-hue', lifx: 'lifx', nanoleaf: 'nanoleaf', govee: 'govee',
@@ -33,8 +33,9 @@ export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   faq: { fr: '/faq/', en: '/en/faq/', es: '/es/preguntas-frecuentes/' },
   support: { fr: '/support/', en: '/en/support/', es: '/es/soporte/' },
   changelog: { fr: '/changelog/', en: '/en/changelog/', es: '/es/changelog/' },
-  soon: { fr: '/bientot/', en: '/en/coming-soon/', es: '/es/proximamente/' },
+  roadmap: { fr: '/roadmap/', en: '/en/roadmap/', es: '/es/hoja-de-ruta/' },
   privacy: { fr: '/confidentialite/', en: '/en/privacy/', es: '/es/privacidad/' },
+  legal: { fr: '/mentions-legales/', en: '/en/legal-notice/', es: '/es/aviso-legal/' },
 };
 
 export const PAGE_KEYS = Object.keys(ROUTES) as PageKey[];

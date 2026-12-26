@@ -39,8 +39,8 @@ const byPath = new Map(pages.map((p) => [p.path, p]));
 const each = (fn) => { for (const p of pages) fn(p); };
 const node = (p, type) => p.graph.find((n) => n['@type'] === type);
 
-test('14 pages dans chacune des 3 langues', () => {
-  for (const lang of ['fr', 'en', 'es']) assert.equal(pages.filter((p) => p.lang === lang).length, 14, lang);
+test('15 pages dans chacune des 3 langues', () => {
+  for (const lang of ['fr', 'en', 'es']) assert.equal(pages.filter((p) => p.lang === lang).length, 15, lang);
 });
 
 test('la version affichée est celle de l’app', () => {
@@ -118,7 +118,7 @@ test('JSON-LD : chaque question balisée est lisible dans la page', () => {
   }
 });
 
-test('sitemap : les 42 pages, rien d’autre', () => {
+test('sitemap : les 45 pages, rien d’autre', () => {
   const locs = [...read('sitemap-0.xml').matchAll(/<loc>([^<]+)</g)].map((m) => m[1]);
   assert.deepEqual(locs.sort(), pages.map((p) => SITE + p.path).sort());
   assert.match(read('robots.txt'), /Sitemap: https:\/\/lampcontrol\.app\/sitemap-index\.xml/);
@@ -136,6 +136,29 @@ test('images Open Graph présentes, en PNG 1200 × 630', () => each((p) => {
   assert.equal(buf.toString('latin1', 1, 4), 'PNG');
   assert.deepEqual([buf.readUInt32BE(16), buf.readUInt32BE(20)], [1200, 630]);
 }));
+
+test('roadmap : ce qui est à l’étude n’a ni date ni promesse de sortie', () => {
+  const version = readFileSync(join(root, '../Info.plist'), 'utf8').match(/CFBundleShortVersionString<\/key>\s*<string>([^<]+)/)[1];
+  for (const path of ['/roadmap/', '/en/roadmap/', '/es/hoja-de-ruta/']) {
+    const main = byPath.get(path).html.match(/<main\b.*?<\/main>/s)[0];
+    const text = decode(main.replace(/<[^>]+>/g, ' '));
+    for (const name of ['Home Assistant', 'Shelly', 'Elgato', 'Matter', 'HomeKit']) assert.ok(text.includes(name), `${path} sans ${name}`);
+    // Aucune année ni trimestre, et aucune version au-delà de celle de l'app.
+    assert.doesNotMatch(text, /\b20\d\d\b|\b[QT][1-4]\b|<time/, path);
+    for (const [v] of text.matchAll(/\b\d+\.\d+\b/g)) assert.ok(version.startsWith(v), `${path} annonce la version ${v}`);
+  }
+});
+
+test('mentions légales : chaque valeur absente est marquée, à l’identique dans les 3 langues', (t) => {
+  const site = readFileSync(join(root, 'src/lib/site.ts'), 'utf8');
+  const missing = site.match(/export const LEGAL[\s\S]*?\n};/)[0].split('= {')[1].match(/\bnull\b/g)?.length ?? 0;
+  for (const [path, todo] of [['/mentions-legales/', 'À compléter'], ['/en/legal-notice/', 'To be completed'], ['/es/aviso-legal/', 'Por completar']]) {
+    const marks = [...byPath.get(path).html.matchAll(/<mark\b[^>]*>([^<]*)<\/mark>/g)].map((m) => m[1]);
+    assert.deepEqual(marks, Array(missing).fill(todo), path);
+  }
+  each((p) => assert.ok(p.hrefs.some((h) => /mentions-legales|legal-notice|aviso-legal/.test(h)), `${p.path} sans lien vers les mentions légales`));
+  if (missing) t.diagnostic(`${missing} mentions légales à compléter dans src/lib/site.ts avant la mise en ligne`);
+});
 
 test('textes : ni ancien vendeur, ni ancien prix, ni tiret long', () => each((p) => {
   assert.doesNotMatch(p.text, /Lemon ?Squeezy|\b10 ?€|€ ?10\b|9,99|9\.99/, p.path);

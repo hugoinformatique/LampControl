@@ -46,6 +46,7 @@ const cell = (v: string | boolean) => (v === true ? p.yes : v === false ? p.no :
   tbody th { font-weight: 400; }
   thead th { border: 0; font: 500 1.375rem/1.1 var(--display); }
   td, thead th:not(:first-child) { width: 20%; }
+  th:last-child, td:last-child { padding-right: 0; }
   td { font-weight: 600; }
   .no { font-weight: 400; color: var(--mute); }
   @media (max-width: 40rem) { th, td { padding-right: .75rem; } thead th { font-size: 1.125rem; } }

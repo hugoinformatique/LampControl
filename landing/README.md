@@ -21,6 +21,8 @@ Node 22.12 ou plus récent.
 
 - **Textes** : `src/content/fr.ts`, `en.ts`, `es.ts`. Même structure dans les trois langues, contrôlée par `types.ts`. Les espaces insécables sont ajoutées au build.
 - **Prix, liens d'achat et de téléchargement, version** : `src/lib/site.ts`.
+- **Mentions légales** : `LEGAL` dans `src/lib/site.ts`, une seule fois pour les trois langues. Une valeur `null` s'affiche « À compléter ».
+- **Roadmap** : `roadmap` dans les trois fichiers de textes. `done` pour ce qui est publié, `study` pour ce qui est à l'étude, sans date ni version future (`npm test` le contrôle).
 - **Adresses des pages** : `src/lib/routes.ts`. Menu, `hreflang`, sitemap et `llms.txt` en découlent.
 - **Couleurs, typographie, faisceaux** : `src/styles/global.css`. Principes dans [DESIGN-BRIEF.md](DESIGN-BRIEF.md).
 - **Données structurées** : `src/lib/jsonld.ts`.
@@ -30,7 +32,7 @@ Node 22.12 ou plus récent.
 
 1. Mettre `VERSION` à jour dans `src/lib/site.ts`. `npm test` échoue tant qu'elle diffère de `Info.plist`.
 2. Ajouter l'entrée en tête du changelog dans les trois fichiers de `src/content/`.
-3. Relire les lignes qui citent une version, par exemple « Jusqu'à la version 1.4.0 » (pages Nanoleaf et WiZ, support).
+3. Relire les lignes qui citent une version, par exemple « Dans la version 2.0.0 » (accueil, tarif, support) : `grep -rn "2\.0\.0" src/content`.
 
 ## Mise en ligne
 

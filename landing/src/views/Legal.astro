@@ -1,0 +1,36 @@
+---
+import { CONTENT } from '../content/index.ts';
+import { ROUTES, type Lang } from '../lib/routes.ts';
+import { LEGAL } from '../lib/site.ts';
+import { breadcrumb, organization } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const l = t.legal;
+const rows = (labels: Record<string, string>, values: Record<string, string | null>) =>
+  Object.entries(values).map(([key, value]) => ({ label: labels[key], value }));
+const blocks = [
+  { h2: l.publisher.h2, rows: rows(l.publisher, LEGAL.publisher) },
+  { h2: l.host.h2, rows: rows(l.host, LEGAL.host) },
+];
+---
+<Base lang={lang} page="legal" meta={l} graph={[organization(t), breadcrumb(t, lang, 'legal', t.nav.legal)]}>
+  <PageHead t={t} lang={lang} h1={l.h1} answer={l.answer} crumb={t.nav.legal} />
+  {blocks.map((b) => (
+    <section class="section wrap split">
+      <h2>{b.h2}</h2>
+      <dl class="rows">{b.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value ?? <mark>{l.todo}</mark>}</dd></div>)}</dl>
+    </section>
+  ))}
+  {l.sections.map((s) => <section class="section wrap split"><h2>{s.h2}</h2><p>{s.text}</p></section>)}
+  <p class="wrap privacy"><a class="link" href={ROUTES.privacy[lang]}>{l.data}</a></p>
+</Base>
+
+<style>
+  .section { padding-top: clamp(3.5rem, 7vw, 6rem); }
+  mark { padding: .125rem .5rem; border-radius: .375rem; background: var(--lit); color: var(--on-lit); font-weight: 600; }
+  .privacy { margin-top: 4rem; }
+</style>

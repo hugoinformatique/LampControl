@@ -9,8 +9,9 @@ All notable changes to LampControl are documented here. The format follows
 ### Changed
 
 - The landing page is now a static Astro site in `landing/`: home, one page per
-  brand, pricing, FAQ, support, changelog, coming soon and privacy, in French,
-  English and Spanish. Not deployed yet.
+  brand, pricing, FAQ, support, changelog, roadmap, privacy and legal notice, in
+  French, English and Spanish. It describes version 2.0. Not deployed yet: the legal
+  notice still has fields to complete.
 
 ## [2.0.0] - Unreleased
 

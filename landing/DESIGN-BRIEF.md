@@ -3,7 +3,7 @@
 ## Brief
 
 - **Cible** : une personne sur Mac qui a des lampes connectées de plusieurs marques et change d'app ou sort son téléphone pour les régler.
-- **Promesse** : toutes les lampes dans la barre de menu, deux gratuitement.
+- **Promesse** : les lampes et la maison dans la barre de menu, deux lampes gratuitement.
 - **Action** : télécharger. Achat de Premium en second.
 - **Sources des textes** : README, `docs/`, `CHANGELOG.md`, ancienne page `landing/index.html` et code Swift de l'app. Une donnée absente du dépôt n'apparaît pas sur le site.
 
@@ -13,6 +13,7 @@ Un mur de plâtre éclairé par des spots. Chaque lampe est un faisceau, la page
 
 - **Accueil** : sept faisceaux pour sept marques. La fenêtre de l'app est jouable, ses interrupteurs et curseurs règlent les faisceaux. Les raccourcis ⌥0 à ⌥4 fonctionnent vraiment sur la page.
 - **Pages de marque** : cinq faisceaux étalés sur la plage de blancs que l'app pilote pour cette marque, ou cinq couleurs quand elle dépend du modèle.
+- **Roadmap** : un faisceau par sujet, allumé s'il est publié, en veille s'il est à l'étude. Même code sur l'accueil : trait ambré ou trait éteint.
 - **Tarif** : deux lampes allumées sur sept, puis les sept.
 - **Journée** : la courbe d'éclairage adaptatif de l'app, ouverte sur l'heure du visiteur.
 - **Page introuvable** : le mur éteint.
