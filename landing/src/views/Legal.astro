@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const t = CONTENT[lang];
 const l = t.legal;
 const rows = (labels: Record<string, string>, values: Record<string, string | null>) =>
-  Object.entries(values).map(([key, value]) => ({ label: labels[key], value }));
+  Object.entries(values).map(([key, value]) => ({ label: labels[key], value })).filter((r) => r.value !== null);
 const blocks = [
   { h2: l.publisher.h2, rows: rows(l.publisher, LEGAL.publisher) },
   { h2: l.host.h2, rows: rows(l.host, LEGAL.host) },
