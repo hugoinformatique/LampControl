@@ -6,25 +6,13 @@ final class AutomationScheduler {
 
     private var timer: Timer?
     private var automations: [Automation] = []
+    private var lastFired: [UUID: Date] = [:]
     private let calendar = Calendar.current
 
+    var isRunning: Bool { timer != nil }
+
     func start(with automations: [Automation]) {
-        self.automations = automations
-        stop()
-        guard automations.contains(where: \.isEnabled) else { return }
-
-        // Align to next minute boundary for accuracy
-        let now = Date()
-        let nextMinute = calendar.nextDate(after: now, matching: DateComponents(second: 0), matchingPolicy: .nextTime) ?? now.addingTimeInterval(60)
-        let delay = nextMinute.timeIntervalSinceNow
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + max(0, delay)) { [weak self] in
-            guard let self else { return }
-            self.tick()
-            self.timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
-                self?.tick()
-            }
-        }
+        update(automations: automations)
     }
 
     func stop() {
@@ -35,22 +23,36 @@ final class AutomationScheduler {
     func update(automations: [Automation]) {
         self.automations = automations
         if automations.contains(where: \.isEnabled) {
-            if timer == nil { start(with: automations) }
+            if timer == nil { scheduleNextMinute() }
         } else {
             stop()
         }
     }
 
-    private func tick() {
-        let now = Date()
-        let minuteOfNow = calendar.dateComponents([.hour, .minute], from: now)
-        for automation in automations where automation.isEnabled {
-            // Avoid double-fire within same minute
-            if let last = automation.lastFiredDate,
+    /// Runs what is due at `now`, at most once per minute and per automation.
+    func fireDueAutomations(at now: Date) {
+        for automation in automations where automation.shouldFire(at: now, calendar: calendar) {
+            if let last = lastFired[automation.id] ?? automation.lastFiredDate,
                calendar.isDate(last, equalTo: now, toGranularity: .minute) { continue }
-            if automation.shouldFire(at: now, calendar: calendar) {
-                onFire?(automation)
+            lastFired[automation.id] = now
+            onFire?(automation)
+        }
+    }
+
+    /// Re-aimed at the next full minute each time, so it never drifts, even after sleep.
+    private func scheduleNextMinute() {
+        timer?.invalidate()
+        let now = Date()
+        let next = calendar.nextDate(after: now, matching: DateComponents(second: 0), matchingPolicy: .nextTime)
+            ?? now.addingTimeInterval(60)
+        let timer = Timer(fire: next, interval: 0, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.timer != nil else { return }
+                self.fireDueAutomations(at: Date())
+                self.scheduleNextMinute()
             }
         }
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
     }
 }
