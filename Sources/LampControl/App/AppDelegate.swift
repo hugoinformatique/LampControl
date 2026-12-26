@@ -35,6 +35,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         Publishers.MergeMany(
             appState.$selectedTab.map { _ in () }.eraseToAnyPublisher(),
             appState.$expandedLampIds.map { _ in () }.eraseToAnyPublisher(),
+            appState.$expandedDeviceIds.map { _ in () }.eraseToAnyPublisher(),
+            appState.$deviceFilter.map { _ in () }.eraseToAnyPublisher(),
+            appState.$homeDevices.map { $0.map(\.id) }.removeDuplicates().map { _ in () }.eraseToAnyPublisher(),
             appState.$isGroupPanelExpanded.map { _ in () }.eraseToAnyPublisher(),
             appState.$message.map { _ in () }.eraseToAnyPublisher(),
             appState.$hideOfflineLamps.map { _ in () }.eraseToAnyPublisher()

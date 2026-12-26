@@ -50,6 +50,10 @@ struct SettingsView: View {
                     case .yeelight:    yeelightSettings
                     case .nanoleaf:    nanoleafSettings
                     case .wiz:         wizSettings
+                    case .elgato:      elgatoSettings
+                    case .shelly:      shellySettings
+                    case .homeAssistant:
+                        HomeAssistantSettingsView { withAnimation(LCAnimation.snap) { route = .premium } }
                     case .shortcuts:   shortcutsSettings
                     case .automations: automationsSettings
                     case .focus:       focusSettings
@@ -65,6 +69,33 @@ struct SettingsView: View {
             .scrollIndicators(.hidden)
         }
         .foregroundStyle(ink)
+        .onAppear {
+            guard let provider = appState.requestedProviderSettings else { return }
+            route = route(for: provider)
+            appState.requestedProviderSettings = nil
+        }
+    }
+
+    private var elgatoSettings: some View {
+        LocalDevicesSettingsView(
+            title: LightProviderKind.elgato.title,
+            icon: "video.fill",
+            hint: "elgato.hint",
+            devices: appState.elgatoSettings.devices,
+            onAdd: appState.addElgatoLight(address:name:),
+            onRemove: appState.removeElgatoLight
+        )
+    }
+
+    private var shellySettings: some View {
+        LocalDevicesSettingsView(
+            title: LightProviderKind.shelly.title,
+            icon: "powerplug.fill",
+            hint: "shelly.hint",
+            devices: appState.shellySettings.devices,
+            onAdd: appState.addShellyDevice(address:name:),
+            onRemove: appState.removeShellyDevice
+        )
     }
 
     private var settingsNavigationBar: some View {
@@ -118,13 +149,21 @@ struct SettingsView: View {
                 )
 
                 settingsLink(
+                    .homeAssistant,
+                    icon: "house",
+                    title: LightProviderKind.homeAssistant.title,
+                    subtitle: SettingsRoute.homeAssistant.subtitle(appState: appState),
+                    tint: Color.blue.opacity(0.10)
+                )
+
+                settingsLink(
                     .tuya,
                     icon: "lock.shield",
                     title: NSLocalizedString("route.tuya", comment: ""),
                     subtitle: appState.hasSecret
                         ? NSLocalizedString("tuya.secret.stored", comment: "")
                         : NSLocalizedString("tuya.cred.required", comment: ""),
-                    tint: appState.canSync ? Color.green.opacity(0.12) : Color.orange.opacity(0.12)
+                    tint: appState.canSyncTuya ? Color.green.opacity(0.12) : Color.orange.opacity(0.12)
                 )
 
                 settingsLink(
@@ -168,8 +207,8 @@ struct SettingsView: View {
                     icon: "lightbulb.2",
                     title: NSLocalizedString("route.devices", comment: ""),
                     subtitle: L10n.devicesSubtitle(
-                        total: appState.lamps.count,
-                        online: appState.lamps.filter(\.online).count
+                        total: appState.lamps.count + appState.homeDevices.count,
+                        online: appState.lamps.filter(\.online).count + appState.homeDevices.filter(\.online).count
                     ),
                     tint: Color.blue.opacity(0.10)
                 )
@@ -262,6 +301,9 @@ struct SettingsView: View {
         case .govee:      "sparkles"
         case .nanoleaf:   "triangle.fill"
         case .wiz:        "lightbulb.2.fill"
+        case .elgato:     "video.fill"
+        case .shelly:     "powerplug.fill"
+        case .homeAssistant: "house.fill"
         }
     }
 
@@ -275,6 +317,9 @@ struct SettingsView: View {
         case .yeelight:   return L10n.providerYeelight
         case .nanoleaf:   return L10n.providerNanoleaf
         case .wiz:        return L10n.providerWiz
+        case .elgato:     return L10n.text("provider.elgato")
+        case .shelly:     return L10n.text("provider.shelly")
+        case .homeAssistant: return L10n.text("provider.home.assistant")
         }
     }
 
@@ -287,6 +332,9 @@ struct SettingsView: View {
         case .yeelight:   .yeelight
         case .nanoleaf:   .nanoleaf
         case .wiz:        .wiz
+        case .elgato:     .elgato
+        case .shelly:     .shelly
+        case .homeAssistant: .homeAssistant
         }
     }
 
@@ -795,7 +843,7 @@ struct SettingsView: View {
                 }
 
                 if isAddingAutomation {
-                    AutomationEditor(isPresented: $isAddingAutomation) { automation in
+                    AutomationEditor(isPresented: $isAddingAutomation, devices: appState.homeDevices) { automation in
                         appState.saveAutomation(automation)
                     }
                     .transition(.opacity.combined(with: .move(edge: .top)))
@@ -1379,8 +1427,8 @@ struct SettingsView: View {
     private var devicesSettings: some View {
         VStack(spacing: 12) {
             settingsGroup {
-                infoRow("devices.detected", value: "\(appState.lamps.count)", icon: "lightbulb.2")
-                infoRow("devices.online",   value: "\(appState.lamps.filter(\.online).count)", icon: "wifi")
+                infoRow("devices.detected", value: "\(appState.lamps.count + appState.homeDevices.count)", icon: "lightbulb.2")
+                infoRow("devices.online",   value: "\(appState.lamps.filter(\.online).count + appState.homeDevices.filter(\.online).count)", icon: "wifi")
                 infoRow("devices.sync",     value: syncSummary, icon: "arrow.triangle.2.circlepath")
             }
 
@@ -1793,6 +1841,7 @@ struct SettingsView: View {
 
 private struct AutomationEditor: View {
     @Binding var isPresented: Bool
+    let devices: [HomeDevice]
     var onSave: (Automation) -> Void
 
     @State private var name = ""
@@ -1831,8 +1880,24 @@ private struct AutomationEditor: View {
             }
 
             Picker("", selection: $action) {
-                ForEach(actions, id: \.title) { a in
-                    Label(a.title, systemImage: a.icon).tag(a)
+                Section(L10n.text("kind.light")) {
+                    ForEach(actions, id: \.self) { a in
+                        Label(a.title, systemImage: a.icon).tag(a)
+                    }
+                }
+                ForEach(DeviceKind.allCases, id: \.self) { kind in
+                    let commands = deviceActions(of: kind)
+                    if !commands.isEmpty {
+                        Section(kind.title) {
+                            ForEach(commands, id: \.self) { a in
+                                Label(a.title, systemImage: a.icon).tag(a)
+                            }
+                        }
+                    }
+                }
+                // Once adjusted, the temperature is no longer one of the listed choices.
+                if let target = targetTemperature, !deviceActions(of: .climate).contains(action) {
+                    Label(action.title, systemImage: DeviceCommand.setTargetTemperature(target).icon).tag(action)
                 }
             }
             .labelsHidden()
@@ -1840,6 +1905,18 @@ private struct AutomationEditor: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 34)
             .liquidGlassSurface(radius: 12, tint: Color.white.opacity(0.06))
+
+            if let target = targetTemperature, let climate = targetClimate {
+                Stepper(
+                    value: Binding(get: { target }, set: { setTargetTemperature($0) }),
+                    in: climate.minTemperature...climate.maxTemperature,
+                    step: climate.step
+                ) {
+                    Text(L10n.format("automation.temperature", L10n.temperature(target)))
+                        .font(.system(size: 12, weight: .semibold))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
 
             HStack(spacing: 6) {
                 Text("automation.days")
@@ -1889,10 +1966,33 @@ private struct AutomationEditor: View {
         .padding(12)
         .liquidGlassSurface(radius: 18, tint: Color.white.opacity(0.05))
     }
+
+    private func deviceActions(of kind: DeviceKind) -> [AutomationAction] {
+        devices.filter { $0.kind == kind }.flatMap { device in
+            device.automationCommands.map { .deviceCommand(deviceID: device.id, name: device.name, command: $0) }
+        }
+    }
+
+    private var targetTemperature: Double? {
+        guard case .deviceCommand(_, _, .setTargetTemperature(let value)) = action else { return nil }
+        return value
+    }
+
+    private var targetClimate: ClimateState? {
+        guard case .deviceCommand(let id, _, _) = action,
+              case .climate(let climate)? = devices.first(where: { $0.id == id })?.state else { return nil }
+        return climate
+    }
+
+    private func setTargetTemperature(_ value: Double) {
+        guard case .deviceCommand(let id, let name, .setTargetTemperature) = action else { return }
+        action = .deviceCommand(deviceID: id, name: name, command: .setTargetTemperature(value))
+    }
 }
 
 private enum SettingsRoute {
     case overview, providers, tuya, hue, lifx, govee, yeelight, nanoleaf, wiz
+    case elgato, shelly, homeAssistant
     case shortcuts, automations, focus, circadian, devices, updates, premium, about
 
     var title: String {
@@ -1906,6 +2006,9 @@ private enum SettingsRoute {
         case .yeelight:    NSLocalizedString("route.yeelight", comment: "")
         case .nanoleaf:    NSLocalizedString("route.nanoleaf", comment: "")
         case .wiz:         NSLocalizedString("route.wiz", comment: "")
+        case .elgato:      LightProviderKind.elgato.title
+        case .shelly:      LightProviderKind.shelly.title
+        case .homeAssistant: LightProviderKind.homeAssistant.title
         case .shortcuts:   NSLocalizedString("route.shortcuts", comment: "")
         case .automations: NSLocalizedString("route.automations", comment: "")
         case .focus:       L10n.focusTitle
@@ -1944,6 +2047,12 @@ private enum SettingsRoute {
             appState.wizSettings.isConfigured
                 ? L10n.routeWizConnected(appState.wizSettings.devices.count)
                 : L10n.routeWizNone
+        case .elgato:
+            L10n.format("local.count", appState.elgatoSettings.devices.count)
+        case .shelly:
+            L10n.format("local.count", appState.shellySettings.devices.count)
+        case .homeAssistant:
+            appState.homeAssistantStatus.title
         case .shortcuts:
             L10n.routeShortcutsSubtitle
         case .automations:
@@ -1959,7 +2068,7 @@ private enum SettingsRoute {
                 ? L10n.routeCircadianActive(appState.circadianSettings.keyframes.count)
                 : L10n.routeCircadianDisabled
         case .devices:
-            L10n.routeDevices(appState.lamps.count)
+            L10n.routeDevices(appState.lamps.count + appState.homeDevices.count)
         case .updates:
             L10n.routeUpdatesSubtitle
         case .premium:

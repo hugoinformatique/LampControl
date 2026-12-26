@@ -49,7 +49,7 @@
 "lamp.temp.cold" = "Froid";
 
 /* Centre de contrôle */
-"cloud.active" = "Cloud actif";
+"cloud.active" = "Connecté";
 "config.required" = "Configuration requise";
 "tab.lamps" = "Lampes";
 "tab.settings" = "Réglages";
@@ -92,7 +92,7 @@
 "settings.providers.section" = "Fournisseurs";
 "route.settings.sub.active" = "Configuration active";
 "route.settings.sub.required" = "Configuration requise";
-"route.providers.subtitle" = "Tuya, Hue, LIFX, Govee, Yeelight, Nanoleaf, WiZ";
+"route.providers.subtitle" = "Home Assistant et 9 marques";
 "route.tuya.subtitle" = "Identifiants Smart Life / Tuya Cloud";
 "route.hue.sub.connected" = "Bridge Hue connecté";
 "route.hue.sub.disconnected" = "Bridge local à connecter";
@@ -111,7 +111,7 @@
 "route.automations.sub.active" = "%d/%d actives";
 "route.circadian.sub.disabled" = "Désactivé";
 "route.circadian.sub.active" = "Actif — %d points de contrôle";
-"route.devices.subtitle" = "%d lampe(s) synchronisée(s)";
+"route.devices.subtitle" = "%d appareil(s) synchronisé(s)";
 "route.updates.subtitle" = "Mises à jour App Store";
 "route.about.subtitle" = "Version et informations locales";
 
@@ -246,23 +246,23 @@
 
 /* Appareils */
 "devices.title" = "Appareils";
-"devices.subtitle" = "%d lampe(s), %d en ligne";
-"devices.detected" = "Lampes détectées";
+"devices.subtitle" = "%d appareil(s), %d en ligne";
+"devices.detected" = "Appareils détectés";
 "devices.online" = "En ligne";
 "devices.sync" = "Synchronisation";
 "devices.sync.now" = "Synchroniser maintenant";
 "devices.sync.hint" = "La liste des lampes se met aussi à jour automatiquement toutes les minutes.";
-"devices.sync.required.hint" = "Configurez le compte Tuya avant de synchroniser.";
+"devices.sync.required.hint" = "Connectez une marque ou Home Assistant avant de synchroniser.";
 "devices.display.options" = "Options d'affichage";
 "devices.hide.offline" = "Masquer les lampes hors ligne";
 
 /* Lampes */
-"lamps.search.placeholder" = "Rechercher des lampes";
+"lamps.search.placeholder" = "Rechercher un appareil";
 "lamps.unassigned" = "Non assignées";
-"lamps.filter.empty.title" = "Aucune lampe trouvée";
+"lamps.filter.empty.title" = "Aucun appareil trouvé";
 "lamps.filter.empty.search" = "Essayez une autre recherche";
-"lamps.filter.empty.offline" = "Toutes les lampes sont hors ligne";
-"lamps.hide.offline.help" = "Masque les lampes actuellement hors ligne";
+"lamps.filter.empty.offline" = "Tous les appareils sont hors ligne";
+"lamps.hide.offline.help" = "Masque les appareils actuellement hors ligne";
 "lamps.show.all.help" = "Réaffiche les lampes hors ligne";
 
 /* Mises à jour */
@@ -376,3 +376,132 @@
 "premium.license.hint" = "Après l'achat, Polar vous envoie votre clé par email. Collez-la ici. L'email d'achat est facultatif.";
 "premium.buy.price" = "Acheter Premium, 5,99 €";
 "premium.early.access.hint" = "Pendant l'Early Access, les fonctionnalités Premium restent actives.";
+
+/* Appareils de la maison / Home devices / Dispositivos */
+"kind.all" = "Tout";
+"kind.light" = "Lumières";
+"kind.climate" = "Climat";
+"kind.cover" = "Volets";
+"kind.vacuum" = "Aspirateurs";
+"kind.plug" = "Prises";
+"kind.fan" = "Ventilateurs";
+"kind.scene" = "Scènes et scripts";
+"status.on" = "Allumé";
+"status.off" = "Éteint";
+"status.running" = "En cours";
+"status.battery" = "batterie %d %%";
+"status.room" = "%@ dans la pièce";
+"hvac.off" = "Arrêt";
+"hvac.heat" = "Chauffage";
+"hvac.cool" = "Froid";
+"hvac.heat.cool" = "Chaud et froid";
+"hvac.auto" = "Auto";
+"hvac.dry" = "Sec";
+"hvac.fan" = "Ventilation";
+"activity.heating" = "Chauffe";
+"activity.cooling" = "Refroidit";
+"activity.drying" = "Déshumidifie";
+"activity.defrosting" = "Dégivre";
+"climate.lower" = "Baisser la température";
+"climate.raise" = "Augmenter la température";
+"climate.low" = "Min.";
+"climate.high" = "Max.";
+"cover.open" = "Ouvert";
+"cover.closed" = "Fermé";
+"cover.opening" = "Ouverture";
+"cover.closing" = "Fermeture";
+"cover.stopped" = "Arrêté";
+"cover.open.at" = "Ouvert à %d %%";
+"cover.position" = "Position du volet";
+"vacuum.cleaning" = "Nettoyage en cours";
+"vacuum.docked" = "À la base";
+"vacuum.paused" = "En pause";
+"vacuum.idle" = "En attente";
+"vacuum.returning" = "Retour à la base";
+"vacuum.error" = "Bloqué, à vérifier";
+"fan.speed" = "Vitesse du ventilateur";
+"scene.scene" = "Scène";
+"scene.script" = "Script";
+"scene.run" = "Exécuter « %@ »";
+"command.on" = "Allumer";
+"command.off" = "Éteindre";
+"command.open" = "Ouvrir";
+"command.close" = "Fermer";
+"command.stop" = "Arrêter";
+"command.clean" = "Démarrer le nettoyage";
+"command.pause" = "Mettre en pause";
+"command.dock" = "Renvoyer à la base";
+"command.run" = "Exécuter";
+"home.error.unsupported" = "Cet appareil n'accepte pas cette commande.";
+"home.error.not.found" = "Appareil introuvable. Synchronisez puis réessayez.";
+"sync.devices.count" = "%d appareil(s) synchronisé(s).";
+"sync.partial" = "Pas de réponse de : %@. Le reste est à jour.";
+
+/* Automations */
+"action.device" = "%@ : %@";
+"automation.temperature" = "Température %@";
+"automation.device.unavailable" = "Automation non exécutée : « %@ » est hors ligne.";
+
+/* Home Assistant */
+"provider.home.assistant" = "Climat, volets, aspirateurs, prises, scènes";
+"ha.address" = "Adresse de l'instance";
+"ha.token" = "Jeton d'accès longue durée";
+"ha.token.placeholder" = "Coller le jeton";
+"ha.token.saved" = "Jeton enregistré, laisser vide pour le garder";
+"ha.token.hint" = "Le jeton se crée dans Home Assistant, page Sécurité de votre profil. Il est stocké dans le Trousseau de ce Mac.";
+"ha.token.open" = "Ouvrir la page Sécurité";
+"ha.connect" = "Connecter";
+"ha.connected.count" = "Home Assistant connecté. %d entités compatibles.";
+"ha.edit" = "Modifier la connexion";
+"ha.disconnect" = "Déconnecter";
+"ha.options" = "Options de connexion";
+"ha.status.disconnected" = "Non connecté";
+"ha.status.connecting" = "Connexion en cours";
+"ha.status.live" = "Connecté, mises à jour en direct";
+"ha.status.polling" = "Connecté, sans mises à jour en direct";
+"ha.entities.title" = "Appareils à afficher";
+"ha.entities.empty" = "Aucune entité compatible pour le moment.";
+"ha.entity.missing" = "Introuvable dans Home Assistant";
+"ha.limit.note" = "L'offre gratuite affiche %d entités Home Assistant. Premium lève la limite.";
+"ha.limit.reached" = "L'offre gratuite est limitée à %d entités Home Assistant.";
+"ha.empty.title" = "Home Assistant est configuré";
+"ha.empty.subtitle" = "Choisissez les appareils à afficher ici.";
+"ha.empty.action" = "Choisir les appareils";
+"ha.error.url" = "Adresse invalide. Exemple : homeassistant.local:8123";
+"ha.error.token.missing" = "Jeton d'accès manquant.";
+"ha.error.unauthorized" = "Jeton refusé par Home Assistant. Créez-en un nouveau.";
+"ha.error.banned" = "Home Assistant bloque ce Mac. Vérifiez le fichier ip_bans.yaml.";
+"ha.error.not.ha" = "Cette adresse ne répond pas comme Home Assistant.";
+"ha.error.unreachable" = "Home Assistant est injoignable. Vérifiez l'adresse et le réseau.";
+"ha.error.certificate" = "Le certificat HTTPS de cette adresse n'est pas reconnu par macOS.";
+"ha.error.insecure" = "macOS bloque le HTTP vers cette adresse. Utilisez l'adresse locale ou le HTTPS.";
+"ha.error.server" = "Home Assistant a répondu avec une erreur (%d).";
+"ha.error.rejected" = "Home Assistant a refusé : %@";
+
+/* Elgato, Shelly */
+"provider.elgato" = "Key Light en Wi-Fi local, sans compte";
+"provider.shelly" = "Relais, prises, volets et variateurs en local";
+"elgato.hint" = "L'adresse IP est indiquée dans Elgato Control Center, réglages de la lampe. Réservez-la dans votre box pour qu'elle ne change pas.";
+"shelly.hint" = "L'adresse IP est indiquée dans l'app Shelly, informations de l'appareil. Les appareils protégés par mot de passe ne sont pas pris en charge.";
+"local.address" = "Adresse IP";
+"local.add" = "Ajouter";
+"local.count" = "%d appareil(s) enregistré(s)";
+"local.added" = "« %@ » ajouté.";
+"local.removed" = "« %@ » retiré.";
+"local.remove" = "Retirer « %@ »";
+"local.error.address" = "Adresse IP invalide.";
+"local.error.duplicate" = "%@ est déjà enregistré.";
+"local.error.unreachable" = "Aucune réponse de %@. L'appareil est-il allumé et sur le même réseau ?";
+"local.error.password" = "%@ est protégé par un mot de passe, ce que LampControl ne prend pas en charge.";
+"local.error.unexpected" = "%@ répond, mais ce n'est pas un appareil compatible.";
+"local.error.server" = "%@ a répondu avec une erreur (%d).";
+
+/* Premium 2.0 */
+"premium.home.assistant" = "Entités Home Assistant";
+"premium.unlimited" = "Illimitées";
+"premium.automations" = "Automations";
+
+/* Focus */
+"focus.mode.donotdisturb" = "Ne pas déranger";
+"focus.mode.focus" = "Concentration";
+"focus.mode.sleep" = "Sommeil";

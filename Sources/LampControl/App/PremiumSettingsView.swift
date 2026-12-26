@@ -14,9 +14,13 @@ struct PremiumSettingsView: View {
                 infoRow("premium.lamps",
                         value: licenseState.entitlements.maxLamps.map { "\($0) max" } ?? NSLocalizedString("premium.lamps.unlimited", comment: ""),
                         icon: "lightbulb.2")
+                infoRow("premium.home.assistant",
+                        value: licenseState.entitlements.maxHomeAssistantEntities.map { "\($0) max" } ?? NSLocalizedString("premium.unlimited", comment: ""),
+                        icon: "house")
                 premiumFeatureRow("premium.groups",        isEnabled: licenseState.entitlements.canUseGroups)
                 premiumFeatureRow("premium.custom.scenes", isEnabled: licenseState.entitlements.canUseCustomScenes)
                 premiumFeatureRow("premium.quick.ambiances", isEnabled: licenseState.entitlements.canUseScenePresets)
+                premiumFeatureRow("premium.automations", isEnabled: licenseState.entitlements.canUseAutomations)
             }
             .padding(LCSpacing.md)
             .lcCard(radius: LCRadius.panel)
