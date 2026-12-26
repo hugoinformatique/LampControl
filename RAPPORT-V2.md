@@ -54,7 +54,8 @@ et la 1.4.0 publiée pendant la mission, sans intervention de ma part.
   sur une branche jetable, supprimée depuis : les 22 ont fait échouer le test prévu.
 - Les écrans sont dessinés par macOS et publiés en images (artefact `captures` de
   chaque run) : clair, sombre, trois langues, états vide et refusé. Les défauts vus
-  dessus sont corrigés.
+  dessus, par moi puis par un second relecteur, sont corrigés quand ils concernent la
+  2.0.
 
 **Hors CI, sur Linux :**
 
@@ -69,17 +70,23 @@ dernier est la décision 4 ci-dessus.
 
 Défauts qui existaient avant la 2.0 et que j'ai corrigés au passage :
 
-- Les automatisations chargées au lancement n'étaient jamais programmées.
+- Après un redémarrage, les automatisations ne partaient plus tant qu'on n'en modifiait
+  pas une.
 - Une marque en panne masquait les appareils des autres.
 - Un utilisateur équipé seulement en Nanoleaf ou WiZ n'avait pas de synchro automatique.
 - Le HTTP vers une adresse IP, utilisé par Nanoleaf, est bloqué depuis macOS 14 selon la
   documentation d'Apple. `Info.plist` l'autorise maintenant sur le réseau local.
+
+La CI a changé : compilation et tests tournent en parallèle, avec un délai maximum
+(`scripts/run_tests.sh`).
 
 ## Ce qui n'est pas vérifié
 
 - L'app complète lancée depuis `LampControl.app` : popover, clics, clavier, VoiceOver.
 - L'écriture du jeton dans le vrai Trousseau et la demande d'accès au réseau local de
   macOS 15.
+- La couleur des interrupteurs allumés : gris sur les captures, sans doute parce que la
+  fenêtre de test n'est pas active. À confirmer sur ton Mac.
 - Elgato et Shelly face à un vrai appareil : code écrit d'après la documentation, testé
   avec des réponses simulées.
 - La batterie des aspirateurs sur une vraie instance : la démo de Home Assistant n'a pas
@@ -87,9 +94,13 @@ Défauts qui existaient avant la 2.0 et que j'ai corrigés au passage :
 - Les sept marques existantes : leurs fournisseurs n'ont pas été modifiés, mais rien n'a
   été rejoué sur de vraies lampes.
 
+Restes de l'ancienne interface, laissés tels quels : l'ambiance « Nuit » n'est pas
+traduite, et son icône se voit mal en mode sombre.
+
 ## Essai conseillé avant publication
 
 1. Installer la 2.0 par-dessus la 1.4.0 : lampes, scènes et licence toujours là.
 2. Connecter ta vraie instance Home Assistant et couper le Wi-Fi une minute.
 3. Relancer l'app : le jeton doit être retrouvé.
-4. En gratuit, cocher une quatrième entité : l'app doit proposer Premium.
+4. En gratuit, choisir trois entités : les autres cases sont grisées et le bandeau mène
+   à Premium.

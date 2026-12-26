@@ -29,6 +29,8 @@ All notable changes to LampControl are documented here. The format follows
 - Free plan: lamps are unchanged (two lamps), plus up to three Home Assistant
   entities. Home Assistant lights do not use the two lamp slots. *The threshold
   of three is a proposal, to be confirmed before release.*
+- The Tuya checklist in Settings only shows to people who use Tuya, and the welcome
+  message no longer asks for Tuya credentials.
 - One failing brand no longer hides the devices of the others.
 - `Info.plist` allows plain HTTP on the local network only, and explains the
   local network permission in English, French and Spanish.
