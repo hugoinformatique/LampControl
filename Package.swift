@@ -12,7 +12,7 @@ let package = Package(
         .executable(name: "LampControl", targets: ["LampControl"])
     ],
     dependencies: [
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0")
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.11.1")
     ],
     targets: [
         .executableTarget(
