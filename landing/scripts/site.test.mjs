@@ -90,8 +90,8 @@ test('liens d’achat et de téléchargement exacts', () => {
     for (const h of p.hrefs.filter((x) => x.includes('polar.sh'))) assert.equal(h, CHECKOUT, p.path);
   });
   for (const path of ['/', '/en/', '/es/', '/tarif/', '/en/pricing/', '/es/precio/']) {
-    assert.ok(byPath.get(path).hrefs.includes(CHECKOUT), `achat absent de ${path}`);
-    assert.ok(byPath.get(path).hrefs.includes(DOWNLOAD), `téléchargement absent de ${path}`);
+    assert.ok(byPath.get(path).hrefs.some((h) => h === CHECKOUT), `achat absent de ${path}`);
+    assert.ok(byPath.get(path).hrefs.some((h) => h === DOWNLOAD), `téléchargement absent de ${path}`);
   }
 });
 
