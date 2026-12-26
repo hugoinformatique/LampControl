@@ -7,7 +7,7 @@ PR en brouillon : https://github.com/hugoinformatique/LampControl/pull/15
 
 1. **La page en ligne vend encore par Lemon Squeezy** (constaté le 26 décembre 2026). `https://lampcontrol.app` date du 14 mai 2026 et ses quatre boutons d'achat ouvrent un panier Lemon Squeezy, alors que l'app n'active que des licences Polar (`LicenseActivationService.swift`). D'après ce code, un achat fait sur cette page donnerait une clé que l'app refuse. Mettre ce site en ligne règle le problème ; en attendant, désactiver le produit côté Lemon Squeezy.
 2. **L'éclairage adaptatif, fonction payante, est toujours faux sur Hue, LIFX et Tuya dans la 2.0.0.** `applyCircadianNow` (`AppState.swift`) envoie des pourcentages et des kelvins à toutes les marques, alors que ces trois-là attendent d'autres unités. Constat fait en lisant le code, sans essai sur de vraies lampes. Le site le dit sur l'accueil, le tarif et le support ; une fois l'app corrigée, retirer ces phrases : `grep -rn "2\.0\.0" src/content`.
-3. **Huit mentions légales à compléter** avant la mise en ligne : voir « Il manque ».
+3. **Mentions légales à relire** : elles ont été renseignées le 26 décembre 2026. Voir « Il manque » pour le téléphone de l'hébergeur.
 
 La synchronisation de Nanoleaf et WiZ seuls, signalée pour la 1.4.0, est corrigée dans la 2.0. Le site invite à mettre l'app à jour.
 
@@ -15,7 +15,7 @@ La synchronisation de Nanoleaf et WiZ seuls, signalée pour la 1.4.0, est corrig
 
 - **Accueil** : titre, réponse, neuf marques, section sur les appareils de la maison, aperçu de la roadmap.
 - **Roadmap** (remplace « Bientôt ») : publié avec la 2.0, puis à l'étude (Matter et HomeKit) sans date ni promesse. Sources : `CHANGELOG.md`, `RAPPORT-V2.md`, `docs/ROADMAP-2.0.md`. L'étude conclut que HomeKit est bloqué hors du Mac App Store : la page le dit.
-- **Mentions légales** : nouvelle page. Seules les données déjà présentes dans le dépôt sont remplies, le reste affiche « À compléter ».
+- **Mentions légales** : nouvelle page, valeurs dans `LEGAL` (`src/lib/site.ts`). Une valeur `null` s'afficherait « À compléter ».
 - **Tarif, FAQ, support, nouveautés, confidentialité, `llms.txt`** : Home Assistant, Shelly, Elgato et la limite gratuite de trois entités.
 - Shelly et Elgato n'ont pas été essayés sur de vrais appareils : la roadmap et le support l'indiquent.
 
@@ -103,7 +103,7 @@ Le domaine pointe déjà vers 82.25.113.188 et le certificat couvre `lampcontrol
 
 ## Il manque
 
-- **Huit mentions légales**, à remplir dans `LEGAL` (`src/lib/site.ts`) : forme juridique, adresse, SIRET, numéro de TVA, téléphone et directeur de la publication pour l'éditeur ; adresse et téléphone pour l'hébergeur. `npm test` rappelle combien il en reste.
+- **Le téléphone de l'hébergeur** dans les mentions légales. À vérifier : la loi française (LCEN) le demande en plus du nom et de l'adresse.
 - **La boîte `support@lampcontrol.app`.** Le domaine a bien des serveurs mail Hostinger, mais je n'ai pas vérifié que l'adresse existe. Tout le support du site y mène.
 
 ## Limites
