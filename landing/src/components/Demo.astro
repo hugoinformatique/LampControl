@@ -57,10 +57,10 @@ const { demo } = Astro.props.t;
   input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1rem; height: 1rem; margin-top: -.375rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .4); }
   input[type='range']::-moz-range-thumb { width: 1rem; height: 1rem; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .4); }
   li.off input[type='range'] { opacity: .35; }
-  input[type='checkbox'] { appearance: none; -webkit-appearance: none; position: relative; width: 2.375rem; height: 1.4375rem; border-radius: 1rem; background: color-mix(in srgb, var(--ink) 26%, transparent); cursor: pointer; transition: background-color .2s; }
-  input[type='checkbox']::after { content: ''; position: absolute; inset: .125rem auto auto .125rem; width: 1.1875rem; height: 1.1875rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .22s var(--out); }
+  input[type='checkbox'] { appearance: none; -webkit-appearance: none; position: relative; width: 2.375rem; height: 1.5rem; border-radius: 1rem; background: color-mix(in srgb, var(--ink) 26%, transparent); cursor: pointer; transition: background-color .2s; }
+  input[type='checkbox']::after { content: ''; position: absolute; inset: .125rem auto auto .125rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .22s var(--out); }
   input[type='checkbox']:checked { background: #2f9e4f; }
-  input[type='checkbox']:checked::after { transform: translateX(.9375rem); }
+  input[type='checkbox']:checked::after { transform: translateX(.875rem); }
   /* Zone tactile de 44 px sans agrandir l'interrupteur. */
   input[type='checkbox']::before { content: ''; position: absolute; inset: -.65rem -.25rem; }
 </style>

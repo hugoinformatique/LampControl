@@ -1,32 +1,37 @@
-# LampControl landing page
+# Site lampcontrol.app
 
-Landing statique séparée de l'app macOS.
+Site vitrine de LampControl : Astro, sortie statique, français, anglais et espagnol. Il ne dépend pas de l'app et n'entre ni dans `Package.swift` ni dans le DMG.
 
-## Fichiers
+## Commandes
 
-- `index.html` : page française.
-- `en/index.html` : page anglaise.
-- `es/index.html` : page espagnole.
-- `styles.css` : design system dark terminal / amber.
-- `script.js` : micro-interaction header.
-- `og-image.svg` : image Open Graph.
-- `robots.txt` et `sitemap.xml` : fichiers SEO à adapter au domaine final.
+Node 22.12 ou plus récent.
 
-## Deploiement
+| Commande | Effet |
+|---|---|
+| `npm ci` | installe les dépendances |
+| `npm run dev` | serveur de développement |
+| `npm run check` | types et modèles Astro |
+| `npm run build` | construit `dist/` |
+| `npm test` | contrôle `dist/` : liens, `hreflang`, JSON-LD, sitemap, prix, version (à lancer après le build) |
+| `npm run preview` | sert `dist/` en local |
+| `npm run og` | refait les trois images de partage depuis la page d'accueil construite (Playwright requis, voir l'en-tête du script) |
+| `npm run assets` | recalcule les textures de lumière (Python, numpy et Pillow) |
 
-Ce dossier peut être hébergé tel quel sur Vercel, Netlify, GitHub Pages ou un
-serveur statique. Il n'est pas référencé par `Package.swift`, les scripts de
-build Swift ou le DMG macOS.
+## Où modifier quoi
 
-Avant mise en ligne, remplacer les URLs canoniques `hugoinformatique.github.io`
-par le domaine final si besoin.
+- **Textes** : `src/content/fr.ts`, `en.ts`, `es.ts`. Même structure dans les trois langues, contrôlée par `types.ts`. Les espaces insécables sont ajoutées au build.
+- **Prix, liens d'achat et de téléchargement, version** : `src/lib/site.ts`.
+- **Adresses des pages** : `src/lib/routes.ts`. Menu, `hreflang`, sitemap et `llms.txt` en découlent.
+- **Couleurs, typographie, faisceaux** : `src/styles/global.css`. Principes dans [DESIGN-BRIEF.md](DESIGN-BRIEF.md).
+- **Données structurées** : `src/lib/jsonld.ts`.
+- **En-têtes, redirections, cache** : `public/.htaccess`.
 
-## Langues
+## À chaque version de l'app
 
-La première vague de distribution utilise FR / EN / ES.
+1. Mettre `VERSION` à jour dans `src/lib/site.ts`. `npm test` échoue tant qu'elle diffère de `Info.plist`.
+2. Ajouter l'entrée en tête du changelog dans les trois fichiers de `src/content/`.
+3. Relire les lignes qui citent une version, par exemple « Jusqu'à la version 1.4.0 » (pages Nanoleaf et WiZ, support).
 
-- `fr` : utile pour la communauté initiale et le support fondateur.
-- `en` : langue prioritaire pour Reddit, GitHub et la majorité des acheteurs
-  indie/macOS.
-- `es` : gros volume mondial, bon potentiel Reddit/communautés tech, plus
-  actionnable au lancement que mandarin/hindi pour ce produit.
+## Mise en ligne
+
+La procédure Hostinger est dans [RAPPORT.md](RAPPORT.md). Provenance des images et des polices : [ASSET-SOURCES.md](ASSET-SOURCES.md).

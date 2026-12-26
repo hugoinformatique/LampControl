@@ -4,6 +4,14 @@ All notable changes to LampControl are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The landing page is now a static Astro site in `landing/`: home, one page per
+  brand, pricing, FAQ, support, changelog, coming soon and privacy, in French,
+  English and Spanish. Not deployed yet.
+
 ## [2.0.0] - Unreleased
 
 ### Added
