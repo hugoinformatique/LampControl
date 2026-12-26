@@ -15,7 +15,7 @@ final class SnapshotTests: XCTestCase {
         }
         directory = URL(fileURLWithPath: path)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        _ = NSApplication.shared
+        NSApplication.shared.setActivationPolicy(.accessory)
     }
 
     override func tearDown() {
@@ -125,7 +125,6 @@ final class SnapshotTests: XCTestCase {
     // MARK: Drawing
 
     private func render(_ view: some View, _ state: AppState, _ name: String, height: CGFloat? = nil, dark: Bool = false) throws {
-        FileHandle.standardError.write(Data("capture \(name)\n".utf8))
         let size = NSSize(width: state.preferredPopoverSize.width, height: height ?? state.preferredPopoverSize.height)
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -136,11 +135,21 @@ final class SnapshotTests: XCTestCase {
         window.orderFrontRegardless()
         RunLoop.main.run(until: Date().addingTimeInterval(0.6))
 
-        let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
-        host.cacheDisplay(in: host.bounds, to: bitmap)
-        try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
-            .write(to: directory.appendingPathComponent("\(name).png"))
+        // The window server is the only one to draw glass and materials.
+        let file = directory.appendingPathComponent("\(name).png")
+        let capture = Process()
+        capture.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+        capture.arguments = ["-x", "-o", "-l\(window.windowNumber)", file.path]
+        try capture.run()
+        capture.waitUntilExit()
         window.close()
+
+        let image = try XCTUnwrap(NSBitmapImageRep(data: Data(contentsOf: file)), "\(name): no capture")
+        var colors = Set<NSColor>()
+        for x in stride(from: 0, to: image.pixelsWide, by: 7) {
+            for y in stride(from: 0, to: image.pixelsHigh, by: 7) { image.colorAt(x: x, y: y).map { _ = colors.insert($0) } }
+        }
+        XCTAssertGreaterThan(colors.count, 20, "\(name): blank capture")
     }
 }
 
