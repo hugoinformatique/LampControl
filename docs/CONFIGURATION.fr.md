@@ -482,12 +482,17 @@ Le jeton est enregistré dans le Trousseau macOS, service
   `.local` ou un nom sans point.
 - **Depuis l'extérieur** : macOS exige `https://` avec un certificat reconnu.
   LampControl choisit le HTTPS si vous n'indiquez rien pour un nom de domaine.
+- **Changer d'adresse** : dès que l'hôte, le port ou `http`/`https` change,
+  LampControl efface le jeton enregistré et vous le redemande. Il n'est jamais envoyé
+  à une adresse pour laquelle vous ne l'avez pas saisi. Gardez-en une copie dans un
+  gestionnaire de mots de passe, ou créez un nouveau jeton.
+- **Redirections** : si l'adresse redirige vers une autre, par exemple de `http` vers
+  `https`, LampControl ne suit pas. Saisissez directement l'adresse finale.
 
 ### Offre gratuite
 
 L'offre gratuite affiche trois entités, dans l'ordre où elles ont été choisies.
-Premium lève la limite. Ce seuil est provisoire tant que la version 2.0 n'est pas
-publiée.
+Premium lève la limite.
 
 ### Dépannage Home Assistant
 

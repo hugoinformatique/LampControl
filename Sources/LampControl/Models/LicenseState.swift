@@ -51,8 +51,8 @@ struct LicenseEntitlements: Codable, Equatable {
     /// Home Assistant entities shown at once, lights included. nil = no limit.
     var maxHomeAssistantEntities: Int?
 
-    /// Proposal, to be confirmed before 2.0 ships: enough to try Home Assistant
-    /// for real (one climate, one cover, one vacuum), not to run a house.
+    /// Enough to try Home Assistant for real (one climate, one cover, one vacuum),
+    /// not to run a house.
     static let freeHomeAssistantEntities = 3
 
     static let free = LicenseEntitlements(

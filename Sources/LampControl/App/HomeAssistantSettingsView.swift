@@ -5,10 +5,17 @@ struct HomeAssistantSettingsView: View {
     @EnvironmentObject private var appState: AppState
     let onOpenPremium: () -> Void
 
-    @State private var address = ""
+    @State private var address: String
     @State private var token = ""
     @State private var search = ""
-    @State private var isEditingConnection = false
+    @State private var isEditingConnection: Bool
+
+    /// `draftAddress` opens the form on an address that is not saved yet.
+    init(draftAddress: String? = nil, onOpenPremium: @escaping () -> Void) {
+        self.onOpenPremium = onOpenPremium
+        _address = State(initialValue: draftAddress ?? "")
+        _isEditingConnection = State(initialValue: draftAddress != nil)
+    }
 
     private var isConnected: Bool {
         appState.homeAssistantSettings.isConfigured && appState.hasHomeAssistantToken
@@ -22,7 +29,9 @@ struct HomeAssistantSettingsView: View {
             connectionCard
             if isConnected { entitiesCard }
         }
-        .onAppear { address = appState.homeAssistantSettings.baseURL }
+        .onAppear {
+            if address.isEmpty { address = appState.homeAssistantSettings.baseURL }
+        }
         .task(id: isConnected) {
             if isConnected, appState.homeAssistantCatalog.isEmpty { await appState.loadHomeAssistantCatalog() }
         }
@@ -67,13 +76,21 @@ struct HomeAssistantSettingsView: View {
         .lcCard(radius: LCRadius.panel)
     }
 
+    private var canReuseToken: Bool { appState.canReuseHomeAssistantToken(for: address) }
+
     private var connectionForm: some View {
         VStack(alignment: .leading, spacing: LCSpacing.sm) {
             field("ha.address", icon: "network") {
                 TextField("homeassistant.local:8123", text: $address)
             }
             field("ha.token", icon: "key.fill") {
-                SecureField(L10n.text(appState.hasHomeAssistantToken && !isTokenRefused ? "ha.token.saved" : "ha.token.placeholder"), text: $token)
+                SecureField(L10n.text(canReuseToken && !isTokenRefused ? "ha.token.saved" : "ha.token.placeholder"), text: $token)
+            }
+            if appState.hasHomeAssistantToken, !canReuseToken, HomeAssistantURL.normalize(address) != nil {
+                Text("ha.token.address.changed")
+                    .font(LCTypo.micro())
+                    .foregroundStyle(LCPalette.warning)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Button {
@@ -115,7 +132,7 @@ struct HomeAssistantSettingsView: View {
     private var canConnect: Bool {
         !appState.isBusy
             && HomeAssistantURL.normalize(address) != nil
-            && (appState.hasHomeAssistantToken || !token.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            && (canReuseToken || !token.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
     }
 
     private func field(_ title: LocalizedStringKey, icon: String, @ViewBuilder input: () -> some View) -> some View {

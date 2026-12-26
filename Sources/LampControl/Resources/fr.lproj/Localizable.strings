@@ -448,6 +448,7 @@
 "ha.token" = "Jeton d'accès longue durée";
 "ha.token.placeholder" = "Coller le jeton";
 "ha.token.saved" = "Jeton enregistré, laisser vide pour le garder";
+"ha.token.address.changed" = "Nouvelle adresse : le jeton enregistré sera effacé. Collez-en un pour cette adresse.";
 "ha.token.hint" = "Le jeton se crée dans Home Assistant, page Sécurité de votre profil. Il est stocké dans le Trousseau de ce Mac.";
 "ha.token.open" = "Ouvrir la page Sécurité";
 "ha.connect" = "Connecter";
@@ -472,6 +473,7 @@
 "ha.error.unauthorized" = "Jeton refusé par Home Assistant. Créez-en un nouveau.";
 "ha.error.banned" = "Home Assistant bloque ce Mac. Vérifiez le fichier ip_bans.yaml.";
 "ha.error.not.ha" = "Cette adresse ne répond pas comme Home Assistant.";
+"ha.error.redirected" = "Cette adresse redirige vers une autre. Saisissez directement l'adresse finale.";
 "ha.error.unreachable" = "Home Assistant est injoignable. Vérifiez l'adresse et le réseau.";
 "ha.error.certificate" = "Le certificat HTTPS de cette adresse n'est pas reconnu par macOS.";
 "ha.error.insecure" = "macOS bloque le HTTP vers cette adresse. Utilisez l'adresse locale ou le HTTPS.";

@@ -148,7 +148,7 @@ jour intégrées.
 ## Premium
 
 L'offre gratuite couvre deux lampes et, dans la version 2.0, trois entités Home
-Assistant (seuil encore à confirmer). Premium est une licence à vie à 5,99 €,
+Assistant. Premium est une licence à vie à 5,99 €,
 vendue par Polar. Détails dans [docs/PREMIUM.fr.md](docs/PREMIUM.fr.md).
 
 ## Roadmap

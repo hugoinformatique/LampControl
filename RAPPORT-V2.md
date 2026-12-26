@@ -20,19 +20,24 @@ Mac. Il n'y a ici ni Mac, ni ampoule, ni appareil Shelly ou Elgato.
 - **Étude Matter et HomeKit** : `docs/ROADMAP-2.0.md`. HomeKit est impossible hors App
   Store ; Matter est faisable mais demande un projet à part.
 
-## Décisions à prendre
+## Décisions prises
 
-1. **Seuil gratuit : 3 entités Home Assistant.** C'est ma proposition : assez pour
-   essayer un climat, un volet et un aspirateur, pas pour équiper une maison. Il se
-   change à un seul endroit, `freeHomeAssistantEntities` dans `LicenseState.swift`.
-2. **Shelly sans limite en gratuit.** Les prises et volets Shelly ne comptent nulle
-   part ; seuls les variateurs comptent comme des lampes. À garder ou à limiter ?
-3. **Elgato : garder ou retirer ?** Ton brief demandait une API documentée et stable.
-   Celle d'Elgato n'est pas publiée par Elgato, seulement par la communauté. Je l'ai
-   gardée parce que tu la citais, avec un avertissement dans la documentation.
-4. **Modifier l'adresse de Home Assistant garde l'ancien jeton** si le champ reste vide.
-   C'est pratique pour passer du local au distant, mais une faute de frappe enverrait
-   le jeton à un autre serveur. Alternative : redemander le jeton à chaque changement.
+Tranchées par Hugo/Alexis le 26 décembre 2026.
+
+1. **Seuil gratuit : 3 entités Home Assistant.** Gardé tel quel. Il se change à un seul
+   endroit, `freeHomeAssistantEntities` dans `LicenseState.swift`.
+2. **Shelly sans limite en gratuit.** Gardé tel quel : les prises et volets Shelly ne
+   comptent nulle part, seuls les variateurs comptent comme des lampes.
+3. **Elgato : gardé, avec l'avertissement** dans la documentation. Son API n'est pas
+   publiée par Elgato, seulement par la communauté.
+4. **Adresse de Home Assistant : sécurité d'abord.** Changer l'hôte, le port ou le
+   schéma efface le jeton du Trousseau et le redemande. Le jeton est enregistré avec
+   l'adresse pour laquelle il a été saisi, donc modifier le fichier de réglages à la
+   main ne le détourne pas non plus. Deux conséquences :
+   - une faute de frappe dans la nouvelle adresse coupe aussi l'ancienne connexion, et
+     il faut ressaisir un jeton pour y revenir ;
+   - une redirection vers une autre adresse, même de `http` vers `https` sur le même
+     hôte, n'est plus suivie. L'app demande de saisir l'adresse finale.
 
 TP-Link Kasa est écarté : les firmwares récents exigent l'email et le mot de passe du
 compte TP-Link. Ces appareils passent par Home Assistant.
@@ -46,7 +51,7 @@ et la 1.4.0 publiée pendant la mission, sans intervention de ma part.
 
 **Par la CI, sur macOS 26 :**
 
-- Compilation en release et 36 tests : Home Assistant (lecture des entités, commandes,
+- Compilation en release et 41 tests : Home Assistant (lecture des entités, commandes,
   erreurs, WebSocket face à un faux serveur), Shelly, Elgato, offre gratuite,
   automatisations, traductions, rendu des écrans. Les données Home Assistant viennent
   d'une vraie instance 2026.12.3.
@@ -66,7 +71,7 @@ et la 1.4.0 publiée pendant la mission, sans intervention de ma part.
 
 **Relecture du code** par un agent indépendant : six points signalés. Quatre étaient de
 vrais défauts, corrigés avec un test. Un ne s'est pas confirmé, test à l'appui. Le
-dernier est la décision 4 ci-dessus.
+dernier est la décision 4 ci-dessus, corrigé depuis.
 
 Défauts qui existaient avant la 2.0 et que j'ai corrigés au passage :
 
@@ -101,6 +106,7 @@ traduite, et son icône se voit mal en mode sombre.
 
 1. Installer la 2.0 par-dessus la 1.4.0 : lampes, scènes et licence toujours là.
 2. Connecter ta vraie instance Home Assistant et couper le Wi-Fi une minute.
-3. Relancer l'app : le jeton doit être retrouvé.
+3. Relancer l'app : le jeton doit être retrouvé. Changer ensuite le port dans l'adresse :
+   le jeton doit être redemandé.
 4. En gratuit, choisir trois entités : les autres cases sont grisées et le bandeau mène
    à Premium.

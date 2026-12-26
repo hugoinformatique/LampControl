@@ -469,11 +469,17 @@ address and the list of devices are in
   without a dot.
 - **From outside**: macOS requires `https://` with a trusted certificate.
   LampControl picks HTTPS for a domain name when you do not specify anything.
+- **Changing the address**: as soon as the host, the port or `http`/`https` changes,
+  LampControl erases the saved token and asks for it again. It is never sent to an
+  address you did not type it for. Keep a copy in a password manager, or create a new
+  token.
+- **Redirects**: if the address redirects to another one, for example from `http` to
+  `https`, LampControl does not follow. Enter the final address directly.
 
 ### Free plan
 
 The free plan shows three entities, in the order they were picked. Premium removes
-the limit. This threshold is provisional until version 2.0 is published.
+the limit.
 
 ### Home Assistant troubleshooting
 

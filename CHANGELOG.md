@@ -12,7 +12,8 @@ All notable changes to LampControl are documented here. The format follows
   entities to show. Lights, switches, climate, covers, vacuums, fans, scenes and
   scripts. Changes arrive live over WebSocket; if it is unavailable the app falls
   back to polling and reconnects on its own. The token is stored in the Keychain
-  and never follows a redirect to another host.
+  with the address it was typed for: changing the host, port or scheme erases it and
+  asks for it again, and it never follows a redirect to another address.
 - **Devices next to lamps** in the menu bar, with a filter by kind and controls
   adapted to each one: mode and target temperature, cover position, vacuum start,
   pause and dock, plug power, fan speed, scene buttons.
@@ -27,8 +28,7 @@ All notable changes to LampControl are documented here. The format follows
 ### Changed
 
 - Free plan: lamps are unchanged (two lamps), plus up to three Home Assistant
-  entities. Home Assistant lights do not use the two lamp slots. *The threshold
-  of three is a proposal, to be confirmed before release.*
+  entities. Home Assistant lights do not use the two lamp slots.
 - The Tuya checklist in Settings only shows to people who use Tuya, and the welcome
   message no longer asks for Tuya credentials.
 - One failing brand no longer hides the devices of the others.

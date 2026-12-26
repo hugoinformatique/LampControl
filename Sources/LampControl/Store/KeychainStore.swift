@@ -1,7 +1,14 @@
 import Foundation
 import Security
 
-final class KeychainStore {
+/// The part of the Keychain a settings store needs, so tests can run without it.
+protocol SecretStore {
+    func readSecret(service: String, account: String) throws -> String
+    func saveSecret(_ secret: String, service: String, account: String) throws
+    func deleteSecret(service: String, account: String) throws
+}
+
+final class KeychainStore: SecretStore {
     private let defaultService = "LampControl.Tuya"
     private let defaultAccount = "tuya-access-secret"
 

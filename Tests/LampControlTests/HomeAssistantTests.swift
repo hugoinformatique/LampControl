@@ -82,13 +82,6 @@ final class HomeAssistantAddressTests: XCTestCase {
             "wss://maison.example.com/api/websocket"
         )
     }
-
-    func testTokenNeverFollowsRedirectsElsewhere() {
-        func allows(_ from: String, _ to: String) -> Bool { SameHostRedirects.allows(from: URL(string: from), to: URL(string: to)) }
-        XCTAssertTrue(allows("http://ha.local/api/states", "https://ha.local/api/states"))
-        XCTAssertFalse(allows("https://ha.local/api/states", "https://evil.example/api/states"))
-        XCTAssertFalse(allows("https://ha.local/api/states", "http://ha.local/api/states"))
-    }
 }
 
 final class HomeAssistantProviderTests: XCTestCase {

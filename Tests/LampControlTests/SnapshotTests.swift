@@ -64,6 +64,13 @@ final class SnapshotTests: XCTestCase {
         refused.homeAssistantStatus = .unauthorized
         try render(screen(SettingsView(route: .homeAssistant)), refused, "reglages-home-assistant-refuse")
 
+        for language in ["fr", "en", "es"] {
+            LocalizedMainBundle.use(language)
+            let moved = HomeAssistantSettingsView(draftAddress: "https://maison.example.com") {}
+            try render(screen(moved), home(), "home-assistant-nouvelle-adresse-\(language)", height: 700)
+        }
+        LocalizedMainBundle.use("fr")
+
         let devices = home().homeDevices
         try render(
             screen(AutomationEditor(isPresented: .constant(true), devices: devices) { _ in }),

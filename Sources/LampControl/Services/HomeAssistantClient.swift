@@ -19,7 +19,7 @@ struct HomeAssistantClient: Sendable {
     static let sharedSession: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 10
-        return URLSession(configuration: configuration, delegate: SameHostRedirects(), delegateQueue: nil)
+        return URLSession(configuration: configuration, delegate: SameOriginRedirects(), delegateQueue: nil)
     }()
 
     func configuration() async throws -> HomeAssistantConfiguration {
@@ -61,6 +61,8 @@ struct HomeAssistantClient: Sendable {
         switch http.statusCode {
         case 200..<300:
             return body
+        case 300..<400:
+            throw HomeAssistantError.redirected
         case 401:
             throw HomeAssistantError.unauthorized
         case 403:
@@ -101,7 +103,7 @@ struct HomeAssistantClient: Sendable {
 
 /// The access token opens the whole house: never let a redirect carry a request
 /// to another host.
-final class SameHostRedirects: NSObject, URLSessionTaskDelegate, Sendable {
+final class SameOriginRedirects: NSObject, URLSessionTaskDelegate, Sendable {
     func urlSession(
         _ session: URLSession,
         task: URLSessionTask,
@@ -112,10 +114,10 @@ final class SameHostRedirects: NSObject, URLSessionTaskDelegate, Sendable {
         completionHandler(Self.allows(from: task.originalRequest?.url, to: request.url) ? request : nil)
     }
 
+    /// http to https on the same host is refused too: it is another address, and
+    /// the token was not typed for it. WebSocket redirects are never followed.
     static func allows(from origin: URL?, to destination: URL?) -> Bool {
-        guard let origin, let destination,
-              let host = origin.host?.lowercased(), host == destination.host?.lowercased() else { return false }
-        // http to https on the same host is fine, the reverse is not.
-        return destination.scheme?.lowercased() == "https" || origin.scheme?.lowercased() == "http"
+        guard let origin = HomeAssistantURL.origin(of: origin) else { return false }
+        return origin == HomeAssistantURL.origin(of: destination)
     }
 }

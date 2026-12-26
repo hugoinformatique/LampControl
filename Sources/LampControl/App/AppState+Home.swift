@@ -155,29 +155,38 @@ extension AppState {
     func loadHomeAssistantSettings() {
         do {
             homeAssistantSettings = try homeAssistantSettingsStore.load()
-            guard homeAssistantSettings.isConfigured else { return }
-            hasHomeAssistantToken = try !homeAssistantSettingsStore.token().isEmpty
+            guard homeAssistantSettings.isConfigured, let url = URL(string: homeAssistantSettings.baseURL) else { return }
+            hasHomeAssistantToken = try !homeAssistantSettingsStore.token(for: url).isEmpty
             restartHomeAssistant()
         } catch {
             report(error)
         }
     }
 
-    /// Checks the address and token before saving anything.
+    /// The saved token only serves the address it was typed for.
+    func canReuseHomeAssistantToken(for address: String) -> Bool {
+        guard hasHomeAssistantToken, let origin = HomeAssistantURL.origin(of: HomeAssistantURL.normalize(address)) else { return false }
+        return origin == HomeAssistantURL.origin(of: URL(string: homeAssistantSettings.baseURL))
+    }
+
+    /// Checks the address and token before saving anything. A new address first
+    /// erases the saved token, which has to be typed again.
     func connectHomeAssistant(address: String, token rawToken: String) async {
         await runBusy {
             guard let url = HomeAssistantURL.normalize(address) else { throw HomeAssistantError.invalidURL }
+            let saved = try homeAssistantSettingsStore.token(for: url)
+            if saved.isEmpty { endHomeAssistantSession() }
             let typed = rawToken.trimmingCharacters(in: .whitespacesAndNewlines)
-            let token = try typed.isEmpty ? homeAssistantSettingsStore.token() : typed
+            let token = typed.isEmpty ? saved : typed
             guard !token.isEmpty else { throw HomeAssistantError.missingToken }
 
-            let client = HomeAssistantClient(baseURL: url, token: token)
+            let client = HomeAssistantClient(baseURL: url, token: token, session: homeAssistantSession)
             let states = try await client.states()
 
-            if !typed.isEmpty { try homeAssistantSettingsStore.saveToken(typed) }
             var next = homeAssistantSettings
             next.baseURL = url.absoluteString
             try homeAssistantSettingsStore.save(next)
+            if !typed.isEmpty { try homeAssistantSettingsStore.saveToken(typed, for: url) }
             homeAssistantSettings = next
             hasHomeAssistantToken = true
             homeAssistantCatalog = Self.catalog(from: states, selected: next.selectedEntityIDs)
@@ -187,13 +196,18 @@ extension AppState {
     }
 
     func disconnectHomeAssistant() {
-        homeAssistantConnection.stop()
         do {
             try homeAssistantSettingsStore.clear()
         } catch {
             report(error)
         }
         homeAssistantSettings = HomeAssistantSettings()
+        endHomeAssistantSession()
+    }
+
+    private func endHomeAssistantSession() {
+        homeAssistantRestartTask?.cancel()
+        homeAssistantConnection.stop()
         hasHomeAssistantToken = false
         homeAssistantCatalog = []
         homeAssistantStatus = .disconnected
@@ -280,7 +294,7 @@ extension AppState {
             }
             homeAssistantConnection.start(
                 provider: provider,
-                socket: HomeAssistantSocket(url: socketURL, token: client.token)
+                socket: HomeAssistantSocket(url: socketURL, token: client.token, session: homeAssistantSession)
             )
         } catch {
             homeAssistantStatus = .unreachable(error.localizedDescription)
@@ -319,9 +333,9 @@ extension AppState {
         guard let url = URL(string: homeAssistantSettings.baseURL), url.host != nil else {
             throw HomeAssistantError.invalidURL
         }
-        let token = try homeAssistantSettingsStore.token()
+        let token = try homeAssistantSettingsStore.token(for: url)
         guard !token.isEmpty else { throw HomeAssistantError.missingToken }
-        return HomeAssistantClient(baseURL: url, token: token)
+        return HomeAssistantClient(baseURL: url, token: token, session: homeAssistantSession)
     }
 
     /// Page where long-lived access tokens are created.

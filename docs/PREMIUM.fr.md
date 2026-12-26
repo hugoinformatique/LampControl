@@ -17,8 +17,8 @@ token Polar ne doit être ajouté dans l'app ni dans le dépôt.
 | Appareils Elgato et Shelly | Comme les lampes pour les Key Light et variateurs, sans limite pour le reste | Illimités |
 | Automatisations, y compris les nouveaux appareils | Non | Oui |
 
-Le seuil de 3 entités est une **proposition à valider avant la sortie de la 2.0**. Il
-se change à un seul endroit : `LicenseEntitlements.freeHomeAssistantEntities` dans
+Le seuil de 3 entités est validé pour la 2.0. Il se change à un seul endroit :
+`LicenseEntitlements.freeHomeAssistantEntities` dans
 `Sources/LampControl/Models/LicenseState.swift`. Les lampes venant de Home Assistant
 comptent parmi ces 3 entités, pas parmi les 2 lampes.
 

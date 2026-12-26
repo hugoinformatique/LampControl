@@ -136,9 +136,8 @@ LampControl uses [Sparkle](https://sparkle-project.org/) for in-app updates.
 
 ## Premium
 
-The free plan covers two lamps and, in version 2.0, three Home Assistant entities
-(threshold still to be confirmed). Premium is a lifetime licence at €5.99, sold
-through Polar. Details in [docs/PREMIUM.fr.md](docs/PREMIUM.fr.md) (French).
+The free plan covers two lamps and, in version 2.0, three Home Assistant entities.
+Premium is a lifetime licence at €5.99, sold through Polar. Details in [docs/PREMIUM.fr.md](docs/PREMIUM.fr.md) (French).
 
 ## Roadmap
 

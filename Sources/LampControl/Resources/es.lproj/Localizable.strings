@@ -448,6 +448,7 @@
 "ha.token" = "Token de acceso de larga duración";
 "ha.token.placeholder" = "Pega el token";
 "ha.token.saved" = "Token guardado, déjalo vacío para conservarlo";
+"ha.token.address.changed" = "Dirección nueva: el token guardado se borrará. Pega uno para esta dirección.";
 "ha.token.hint" = "El token se crea en Home Assistant, en la página Seguridad de tu perfil. Se guarda en el Llavero de este Mac.";
 "ha.token.open" = "Abrir la página Seguridad";
 "ha.connect" = "Conectar";
@@ -472,6 +473,7 @@
 "ha.error.unauthorized" = "Home Assistant rechazó el token. Crea uno nuevo.";
 "ha.error.banned" = "Home Assistant bloquea este Mac. Revisa el archivo ip_bans.yaml.";
 "ha.error.not.ha" = "Esta dirección no responde como Home Assistant.";
+"ha.error.redirected" = "Esta dirección redirige a otra. Escribe directamente la dirección final.";
 "ha.error.unreachable" = "No se puede contactar con Home Assistant. Revisa la dirección y la red.";
 "ha.error.certificate" = "macOS no reconoce el certificado HTTPS de esta dirección.";
 "ha.error.insecure" = "macOS bloquea HTTP hacia esta dirección. Usa la dirección local o HTTPS.";

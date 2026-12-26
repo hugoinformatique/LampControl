@@ -79,7 +79,8 @@ final class AppState: ObservableObject {
     private let wizSettingsStore = WizSettingsStore()
     let elgatoSettingsStore = LocalDeviceSettingsStore(fileName: "elgato-settings.json")
     let shellySettingsStore = LocalDeviceSettingsStore(fileName: "shelly-settings.json")
-    let homeAssistantSettingsStore = HomeAssistantSettingsStore()
+    var homeAssistantSettingsStore = HomeAssistantSettingsStore()
+    var homeAssistantSession = HomeAssistantClient.sharedSession
     let homeAssistantConnection = HomeAssistantConnection()
     private let shortcutSettingsStore = ShortcutSettingsStore()
     private let automationStore = AutomationStore()

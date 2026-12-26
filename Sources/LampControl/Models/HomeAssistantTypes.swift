@@ -26,6 +26,7 @@ enum HomeAssistantError: LocalizedError, Equatable {
     case unauthorized
     case banned
     case notHomeAssistant
+    case redirected
     case unreachable
     case untrustedCertificate
     case insecureConnectionBlocked
@@ -40,6 +41,7 @@ enum HomeAssistantError: LocalizedError, Equatable {
         case .unauthorized:              return L10n.text("ha.error.unauthorized")
         case .banned:                    return L10n.text("ha.error.banned")
         case .notHomeAssistant:          return L10n.text("ha.error.not.ha")
+        case .redirected:                return L10n.text("ha.error.redirected")
         case .unreachable:               return L10n.text("ha.error.unreachable")
         case .untrustedCertificate:      return L10n.text("ha.error.certificate")
         case .insecureConnectionBlocked: return L10n.text("ha.error.insecure")
@@ -151,6 +153,14 @@ enum HomeAssistantURL {
         origin.host = host
         origin.port = parsed.port
         return origin.url
+    }
+
+    /// Scheme, host and port, default port included. Two addresses with the same
+    /// origin are the same server; anything else needs its own token.
+    static func origin(of url: URL?) -> String? {
+        guard let url, let scheme = url.scheme?.lowercased(), let host = url.host?.lowercased(), !host.isEmpty,
+              let defaultPort = ["http": 80, "https": 443][scheme] else { return nil }
+        return "\(scheme)://\(host):\(url.port ?? defaultPort)"
     }
 
     static func webSocket(for baseURL: URL) -> URL? {
