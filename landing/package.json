@@ -23,6 +23,7 @@
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
     "@fontsource-variable/jost": "^6.0.0",
     "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }
 }

@@ -72,7 +72,7 @@ export const fr: Content = {
   },
   brandUi: {
     sheet: 'La fiche', steps: 'Connecter en', fixes: 'Si ça ne marche pas', faq: 'Questions fréquentes', others: 'Vos autres lampes',
-    range: (a, b) => `Blancs pilotés par l’app, de ${a} à ${b} K`,
+    range: (a, b) => `Blancs pilotés par l’app, de ${a} à ${b}\u00a0K`,
     rangeVaries: 'Les blancs et les couleurs disponibles dépendent du modèle',
     internet: 'Internet nécessaire', no: 'Non', yes: 'Oui',
   },
@@ -297,7 +297,7 @@ export const fr: Content = {
       steps: [
         { title: 'Payez sur Polar', text: 'Polar est le vendeur officiel. Il encaisse le paiement et gère la TVA.' },
         { title: 'Recevez la clé', text: 'Elle arrive par e-mail et commence par LAMP. Elle reste aussi disponible dans votre portail client Polar.' },
-        { title: 'Collez-la dans l’app', text: 'Dans Réglages, Premium, cliquez sur Activer. L’e-mail d’achat est facultatif.' },
+        { title: 'Collez-la dans l’app', text: 'Dans Réglages, Premium, cliquez sur Activer. L’adresse d’achat est facultative.' },
       ],
     },
     details: {

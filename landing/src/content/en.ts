@@ -69,7 +69,7 @@ export const en: Content = {
   },
   brandUi: {
     sheet: 'At a glance', steps: 'Connect in', fixes: 'If it does not work', faq: 'Frequently asked questions', others: 'Your other lights',
-    range: (a, b) => `Whites controlled by the app, from ${a} to ${b} K`,
+    range: (a, b) => `Whites controlled by the app, from ${a} to ${b}\u00a0K`,
     rangeVaries: 'Available whites and colours depend on the model',
     internet: 'Internet needed', no: 'No', yes: 'Yes',
   },
