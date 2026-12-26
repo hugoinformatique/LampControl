@@ -61,7 +61,7 @@ final class AppState: ObservableObject {
         FocusMode(identifier: "sleep", displayName: NSLocalizedString("focus.mode.sleep", comment: ""))
     ]
 
-    @Published var updateService = UpdateService()
+    @Published var updateService: UpdateService
     /// Integrations that did not answer the last manual sync.
     private(set) var failedProviders: [LightProviderKind] = []
     /// Set when `message` reports a failure, so the banner can say so in any language.
@@ -98,6 +98,7 @@ final class AppState: ObservableObject {
 
     /// `autostart: false` gives an inert state (no disk, no network), for tests.
     init(autostart: Bool = true) {
+        updateService = UpdateService(startingUpdater: autostart)
         guard autostart else { return }
         loadLicense()
         loadScenes()
