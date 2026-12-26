@@ -102,15 +102,16 @@ const groups = [
 <script>import '../lib/scenes.client.ts';</script>
 
 <style>
-  .hero .beams { --fall: min(78%, 46rem); }
+  .hero .beams { --fall: 25rem; }
   .hero .wrap { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); padding-block: 1rem clamp(2rem, 4vw, 3.5rem); }
-  .hero .say { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(13rem, 58vw, 22rem); }
+  .hero .say { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(12.5rem, 54vw, 20rem); }
   .hero .lead { margin: 1.5rem 0 1.75rem; max-width: 33em; }
   .note { font-size: .9375rem; margin-top: .875rem; }
   .demo { width: min(100%, 23.5rem); }
   .demo .note { padding-inline: .5rem; max-width: 24em; }
   @media (min-width: 60rem) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr) 23.5rem; min-height: min(calc(100svh - var(--bar)), 58rem); align-items: end; }
+    .hero .beams { --fall: min(72%, 42rem); }
     .hero .say { padding-top: 12rem; }
     .demo { align-self: start; }
   }

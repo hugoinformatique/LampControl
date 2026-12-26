@@ -357,6 +357,7 @@ export const fr: Content = {
     licence: {
       h2: 'Licence Premium',
       rows: [
+        { label: 'Fonctions verrouillées depuis la 1.4.0', value: 'Pendant la bêta, Premium était ouvert à tous. Cette période est terminée : l’app affiche deux lampes et une licence rouvre le reste.' },
         { label: 'Clé perdue', value: 'Elle figure dans l’e-mail de Polar et dans votre portail client Polar.' },
         { label: 'Changer de Mac', value: 'Cliquez sur Retirer dans Réglages, Premium sur l’ancien Mac, ou libérez-le depuis le portail Polar. Activez ensuite la clé sur le nouveau.' },
         { label: 'Clé refusée', value: 'Laissez le champ e-mail vide ou saisissez exactement l’adresse utilisée pour l’achat.' },
@@ -373,9 +374,10 @@ export const fr: Content = {
     title: 'Nouveautés de LampControl : le journal des versions',
     description: 'Toutes les versions de LampControl pour macOS : nouvelles marques, raccourcis globaux, éclairage adaptatif, automations et corrections.',
     h1: 'Nouveautés',
-    answer: 'La dernière version publiée de LampControl est la 1.3.3, sortie le 14 mai 2026. Voici l’essentiel de chaque version.',
+    answer: 'La dernière version publiée de LampControl est la 1.4.0, sortie le 26 décembre 2026. Voici l’essentiel de chaque version.',
     full: 'Journal complet sur GitHub',
     releases: [
+      { version: '1.4.0', date: '2026-12-26', items: ['Premium est vendu par Polar : un paiement de 5,99 €, une licence à vie, trois Mac.', 'L’Early Access est terminé. Les installations de la bêta repassent à l’offre gratuite.', 'Le bouton d’achat n’essaie plus d’activer une clé vide.'] },
       { version: '1.3.3', date: '2026-05-14', items: ['Les mises à jour automatiques fonctionnent à nouveau. Elles étaient en panne depuis la 1.3.0.', 'Les réglages de vérification et d’installation automatiques sont conservés d’un lancement à l’autre.', 'L’app cherche une mise à jour au lancement.'] },
       { version: '1.3.2', date: '2026-05-14', items: ['Nouvelle interface, plus calme, avec le verre natif de macOS 26 et un rendu adapté à macOS 13 et suivants.', 'La fenêtre est redevenue fluide, à 60 images par seconde.', 'Un menu par pièce remplace la rangée de boutons.'] },
       { version: '1.3.1', date: '2026-05-13', items: ['Les raccourcis clavier globaux répondent même quand une autre app est au premier plan, sans autorisation d’accessibilité.', 'Les zones cliquables des petits boutons sont plus grandes.'] },

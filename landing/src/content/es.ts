@@ -354,6 +354,7 @@ export const es: Content = {
     licence: {
       h2: 'Licencia Premium',
       rows: [
+        { label: 'Funciones bloqueadas desde la 1.4.0', value: 'Durante la beta, Premium estaba abierto a todos. Ese periodo ha terminado: la app muestra dos luces y una licencia abre el resto.' },
         { label: 'Clave perdida', value: 'Está en el correo de Polar y en tu portal de cliente de Polar.' },
         { label: 'Cambiar de Mac', value: 'Retira la licencia en Ajustes, Premium en el Mac antiguo, o libéralo desde el portal de Polar. Después activa la clave en el nuevo.' },
         { label: 'Clave rechazada', value: 'Deja vacío el campo de correo o escribe exactamente la dirección usada en la compra.' },
@@ -370,9 +371,10 @@ export const es: Content = {
     title: 'Novedades de LampControl: historial de versiones',
     description: 'Todas las versiones de LampControl para macOS: nuevas marcas, atajos globales, iluminación adaptativa, automatizaciones y correcciones.',
     h1: 'Novedades',
-    answer: 'La última versión publicada de LampControl es la 1.3.3, del 14 de mayo de 2026. Esto es lo esencial de cada versión.',
+    answer: 'La última versión publicada de LampControl es la 1.4.0, del 26 de diciembre de 2026. Esto es lo esencial de cada versión.',
     full: 'Historial completo en GitHub',
     releases: [
+      { version: '1.4.0', date: '2026-12-26', items: ['Polar vende Premium: un pago de 5,99 €, una licencia de por vida, tres Mac.', 'El Early Access ha terminado. Las instalaciones de la beta vuelven al plan gratuito.', 'El botón de compra ya no intenta activar una clave vacía.'] },
       { version: '1.3.3', date: '2026-05-14', items: ['Las actualizaciones automáticas vuelven a funcionar. Estaban rotas desde la 1.3.0.', 'Los ajustes de comprobación e instalación automáticas se conservan entre inicios.', 'La app busca una actualización al iniciarse.'] },
       { version: '1.3.2', date: '2026-05-14', items: ['Nueva interfaz, más tranquila, con el vidrio nativo de macOS 26 y un aspecto adaptado a macOS 13 y posteriores.', 'La ventana vuelve a ser fluida, a 60 imágenes por segundo.', 'Un menú por habitación sustituye a la fila de botones.'] },
       { version: '1.3.1', date: '2026-05-13', items: ['Los atajos de teclado globales responden aunque otra app esté en primer plano, sin permiso de accesibilidad.', 'Los botones pequeños tienen una zona de clic más amplia.'] },

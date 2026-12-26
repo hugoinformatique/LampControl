@@ -354,6 +354,7 @@ export const en: Content = {
     licence: {
       h2: 'Premium licence',
       rows: [
+        { label: 'Features locked since 1.4.0', value: 'During the beta, Premium was open to everyone. That period is over: the app shows two lights, and a licence unlocks the rest.' },
         { label: 'Lost key', value: 'It is in the email from Polar and in your Polar customer portal.' },
         { label: 'Changing Macs', value: 'Remove the licence in Settings, Premium on the old Mac, or free it from the Polar portal. Then activate the key on the new one.' },
         { label: 'Key refused', value: 'Leave the email field empty, or enter the exact address used for the purchase.' },
@@ -370,9 +371,10 @@ export const en: Content = {
     title: 'What’s new in LampControl: release notes',
     description: 'Every LampControl release for macOS: new brands, global shortcuts, adaptive lighting, automations and fixes.',
     h1: 'What’s new',
-    answer: 'The latest published version of LampControl is 1.3.3, released on 14 May 2026. Here are the main points of each release.',
+    answer: 'The latest published version of LampControl is 1.4.0, released on 26 December 2026. Here are the main points of each release.',
     full: 'Full changelog on GitHub',
     releases: [
+      { version: '1.4.0', date: '2026-12-26', items: ['Premium is sold by Polar: one €5.99 payment, a lifetime licence, three Macs.', 'Early Access is over. Beta installs return to the free plan.', 'The purchase button no longer tries to activate an empty key.'] },
       { version: '1.3.3', date: '2026-05-14', items: ['Automatic updates work again. They had been broken since 1.3.0.', 'Automatic check and install settings are kept between launches.', 'The app looks for an update at launch.'] },
       { version: '1.3.2', date: '2026-05-14', items: ['A new, calmer interface, with native glass on macOS 26 and an adapted look on macOS 13 and later.', 'The window is smooth again, at 60 frames per second.', 'One menu per room replaces the row of buttons.'] },
       { version: '1.3.1', date: '2026-05-13', items: ['Global keyboard shortcuts respond even when another app is in front, with no accessibility permission.', 'Small buttons have larger click areas.'] },
