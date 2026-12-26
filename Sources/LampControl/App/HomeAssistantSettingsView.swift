@@ -227,7 +227,7 @@ struct HomeAssistantSettingsView: View {
                 Text(entry.name)
                     .font(LCTypo.bodyMedium())
                     .lineLimit(1)
-                Text(L10n.text(entry.isMissing ? "ha.entity.missing" : (isLocked ? "ha.entity.locked" : entry.id)))
+                Text(entry.isMissing ? L10n.text("ha.entity.missing") : isLocked ? L10n.text("ha.entity.locked") : entry.id)
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(entry.isMissing || isLocked ? LCPalette.warning : LCPalette.muted)
                     .lineLimit(1)

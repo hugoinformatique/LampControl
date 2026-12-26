@@ -6,7 +6,7 @@
 
 /* Vue Lampes */
 "lamps.welcome.title" = "Bienvenue dans LampControl";
-"lamps.welcome.subtitle" = "Ajoutez vos identifiants Tuya pour commencer";
+"lamps.welcome.subtitle" = "Connectez une marque ou Home Assistant pour commencer";
 "lamps.open.settings" = "Ouvrir les réglages Tuya";
 "lamps.empty.title" = "Aucune lampe trouvée";
 "lamps.empty.subtitle" = "Vérifiez que vos lampes sont allumées et liées au compte Smart Life";

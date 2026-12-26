@@ -493,7 +493,7 @@ struct LCBrightnessSlider: View {
                         .foregroundStyle(.white.opacity(0.92))
                         .padding(.leading, 10)
                     Spacer()
-                    Text("\(Int(round(progress * 100)))%")
+                    Text(L10n.percent(Int(round(progress * 100))))
                         .font(.system(size: 10, weight: .semibold).monospacedDigit())
                         .foregroundStyle(.white.opacity(0.92))
                         .padding(.trailing, 10)

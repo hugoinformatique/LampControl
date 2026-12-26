@@ -44,7 +44,36 @@ et la 1.4.0 publiée pendant la mission, sans intervention de ma part.
 
 ## Ce qui est vérifié
 
-@@VERIF@@
+**Par la CI, sur macOS 26 :**
+
+- Compilation en release et 36 tests : Home Assistant (lecture des entités, commandes,
+  erreurs, WebSocket face à un faux serveur), Shelly, Elgato, offre gratuite,
+  automatisations, traductions, rendu des écrans. Les données Home Assistant viennent
+  d'une vraie instance 2026.12.3.
+- Pour savoir si les tests servent à quelque chose, j'ai introduit 22 bugs volontaires
+  sur une branche jetable, supprimée depuis : les 22 ont fait échouer le test prévu.
+- Les écrans sont dessinés par macOS et publiés en images (artefact `captures` de
+  chaque run) : clair, sombre, trois langues, états vide et refusé. Les défauts vus
+  dessus sont corrigés.
+
+**Hors CI, sur Linux :**
+
+- Le code réseau de l'app contre une vraie instance Home Assistant 2026.12.3 avec ses
+  appareils de démonstration : lecture, toutes les commandes, mauvais jeton, serveur
+  arrêté, coupure réseau et reprise automatique. Le WebSocket passait par un petit
+  relais, à cause d'une limite de Swift sur Linux.
+
+**Relecture du code** par un agent indépendant : six points signalés. Quatre étaient de
+vrais défauts, corrigés avec un test. Un ne s'est pas confirmé, test à l'appui. Le
+dernier est la décision 4 ci-dessus.
+
+Défauts qui existaient avant la 2.0 et que j'ai corrigés au passage :
+
+- Les automatisations chargées au lancement n'étaient jamais programmées.
+- Une marque en panne masquait les appareils des autres.
+- Un utilisateur équipé seulement en Nanoleaf ou WiZ n'avait pas de synchro automatique.
+- Le HTTP vers une adresse IP, utilisé par Nanoleaf, est bloqué depuis macOS 14 selon la
+  documentation d'Apple. `Info.plist` l'autorise maintenant sur le réseau local.
 
 ## Ce qui n'est pas vérifié
 

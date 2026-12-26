@@ -253,7 +253,12 @@ private struct HomeDeviceRow: View {
     }
 
     private func modePicker(_ climate: ClimateState) -> some View {
-        HStack(spacing: LCSpacing.xxs) {
+        // Heat pumps have up to seven modes: beyond four, names no longer fit on one row.
+        let columns = Array(
+            repeating: GridItem(.flexible(), spacing: LCSpacing.xxs),
+            count: min(4, max(1, climate.modes.count))
+        )
+        return LazyVGrid(columns: columns, spacing: LCSpacing.xxs) {
             ForEach(climate.modes, id: \.self) { mode in
                 let isSelected = climate.mode == mode
                 Button {
