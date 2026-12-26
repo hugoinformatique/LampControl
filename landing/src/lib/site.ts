@@ -13,7 +13,7 @@ export const PRICE = '5.99';
  */
 export const LEGAL: { publisher: Record<'name' | 'form' | 'address' | 'siret' | 'vat' | 'phone' | 'email' | 'director', string | null>; host: Record<'name' | 'address' | 'phone', string | null> } = {
   publisher: { name: 'Hugo Informatique (Hugo Laurent)', form: 'Entrepreneur individuel (micro-entreprise)', address: '377 avenue de Provence, 07500 Guilherand-Granges, France', siret: '929 893 246 00025', vat: 'FR05 929 893 246', phone: '+33 7 66 76 73 67', email: SUPPORT, director: 'Hugo Laurent' },
-  host: { name: 'Hostinger International Ltd.', address: '61 Lordou Vironos Street, 6023 Larnaca, Chypre', phone: null },
+  host: { name: 'Hostinger International Ltd.', address: '61 Lordou Vironos Street, 6023 Larnaca, Chypre' },
 };
 export const TERMINAL =
   `curl -fsSL https://api.github.com/repos/hugoinformatique/LampControl/releases/latest | grep browser_download_url | cut -d '"' -f 4 | xargs curl -L -o ~/Downloads/LampControl.dmg && open ~/Downloads/LampControl.dmg`;

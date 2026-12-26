@@ -464,7 +464,7 @@ export const es: Content = {
     answer: 'Hugo Informatique edita el sitio lampcontrol.app y la app LampControl.',
     todo: 'Por completar',
     publisher: { h2: 'Editor', name: 'Nombre', form: 'Forma jurídica', address: 'Dirección', siret: 'SIRET (número de empresa francés)', vat: 'Número de IVA', phone: 'Teléfono', email: 'Correo', director: 'Responsable de la publicación' },
-    host: { h2: 'Alojamiento', name: 'Nombre', address: 'Dirección', phone: 'Teléfono' },
+    host: { h2: 'Alojamiento', name: 'Nombre', address: 'Dirección' },
     sections: [
       { h2: 'Venta de Premium', text: 'Polar es el vendedor oficial de la licencia Premium. Cobra el pago y gestiona el IVA.' },
       { h2: 'Código y marcas', text: 'El código de LampControl se publica con licencia MIT. Las marcas citadas pertenecen a sus respectivos propietarios. LampControl es una app independiente.' },

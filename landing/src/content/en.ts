@@ -464,7 +464,7 @@ export const en: Content = {
     answer: 'The lampcontrol.app website and the LampControl app are published by Hugo Informatique.',
     todo: 'To be completed',
     publisher: { h2: 'Publisher', name: 'Name', form: 'Legal form', address: 'Address', siret: 'SIRET (French company number)', vat: 'VAT number', phone: 'Phone', email: 'Email', director: 'Publication director' },
-    host: { h2: 'Host', name: 'Name', address: 'Address', phone: 'Phone' },
+    host: { h2: 'Host', name: 'Name', address: 'Address' },
     sections: [
       { h2: 'Premium sales', text: 'Polar is the official seller of the Premium licence. It takes the payment and handles VAT.' },
       { h2: 'Code and trademarks', text: 'The LampControl code is published under the MIT licence. The trademarks mentioned belong to their respective owners. LampControl is an independent app.' },

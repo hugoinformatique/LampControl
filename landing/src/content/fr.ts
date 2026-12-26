@@ -467,7 +467,7 @@ export const fr: Content = {
     answer: 'Le site lampcontrol.app et l’app LampControl sont édités par Hugo Informatique.',
     todo: 'À compléter',
     publisher: { h2: 'Éditeur', name: 'Nom', form: 'Forme juridique', address: 'Adresse', siret: 'SIRET', vat: 'Numéro de TVA', phone: 'Téléphone', email: 'E-mail', director: 'Directeur de la publication' },
-    host: { h2: 'Hébergeur', name: 'Nom', address: 'Adresse', phone: 'Téléphone' },
+    host: { h2: 'Hébergeur', name: 'Nom', address: 'Adresse' },
     sections: [
       { h2: 'Vente de Premium', text: 'Polar est le vendeur officiel de la licence Premium. Il encaisse le paiement et gère la TVA.' },
       { h2: 'Code et marques', text: 'Le code de LampControl est publié sous licence MIT. Les marques citées appartiennent à leurs propriétaires respectifs. LampControl est une app indépendante.' },
