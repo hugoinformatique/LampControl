@@ -4,13 +4,14 @@ enum LampControlError: LocalizedError {
     case configuration(String)
     case keychain(String)
     case tuya(String)
+    case device(String)
     case http(Int)
     case invalidResponse
     case offline
 
     var errorDescription: String? {
         switch self {
-        case .configuration(let message), .keychain(let message), .tuya(let message):
+        case .configuration(let message), .keychain(let message), .tuya(let message), .device(let message):
             return message
         case .http(let status):
             return "Tuya HTTP \(status). Vérifiez la région, les identifiants et les services Cloud activés."
