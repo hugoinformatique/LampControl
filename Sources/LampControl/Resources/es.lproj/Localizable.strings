@@ -505,3 +505,4 @@
 "focus.mode.donotdisturb" = "No molestar";
 "focus.mode.focus" = "Concentración";
 "focus.mode.sleep" = "Descanso";
+"error.keychain.delete" = "No se pudo eliminar el elemento del Llavero (%d).";

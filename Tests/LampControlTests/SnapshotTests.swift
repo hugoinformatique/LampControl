@@ -125,6 +125,7 @@ final class SnapshotTests: XCTestCase {
     // MARK: Drawing
 
     private func render(_ view: some View, _ state: AppState, _ name: String, height: CGFloat? = nil, dark: Bool = false) throws {
+        FileHandle.standardError.write(Data("capture \(name)\n".utf8))
         let size = NSSize(width: state.preferredPopoverSize.width, height: height ?? state.preferredPopoverSize.height)
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false

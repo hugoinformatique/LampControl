@@ -505,3 +505,4 @@
 "focus.mode.donotdisturb" = "Ne pas déranger";
 "focus.mode.focus" = "Concentration";
 "focus.mode.sleep" = "Sommeil";
+"error.keychain.delete" = "Suppression impossible dans le Trousseau (%d).";

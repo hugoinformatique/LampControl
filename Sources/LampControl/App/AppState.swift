@@ -962,7 +962,9 @@ final class AppState: ObservableObject {
 
         if succeeded.isEmpty, let firstError { throw firstError }
 
-        // Read the current state only now: Home Assistant may have pushed changes meanwhile.
+        // Read the current state only now: Home Assistant may have pushed changes
+        // meanwhile, and a brand may have been removed.
+        synced = stillWanted(synced)
         let kept = Set(configuredProviderKinds).subtracting(succeeded)
         setDevices(
             lamps: lamps.filter { kept.contains($0.providerID) } + synced.lamps,
@@ -985,9 +987,7 @@ final class AppState: ObservableObject {
         let lampIds = Set(sortedLamps.map(\.id))
         if !selectedLampIds.isSubset(of: lampIds) { selectedLampIds.formIntersection(lampIds) }
         if !expandedLampIds.isSubset(of: lampIds) { expandedLampIds.formIntersection(lampIds) }
-        if let filter = deviceFilter, filter != .light, !sortedDevices.contains(where: { $0.kind == filter }) {
-            deviceFilter = nil
-        }
+        if let filter = deviceFilter, !availableDeviceKinds.contains(filter) { deviceFilter = nil }
     }
 
     func makeLightProvider(for lamp: LampDevice) throws -> any LightProvider {
@@ -1257,15 +1257,19 @@ final class AppState: ObservableObject {
 
     func startAutomationScheduler() {
         automationScheduler.onFire = { [weak self] automation in
-            guard let self else { return }
-            var updated = automation
-            updated.lastFiredDate = Date()
-            if let idx = self.automations.firstIndex(where: { $0.id == automation.id }) {
-                self.automations[idx] = updated
-            }
-            Task { await self.executeAutomationAction(automation.action) }
+            Task { await self?.automationIsDue(automation) }
         }
         automationScheduler.start(with: automations)
+    }
+
+    /// Automations saved during the beta or a former Premium stay on disk: they must
+    /// not run on the free plan.
+    func automationIsDue(_ automation: Automation) async {
+        guard licenseState.entitlements.canUseAutomations else { return }
+        if let index = automations.firstIndex(where: { $0.id == automation.id }) {
+            automations[index].lastFiredDate = Date()
+        }
+        await executeAutomationAction(automation.action)
     }
 
     private func loadAutomations() {

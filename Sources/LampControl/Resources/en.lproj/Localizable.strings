@@ -505,3 +505,4 @@
 "focus.mode.donotdisturb" = "Do Not Disturb";
 "focus.mode.focus" = "Focus";
 "focus.mode.sleep" = "Sleep";
+"error.keychain.delete" = "Could not delete the item from the Keychain (%d).";

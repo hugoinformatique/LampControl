@@ -72,7 +72,37 @@ extension AppState {
     private func refreshProvider(_ kind: LightProviderKind) async {
         guard let provider = try? makeLightProvider(for: kind) as? any HomeProvider,
               let snapshot = try? await provider.syncHome() else { return }
-        replaceDevices(of: kind, with: snapshot)
+        replaceDevices(of: kind, with: stillWanted(snapshot))
+    }
+
+    /// Drops what was removed from the settings while the request was running.
+    func stillWanted(_ snapshot: HomeSnapshot) -> HomeSnapshot {
+        let configured = Set(configuredProviderKinds)
+        let entities = Set(activeHomeAssistantEntityIDs)
+        func isWanted(_ kind: LightProviderKind, _ nativeID: String) -> Bool {
+            configured.contains(kind) && (kind != .homeAssistant || entities.contains(nativeID))
+        }
+        return HomeSnapshot(
+            lamps: snapshot.lamps.filter { isWanted($0.providerID, $0.nativeID) },
+            devices: snapshot.devices.filter { isWanted($0.providerID, $0.nativeID) }
+        )
+    }
+
+    /// Home Assistant may announce an entity after the first sync: while it starts,
+    /// some integrations are not loaded yet.
+    func applyLive(_ update: HomeUpdate) {
+        switch update {
+        case .lamp(let lamp):
+            guard let current = lamps.first(where: { $0.id == lamp.id }) else {
+                return setDevices(lamps: lamps + [lamp], devices: homeDevices)
+            }
+            if current != lamp { updateLamp(lamp) }
+        case .device(let device):
+            guard homeDevices.contains(where: { $0.id == device.id }) else {
+                return setDevices(lamps: lamps, devices: homeDevices + [device])
+            }
+            updateDevice(device)
+        }
     }
 
     func replaceDevices(of kind: LightProviderKind, with snapshot: HomeSnapshot) {
@@ -243,12 +273,7 @@ extension AppState {
                 self?.lastSyncDate = Date()
             }
             homeAssistantConnection.onUpdate = { [weak self] update in
-                switch update {
-                case .lamp(let lamp):
-                    if self?.lamps.first(where: { $0.id == lamp.id }) != lamp { self?.updateLamp(lamp) }
-                case .device(let device):
-                    self?.updateDevice(device)
-                }
+                self?.applyLive(update)
             }
             homeAssistantConnection.start(
                 provider: provider,

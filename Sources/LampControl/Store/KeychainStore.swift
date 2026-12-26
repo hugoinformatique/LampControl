@@ -60,7 +60,7 @@ final class KeychainStore {
     func deleteSecret(service: String, account: String) throws {
         let status = SecItemDelete(baseQuery(service: service, account: account) as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else {
-            throw LampControlError.keychain("Suppression Keychain impossible (\(status)).")
+            throw LampControlError.keychain(L10n.format("error.keychain.delete", Int(status)))
         }
     }
 

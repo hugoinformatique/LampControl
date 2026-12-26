@@ -8,6 +8,8 @@ private final class FakeHomeAssistant: @unchecked Sendable {
     private let listener: NWListener
     private let queue = DispatchQueue(label: "fake-ha")
     private let token: String
+    /// Called when a client goes away.
+    var onClose: (() -> Void)?
 
     init(token: String) throws {
         self.token = token
@@ -44,8 +46,13 @@ private final class FakeHomeAssistant: @unchecked Sendable {
     }
 
     private func receive(on connection: NWConnection) {
-        connection.receiveMessage { [weak self] data, _, _, error in
-            guard let self, error == nil else { return }
+        connection.receiveMessage { [weak self] data, context, _, error in
+            guard let self else { return }
+            let isClosing = (context?.protocolMetadata(definition: NWProtocolWebSocket.definition) as? NWProtocolWebSocket.Metadata)?.opcode == .close
+            if error != nil || isClosing || (data == nil && context == nil) {
+                self.onClose?()
+                return
+            }
             if let data, let message = try? JSONDecoder().decode(JSONValue.self, from: data) {
                 self.answer(message, on: connection)
             }
@@ -97,6 +104,22 @@ final class HomeAssistantSocketTests: XCTestCase {
             .changed(HomeAssistantEntity(entityID: "sensor.a_battery", state: "57")),
             .removed("switch.ac")
         ])
+    }
+
+    /// Disconnecting, or unticking a device, leaves the loop in the middle of an event.
+    func testLeavingTheLoopClosesTheConnection() async throws {
+        let server = try FakeHomeAssistant(token: "good")
+        defer { server.stop() }
+        let closed = expectation(description: "connection closed")
+        closed.assertForOverFulfill = false
+        server.onClose = { closed.fulfill() }
+        let socket = HomeAssistantSocket(url: try await server.start(), token: "good")
+
+        struct Failure: Error {}
+        do {
+            for try await _ in socket.events(for: ["switch.ac"]) { throw Failure() }
+        } catch {}
+        await fulfillment(of: [closed], timeout: 5)
     }
 
     func testRefusedTokenIsReportedAsSuch() async throws {

@@ -5,14 +5,22 @@ private final class FakeLights: LightProvider {
     let kind: LightProviderKind
     let displayName = "fake"
     var result: Result<[LampDevice], Error>
+    var beforeAnswer: (() async -> Void)?
+    private(set) var powerCalls = 0
 
     init(_ kind: LightProviderKind, _ result: Result<[LampDevice], Error>) {
         self.kind = kind
         self.result = result
     }
 
-    func syncLights() async throws -> [LampDevice] { try result.get() }
-    func setPower(deviceId: String, value: Bool) async throws -> LampDevice { try result.get()[0].withPower(value) }
+    func syncLights() async throws -> [LampDevice] {
+        await beforeAnswer?()
+        return try result.get()
+    }
+    func setPower(deviceId: String, value: Bool) async throws -> LampDevice {
+        powerCalls += 1
+        return try result.get()[0].withPower(value)
+    }
     func setBrightness(deviceId: String, value: Int) async throws -> LampDevice { try result.get()[0] }
     func setTemperature(deviceId: String, value: Int) async throws -> LampDevice { try result.get()[0] }
     func setColor(deviceId: String, color: HSVColor) async throws -> LampDevice { try result.get()[0] }
@@ -53,11 +61,11 @@ final class AppStateTests: XCTestCase {
     func testFreePlanKeepsItsLampsAndCapsHomeAssistant() {
         let state = AppState(autostart: false)
         state.lamps = [.stub("a", provider: .homeAssistant), .stub("b"), .stub("c"), .stub("d")]
-        state.homeAssistantSettings.selectedEntityIDs = ["light.1", "light.2", "light.3", "light.4", "light.5"]
+        state.homeAssistantSettings.selectedEntityIDs = ["a", "light.2", "light.3", "light.4", "light.5"]
 
         XCTAssertEqual(state.visibleLamps.map(\.nativeID), ["a", "b", "c"], "Home Assistant lights must not take the two free lamps")
         XCTAssertEqual(state.hiddenLampCount, 1)
-        XCTAssertEqual(state.activeHomeAssistantEntityIDs, ["light.1", "light.2", "light.3"])
+        XCTAssertEqual(state.activeHomeAssistantEntityIDs, ["a", "light.2", "light.3"])
         XCTAssertFalse(state.canSelectMoreHomeAssistantEntities)
 
         state.licenseState = premium
@@ -82,7 +90,47 @@ final class AppStateTests: XCTestCase {
         XCTAssertEqual(home.commands, [.setPower(true)])
     }
 
+    func testSavedAutomationsDoNotRunOnTheFreePlan() async {
+        let state = AppState(autostart: false)
+        let lights = FakeLights(.wiz, .success([.stub("w")]))
+        state.lightProviders[.wiz] = lights
+        state.lamps = [.stub("w")]
+        let automation = Automation(name: "Nuit", hour: 23, minute: 0, action: .powerOffAll)
+        state.automations = [automation]
+
+        await state.automationIsDue(automation)
+        XCTAssertEqual(lights.powerCalls, 0)
+        XCTAssertNil(state.automations[0].lastFiredDate)
+
+        state.licenseState = premium
+        await state.automationIsDue(automation)
+        XCTAssertEqual(lights.powerCalls, 1)
+        XCTAssertNotNil(state.automations[0].lastFiredDate)
+    }
+
     // MARK: Sync
+
+    func testLateEntityAppearsAndEmptyFilterIsCleared() {
+        let state = AppState(autostart: false)
+        state.lamps = [.stub("a")]
+        state.applyLive(.device(plug))
+        XCTAssertEqual(state.homeDevices, [plug], "Home Assistant can announce an entity after the first sync")
+
+        state.deviceFilter = .light
+        state.setDevices(lamps: [], devices: [plug])
+        XCTAssertNil(state.deviceFilter, "a filter without a chip to leave it would lock the list")
+    }
+
+    func testRemovedBrandDoesNotComeBackFromARunningSync() async throws {
+        let state = AppState(autostart: false)
+        state.wizSettings.devices = [WizDevice(name: "w", host: "10.0.0.1")]
+        let lights = FakeLights(.wiz, .success([.stub("w")]))
+        lights.beforeAnswer = { @MainActor in state.wizSettings.devices = [] }
+        state.lightProviders[.wiz] = lights
+
+        try await state.refreshDevices()
+        XCTAssertEqual(state.lamps, [])
+    }
 
     func testOneFailingBrandDoesNotHideTheOthers() async throws {
         let state = AppState(autostart: false)
