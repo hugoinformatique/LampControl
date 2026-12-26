@@ -30,13 +30,13 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) {
   color-scheme: dark;
   --page: #101113; --wall: #17181b; --deep: #0b0c0d; --ink: #f4f2ed; --mute: #aeb0b3;
-  --line: rgb(255 255 255 / .15); --glass: rgb(30 31 34 / .66); --glass-edge: rgb(255 255 255 / .14);
+  --line: rgb(255 255 255 / .15); --glass: rgb(30 31 34 / .8); --glass-edge: rgb(255 255 255 / .14);
   --blend: screen; --gain: .94; --core: .5; --grain: .13;
 } }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --page: #101113; --wall: #17181b; --deep: #0b0c0d; --ink: #f4f2ed; --mute: #aeb0b3;
-  --line: rgb(255 255 255 / .15); --glass: rgb(30 31 34 / .66); --glass-edge: rgb(255 255 255 / .14);
+  --line: rgb(255 255 255 / .15); --glass: rgb(30 31 34 / .8); --glass-edge: rgb(255 255 255 / .14);
   --blend: screen; --gain: .94; --core: .5; --grain: .13;
 }
 
