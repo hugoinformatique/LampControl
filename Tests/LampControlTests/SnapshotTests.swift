@@ -25,10 +25,10 @@ final class SnapshotTests: XCTestCase {
     func testMenuBar() throws {
         for language in ["fr", "en", "es"] {
             LocalizedMainBundle.use(language)
-            try render(ControlCenterView(), home(), "maison-\(language)", height: 1500)
+            try render(screen(LampsView()), home(), "maison-\(language)", height: 1500)
         }
         LocalizedMainBundle.use("fr")
-        try render(ControlCenterView(), home(), "maison-sombre", height: 1500, dark: true)
+        try render(screen(LampsView()), home(), "maison-sombre", height: 1500, dark: true)
         try render(ControlCenterView(), home(), "popover")
 
         let climate = home()

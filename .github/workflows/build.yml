@@ -7,6 +7,7 @@ on:
 jobs:
   build:
     runs-on: macos-26
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Select latest Xcode
@@ -16,10 +17,23 @@ jobs:
           swift --version
       - name: Compile
         run: swift build -c release
+
+  tests:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select latest Xcode
+        run: |
+          LATEST_XCODE="$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$LATEST_XCODE" ] && sudo xcode-select -s "$LATEST_XCODE"
+          swift --version
+      - name: Compile tests
+        run: swift build --build-tests
       - name: Tests
         env:
           LC_SNAPSHOT_DIR: ${{ runner.temp }}/captures
-        run: if [ -d Tests ]; then swift test; fi
+        run: ./scripts/run_tests.sh
       # Rendus des écrans, pour relire l'interface sans Mac sous la main.
       - name: Captures
         if: always()
