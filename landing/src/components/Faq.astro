@@ -1,0 +1,26 @@
+---
+import type { QA } from '../content/types.ts';
+interface Props { items: QA[]; open?: boolean }
+const { items, open = false } = Astro.props;
+---
+<div>
+  {items.map((x) => (
+    <details open={open}>
+      <summary><h3>{x.q}</h3><span aria-hidden="true"></span></summary>
+      <p>{x.a}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.25rem 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font-weight: 500; }
+  /* Un petit interrupteur mural : il bascule quand la réponse s'ouvre. */
+  span { flex: none; position: relative; width: 1.125rem; height: 1.75rem; border: 1.5px solid var(--ink); border-radius: .3rem; }
+  span::after { content: ''; position: absolute; inset: 2px 2px auto; height: calc(50% - 2px); border-radius: .125rem; background: var(--ink); transition: transform .2s var(--out), background-color .2s; }
+  [open] span::after { transform: translateY(100%); background: var(--lit); box-shadow: 0 0 0 1.5px var(--ink); }
+  p { color: var(--mute); max-width: 42em; padding: 0 3rem 1.75rem 0; }
+</style>

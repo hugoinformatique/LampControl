@@ -1,0 +1,136 @@
+---
+import { CONTENT } from '../content/index.ts';
+import { BRANDS, ROUTES, type Lang } from '../lib/routes.ts';
+import { BRAND_NAME, LOCAL } from '../lib/light.ts';
+import { DEMO_LAMPS } from '../lib/demo.ts';
+import { css, kelvin } from '../lib/light.ts';
+import { DOWNLOAD, REPO } from '../lib/site.ts';
+import { organization, softwareApplication } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import Beams from '../components/Beams.astro';
+import Demo from '../components/Demo.astro';
+import Keys from '../components/Keys.astro';
+import Day from '../components/Day.astro';
+import Offers from '../components/Offers.astro';
+import Faq from '../components/Faq.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const h = t.home;
+const lamps = BRANDS.map((b) => ({ c: DEMO_LAMPS[b].c, b: DEMO_LAMPS[b].b / 100 }));
+const groups = [
+  { title: h.brands.local, text: h.brands.localText, items: BRANDS.filter((b) => LOCAL[b]) },
+  { title: h.brands.cloud, text: h.brands.cloudText, items: BRANDS.filter((b) => !LOCAL[b]) },
+];
+---
+<Base lang={lang} page="home" meta={h} graph={[organization(t), softwareApplication(t, lang)]}>
+  <section class="hero wall" data-hero>
+    <Beams lamps={lamps} strike />
+    <div class="wrap">
+      <div class="say">
+        <h1>{h.h1}</h1>
+        <p class="lead">{h.answer}</p>
+        <div class="actions">
+          <a class="btn" href={DOWNLOAD}>{t.cta.download}</a>
+          <a class="link" href={ROUTES.pricing[lang]}>{t.cta.seePricing}</a>
+        </div>
+        <p class="note">{t.cta.downloadNote}</p>
+      </div>
+      <div class="demo"><Demo t={t} /><p class="note">{t.demo.caption}</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id={t.nav.brands.toLowerCase()}>
+    <div class="split intro"><h2>{h.brands.h2}</h2><p class="lead">{h.brands.text}</p></div>
+    <div class="nets">
+      {groups.map((g) => (
+        <div>
+          <h3>{g.title}</h3>
+          <p class="mute">{g.text}</p>
+          <ul>
+            {g.items.map((b) => (
+              <li><a href={ROUTES[b][lang]} style={`--c:${DEMO_LAMPS[b].c}`}><span class="big">{BRAND_NAME[b]}</span><span class="needs">{t.brands[b].needs}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="after">{h.brands.oem} <a href={ROUTES.soon[lang]}>{h.brands.soon}</a>.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="split intro"><h2>{h.keys.h2}</h2><div class="lead"><p>{h.keys.text}</p><p class="try">{h.keys.try}</p></div></div>
+    <Keys t={t} />
+  </section>
+
+  <section class="section wrap">
+    <div class="split intro"><h2>{h.day.h2}</h2><p class="lead">{h.day.text}</p></div>
+    <Day t={t} lang={lang} />
+  </section>
+
+  <section class="section wrap">
+    <div class="split intro"><h2>{h.offer.h2}</h2><p class="lead">{h.offer.text} <a href={ROUTES.pricing[lang]}>{t.cta.seePricing}</a></p></div>
+    <Offers t={t} />
+  </section>
+
+  <section class="section wrap split">
+    <h2>{h.trust.h2}</h2>
+    <div><p class="lead">{h.trust.text}</p><a class="link" href={REPO}>{h.trust.link}</a></div>
+  </section>
+
+  <figure class="section wrap">
+    <blockquote>{h.quote.text}</blockquote>
+    <figcaption class="mute">{h.quote.by}</figcaption>
+  </figure>
+
+  <section class="section wrap split">
+    <h2>{h.faq.h2}</h2>
+    <div><Faq items={h.faq.pick.map((i) => t.faq.items[i])} /><a class="link more" href={ROUTES.faq[lang]}>{h.faq.all}</a></div>
+  </section>
+
+  <section class="start wall">
+    <Beams lamps={[{ c: css(kelvin(2700)), b: 1 }, { c: css(kelvin(3600)), b: 0.9 }]} spread="4%" />
+    <div class="wrap">
+      <h2>{h.start.h2}</h2>
+      <div class="actions"><a class="btn" href={DOWNLOAD}>{t.cta.download}</a><a class="link" href={ROUTES.support[lang]}>{h.start.help}</a></div>
+      <ol class="steps">{h.start.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+</Base>
+
+<script>import '../lib/scenes.client.ts';</script>
+
+<style>
+  .hero .beams { --fall: min(78%, 46rem); }
+  .hero .wrap { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); padding-block: 1rem clamp(2rem, 4vw, 3.5rem); }
+  .hero .say { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(13rem, 58vw, 22rem); }
+  .hero .lead { margin: 1.5rem 0 1.75rem; max-width: 33em; }
+  .note { font-size: .9375rem; margin-top: .875rem; }
+  .demo { width: min(100%, 23.5rem); }
+  .demo .note { padding-inline: .5rem; max-width: 24em; }
+  @media (min-width: 60rem) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) 23.5rem; min-height: min(calc(100svh - var(--bar)), 58rem); align-items: end; }
+    .hero .say { padding-top: 12rem; }
+    .demo { align-self: start; }
+  }
+  .intro { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); align-items: end; }
+  .nets { display: grid; gap: 3.5rem clamp(2rem, 6vw, 6rem); }
+  @media (min-width: 60rem) { .nets { grid-template-columns: 1fr 1fr; } }
+  .nets ul { margin-top: 1.5rem; border-bottom: 1px solid var(--line); }
+  .nets li a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem 1.5rem; padding: .875rem 0 1.125rem; border-top: 1px solid var(--line); text-decoration: none; background: linear-gradient(90deg, var(--c), transparent) no-repeat 0 0 / 0 3px; transition: background-size .5s var(--out); }
+  .big { font: 500 clamp(2.125rem, 4.2vw, 3.75rem)/1.05 var(--display); letter-spacing: -.035em; }
+  .needs { color: var(--mute); }
+  @media (hover: hover) { .nets li a:hover { background-size: 100% 3px; } .nets li a:hover .needs { color: var(--ink); } }
+  .nets li a:focus-visible { background-size: 100% 3px; }
+  .after { margin-top: 2rem; max-width: 46em; }
+  .try { margin-top: 1rem; font-weight: 600; }
+  blockquote { font: 500 clamp(1.625rem, 3.5vw, 3.25rem)/1.14 var(--display); letter-spacing: -.028em; max-width: 24em; text-wrap: pretty; }
+  figcaption { margin-top: 1.5rem; }
+  .more { margin-top: 1rem; }
+  .start { margin-top: var(--gap); --fall: 78%; }
+  .start .wrap { padding-block: clamp(15rem, 30vw, 26rem) clamp(3rem, 6vw, 5rem); }
+  .start h2 { font-size: clamp(2.75rem, 7.4vw, 7rem); letter-spacing: -.045em; line-height: .95; max-width: 9em; margin-bottom: 2rem; }
+  .start .steps { margin-top: clamp(3.5rem, 7vw, 6rem); }
+  .start .steps p { color: inherit; }
+</style>

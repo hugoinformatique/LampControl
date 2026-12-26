@@ -1,0 +1,42 @@
+# Hostinger (LiteSpeed, syntaxe Apache). Copié tel quel dans dist/ par le build.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://lampcontrol.app%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\.lampcontrol\.app$ [NC]
+  RewriteRule ^ https://lampcontrol.app%{REQUEST_URI} [L,R=301]
+  # Ancien site : sitemap et image de partage ont changé d'adresse.
+  RewriteRule ^sitemap\.xml$ /sitemap-index.xml [L,R=301]
+  RewriteRule ^og-image\.svg$ /og-fr.png [L,R=301]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddCharset utf-8 .txt .xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(woff2|webp|js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>

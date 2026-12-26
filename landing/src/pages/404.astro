@@ -1,0 +1,18 @@
+---
+import { CONTENT } from '../content/index.ts';
+import { LANGS, ROUTES } from '../lib/routes.ts';
+import Base from '../layouts/Base.astro';
+const fr = CONTENT.fr.notFound;
+---
+<Base lang="fr" meta={{ title: `${fr.h1} | LampControl`, description: fr.text }}>
+  <div class="wall"><div class="wrap">
+    <h1>{fr.h1}</h1>
+    {LANGS.map((l) => <p lang={l} class="lead">{CONTENT[l].notFound.text} <a href={ROUTES.home[l]}>{CONTENT[l].notFound.home}</a></p>)}
+  </div></div>
+</Base>
+
+<style>
+  .wrap { display: flex; flex-direction: column; justify-content: flex-end; min-height: 82svh; padding-block: 6rem 4rem; }
+  h1 { max-width: 9em; margin-bottom: 1.5rem; }
+  p + p { margin-top: .5rem; }
+</style>

@@ -1,0 +1,31 @@
+---
+import { CONTENT } from '../content/index.ts';
+import type { Lang } from '../lib/routes.ts';
+import { breadcrumb, organization } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const p = t.privacy;
+---
+<Base lang={lang} page="privacy" meta={p} graph={[organization(t), breadcrumb(t, lang, 'privacy', t.nav.privacy)]}>
+  <PageHead t={t} lang={lang} h1={p.h1} answer={p.answer} crumb={t.nav.privacy} />
+  {p.sections.map((s) => (
+    <section class="section wrap split">
+      <h2>{s.h2}</h2>
+      <div>
+        {s.text?.map((x) => <p>{x}</p>)}
+        {s.rows && <dl class="rows">{s.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>}
+      </div>
+    </section>
+  ))}
+  <p class="wrap mute date">{p.updated}</p>
+</Base>
+
+<style>
+  .section { padding-top: clamp(3.5rem, 7vw, 6rem); }
+  p + p, p + dl { margin-top: 1rem; }
+  .date { margin-top: 4rem; }
+</style>

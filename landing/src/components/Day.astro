@@ -1,0 +1,80 @@
+---
+import type { Content } from '../content/index.ts';
+import type { Lang } from '../lib/routes.ts';
+import { KEYFRAMES, adaptiveAt, css, kelvin } from '../lib/light.ts';
+interface Props { t: Content; lang: Lang }
+const { t: { home: { day } }, lang } = Astro.props;
+const W = 1440, H = 320;
+const y = (b: number) => H - (b / 100) * (H - 24);
+const minutes = Array.from({ length: 97 }, (_, i) => Math.min(i * 15, 1439));
+const line = minutes.map((m) => `${m} ${y(adaptiveAt(m).brightness).toFixed(1)}`).join('L');
+const stops = Array.from({ length: 25 }, (_, i) => ({ o: i / 24, c: css(kelvin(adaptiveAt(Math.min(i * 60, 1439)).temperature)) }));
+const start = adaptiveAt(720);
+const nf = new Intl.NumberFormat(lang, { useGrouping: false });
+---
+<div class="day" data-slider={day.brightness} data-now={day.now} data-at={day.at} style={`--c:${css(kelvin(start.temperature))};--x:${720 / 1439}`}>
+  <p class="read"><span class="clock"><span class="when">{day.at}</span> <b data-time>12:00</b></span><span class="vals"><b data-b>{start.brightness}</b> % {day.brightness}<br /><b data-k>{nf.format(start.temperature)}</b> K</span></p>
+  <div class="chart">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+      <linearGradient id="k" gradientUnits="userSpaceOnUse" x1="0" x2={W} y1="0" y2="0">{stops.map((s) => <stop offset={s.o} stop-color={s.c} />)}</linearGradient>
+      <path d={`M0 ${H}L${line}L${W} ${H}Z`} fill="url(#k)" />
+    </svg>
+    <span class="needle" aria-hidden="true"></span>
+    <input type="range" min="0" max="1439" step="5" value="720" aria-label={day.slider} aria-valuetext={`12:00, ${start.brightness} % ${day.brightness}, ${start.temperature} K`} />
+  </div>
+  <h3 class="points">{day.points}</h3>
+  <ol>
+    {KEYFRAMES.map((k) => (
+      <li><i style={`background:${css(kelvin(k.temperature))};opacity:${0.35 + k.brightness / 154}`} aria-hidden="true"></i><b>{String(k.hour).padStart(2, '0')}:00</b><span>{k.brightness} %</span><span>{nf.format(k.temperature)} K</span></li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import { adaptiveAt, css, kelvin } from '../lib/light.ts';
+  const root = document.querySelector<HTMLElement>('.day');
+  if (root) {
+    const range = root.querySelector('input')!;
+    const [time, bright, temp, when] = ['[data-time]', '[data-b]', '[data-k]', '.when'].map((s) => root.querySelector<HTMLElement>(s)!);
+    const draw = (minute: number) => {
+      const { brightness, temperature } = adaptiveAt(minute);
+      const clock = `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
+      time.textContent = clock;
+      bright.textContent = String(brightness);
+      temp.textContent = String(temperature);
+      range.setAttribute('aria-valuetext', `${clock}, ${brightness} % ${root.dataset.slider}, ${temperature} K`);
+      root.style.setProperty('--c', css(kelvin(temperature)));
+      root.style.setProperty('--x', String(minute / 1439));
+    };
+    // La courbe s'ouvre sur l'heure du visiteur.
+    const now = new Date();
+    const minute = now.getHours() * 60 + now.getMinutes();
+    range.value = String(minute);
+    when.textContent = root.dataset.now!;
+    draw(minute);
+    range.addEventListener('input', () => {
+      when.textContent = root.dataset.at!;
+      draw(Number(range.value));
+    });
+  }
+</script>
+
+<style>
+  .read { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 3rem; margin-bottom: 1.25rem; }
+  .clock { font: 500 clamp(1.25rem, 2vw, 1.75rem)/1 var(--display); }
+  .clock b { display: block; font-weight: 500; font-size: clamp(4.5rem, 13vw, 12rem); line-height: .86; letter-spacing: -.055em; font-variant-numeric: tabular-nums; margin-left: -.03em; }
+  .vals { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .vals b { font-weight: 600; }
+  .chart { position: relative; margin-inline: calc(50% - 50vw); height: clamp(12rem, 26vw, 23rem); background: var(--deep); }
+  svg { display: block; width: 100%; height: 100%; }
+  .needle { position: absolute; inset: 0 auto 0 calc(var(--x) * 100%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+  .needle::before { content: ''; position: absolute; left: 50%; top: 50%; width: 3rem; height: 3rem; translate: -50% -50%; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .chart:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
+  .points { font-family: var(--text); font-size: 1rem; font-weight: 600; letter-spacing: 0; margin: 2rem 0 1rem; }
+  ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem 1rem; font-variant-numeric: tabular-nums; }
+  li { display: grid; color: var(--mute); }
+  li b { font-weight: 600; color: var(--ink); }
+  li i { height: .5rem; border-radius: 1rem; margin-bottom: .75rem; box-shadow: 0 0 0 1px var(--line); }
+  @media (max-width: 40rem) { ol { grid-template-columns: repeat(3, 1fr); } }
+</style>

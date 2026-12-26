@@ -1,0 +1,33 @@
+---
+import type { Content } from '../content/index.ts';
+import { CHECKOUT, DOWNLOAD } from '../lib/site.ts';
+import { BRANDS } from '../lib/routes.ts';
+import { DEMO_LAMPS } from '../lib/demo.ts';
+import Beams from './Beams.astro';
+interface Props { t: Content; level?: 'h2' | 'h3' }
+const { t, level: H = 'h3' } = Astro.props;
+const p = t.pricing;
+const all = BRANDS.map((b) => ({ c: DEMO_LAMPS[b].c, b: DEMO_LAMPS[b].b / 100 }));
+const two = all.map((l, i) => ({ ...l, b: i < 2 ? 0.95 : 0 }));
+---
+<div class="offers">
+  <section class="wall">
+    <Beams lamps={two} fall="62%" />
+    <H>{p.free}</H><p class="price">{p.freePrice}</p><p class="what">{p.freeText}</p>
+    <a class="link" href={DOWNLOAD}>{t.cta.download}</a>
+  </section>
+  <section class="wall">
+    <Beams lamps={all} fall="62%" />
+    <H>{p.premium}</H><p class="price">{p.premiumPrice}</p><p class="what">{p.premiumText}</p>
+    <a class="btn" href={CHECKOUT}>{t.cta.buy}</a>
+  </section>
+</div>
+
+<style>
+  .offers { display: grid; gap: clamp(.375rem, .8vw, .75rem); }
+  @media (min-width: 48rem) { .offers { grid-template-columns: 1fr 1fr; } }
+  section { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: clamp(26rem, 42vw, 38rem); padding: clamp(1.25rem, 2.6vw, 2.5rem); border-radius: clamp(.75rem, 1.4vw, 1.25rem); }
+  .price { font: 500 clamp(4.75rem, 11.5vw, 10.5rem)/.9 var(--display); letter-spacing: -.06em; margin: .35rem 0 .75rem -.03em; white-space: nowrap; }
+  .what { margin-bottom: 1.5rem; }
+  .link { min-height: 3.25rem; }
+</style>

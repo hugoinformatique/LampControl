@@ -1,0 +1,31 @@
+---
+import { CONTENT } from '../content/index.ts';
+import type { Lang } from '../lib/routes.ts';
+import { SUPPORT } from '../lib/site.ts';
+import { breadcrumb, organization } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const s = t.soon;
+---
+<Base lang={lang} page="soon" meta={s} graph={[organization(t), breadcrumb(t, lang, 'soon', t.nav.soon)]}>
+  <PageHead t={t} lang={lang} h1={s.h1} answer={s.answer} crumb={t.nav.soon} lamps={[{ c: 'rgb(255 214 170)', b: 0.16 }]} />
+  <div class="wrap list">
+    {s.items.map((x) => <section><h2>{x.name}</h2><div><p><strong>{x.status}</strong></p><p class="mute">{x.text}</p></div></section>)}
+  </div>
+  <section class="section wrap split">
+    <h2>{s.ask.h2}</h2>
+    <div><p class="lead">{s.ask.text}</p><a class="btn" href={`mailto:${SUPPORT}`}>{s.ask.mail}</a></div>
+  </section>
+</Base>
+
+<style>
+  .list { padding-top: clamp(3rem, 6vw, 5rem); }
+  .list section { display: grid; gap: .75rem clamp(2rem, 6vw, 6rem); padding-block: 1.5rem 2.25rem; border-top: 1px solid var(--line); align-items: baseline; }
+  .list section:last-child { border-bottom: 1px solid var(--line); }
+  @media (min-width: 60rem) { .list section { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  .btn { margin-top: 1.5rem; }
+</style>

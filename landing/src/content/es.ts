@@ -88,7 +88,7 @@ export const es: Content = {
       ],
       steps: [
         { title: 'Prepara el puente', text: 'Conecta el puente Hue al router por Ethernet y comprueba que el Mac está en la misma red.' },
-        { title: 'Inicia la detección', text: 'En LampControl, abre Ajustes, Proveedores, Philips Hue, detecta los puentes y elige el tuyo.' },
+        { title: 'Inicia la detección', text: 'En LampControl, abre Ajustes, Proveedores, Philips Hue, haz clic en Detectar bridges y elige el tuyo.' },
         { title: 'Pulsa y conecta', text: 'Pulsa el botón redondo del puente. En los 30 segundos siguientes, haz clic en Conectar Hue. Tus luces aparecen en la lista.' },
       ],
       fixes: [
@@ -130,9 +130,9 @@ export const es: Content = {
     },
     nanoleaf: {
       title: 'Controlar paneles Nanoleaf desde un Mac | LampControl',
-      description: 'Controla tus paneles Nanoleaf desde la barra de menús del Mac, en la red local. Dirección IP, vinculación con el botón y solución de problemas.',
+      description: 'Controla tus paneles Nanoleaf desde la barra de menús del Mac, en la red local. Dirección IP, emparejamiento con el botón y solución de problemas.',
       h1: 'Controlar paneles Nanoleaf desde un Mac',
-      answer: 'Para controlar paneles Nanoleaf desde un Mac, escribe su dirección IP en LampControl, mantén pulsado su botón de encendido de 5 a 7 segundos y haz clic en Vincular. Después, todo ocurre en tu red local.',
+      answer: 'Para controlar paneles Nanoleaf desde un Mac, escribe su dirección IP en LampControl, mantén pulsado su botón de encendido de 5 a 7 segundos y haz clic en Emparejar. Después, todo ocurre en tu red local.',
       needs: 'La dirección IP y el botón de encendido',
       facts: [
         { label: 'Conexión', value: 'Directa, en la red local (puerto 16021)' },
@@ -142,17 +142,17 @@ export const es: Content = {
       ],
       steps: [
         { title: 'Busca la dirección IP', text: 'El panel debe estar en la misma red Wi-Fi que el Mac. Anota su dirección IP, por ejemplo en la interfaz de tu router.' },
-        { title: 'Activa la vinculación', text: 'Mantén pulsado el botón de encendido del panel de 5 a 7 segundos, hasta que parpadee.' },
-        { title: 'Vincula', text: 'En LampControl, abre Ajustes, Proveedores, Nanoleaf, escribe la dirección IP, vincula y sincroniza.' },
+        { title: 'Activa el emparejamiento', text: 'Mantén pulsado el botón de encendido del panel de 5 a 7 segundos, hasta que parpadee.' },
+        { title: 'Empareja', text: 'En LampControl, abre Ajustes, Proveedores, Nanoleaf, escribe la dirección IP y haz clic en Emparejar y sincronizar.' },
       ],
       fixes: [
-        { label: 'La vinculación falla', value: 'El plazo para vincular es corto. Repite la pulsación larga, espera el parpadeo y haz clic enseguida.' },
+        { label: 'El emparejamiento falla', value: 'El plazo es corto. Repite la pulsación larga, espera el parpadeo y haz clic enseguida.' },
         { label: 'No encuentra el panel', value: 'Comprueba que el Mac y el panel están en la misma red, y no en una Wi-Fi de invitados.' },
         { label: 'La dirección ha cambiado', value: 'Reserva una dirección IP para el panel en tu router y añádelo de nuevo.' },
       ],
       faq: [
         { q: '¿LampControl puede lanzar los efectos animados de Nanoleaf?', a: 'No. LampControl ajusta el encendido, el brillo, la temperatura del blanco y un color liso. Los efectos animados se quedan en la app de Nanoleaf.' },
-        { q: '¿Hace falta una cuenta de Nanoleaf?', a: 'No. LampControl se vincula directamente con el panel en tu red local.' },
+        { q: '¿Hace falta una cuenta de Nanoleaf?', a: 'No. LampControl se empareja directamente con el panel en tu red local.' },
       ],
     },
     govee: {
@@ -197,7 +197,7 @@ export const es: Content = {
       steps: [
         { title: 'Busca la dirección IP', text: 'Aparece en los ajustes de la bombilla, en la app WiZ.' },
         { title: 'Añade la bombilla', text: 'En LampControl, abre Ajustes, Proveedores, WiZ y escribe la dirección IP y, si quieres, un nombre.' },
-        { title: 'Sincroniza', text: 'Añade la bombilla, sincroniza y repite con cada una.' },
+        { title: 'Sincroniza', text: 'Haz clic en Añadir y sincronizar y repite con cada bombilla.' },
       ],
       fixes: [
         { label: 'La bombilla no responde', value: 'El Mac y la bombilla deben estar en la misma red. Una Wi-Fi de invitados o un cortafuegos que bloquee UDP impide el control.' },

@@ -1,0 +1,7 @@
+---
+interface Props { lamps: { c: string; b?: number }[]; strike?: boolean; class?: string; fall?: string; spread?: string }
+const { lamps, strike = false, class: cls, fall, spread } = Astro.props;
+---
+<div class:list={['beams', { strike }, cls]} aria-hidden="true" style={{ '--fall': fall, '--spread': spread }}>
+  {lamps.map((l, i) => <span class="beam" style={`--c:${l.c};--b:${l.b ?? 1};--i:${i}`} />)}
+</div>

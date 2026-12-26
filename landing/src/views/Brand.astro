@@ -1,0 +1,57 @@
+---
+import { CONTENT } from '../content/index.ts';
+import { BRANDS, ROUTES, type BrandKey, type Lang } from '../lib/routes.ts';
+import { BRAND_NAME, LOCAL, WHITE_RANGE, css, hueSat, kelvin } from '../lib/light.ts';
+import { DOWNLOAD } from '../lib/site.ts';
+import { breadcrumb, faqPage, organization, softwareApplication } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+
+interface Props { lang: Lang; brand: BrandKey }
+const { lang, brand } = Astro.props;
+const t = CONTENT[lang];
+const c = t.brands[brand];
+const ui = t.brandUi;
+const range = WHITE_RANGE[brand];
+// Cinq faisceaux étalés sur la vraie plage de blancs de la marque, ou des couleurs si elle varie par modèle.
+const lamps = range
+  ? [0, 0.18, 0.4, 0.68, 1].map((f) => ({ c: css(kelvin(range[0] + f * (range[1] - range[0]))), b: 0.92 }))
+  : [[8, 0.72], [36, 0.6], [150, 0.42], [208, 0.55], [318, 0.5]].map(([h, s]) => ({ c: css(hueSat(h, s)), b: 0.88 }));
+const nf = new Intl.NumberFormat(lang, { useGrouping: false });
+const caption = range ? ui.range(nf.format(range[0]), nf.format(range[1])) : ui.rangeVaries;
+const facts = [...c.facts, { label: ui.internet, value: LOCAL[brand] ? ui.no : ui.yes }];
+---
+<Base lang={lang} page={brand} meta={c} graph={[organization(t), softwareApplication(t, lang), breadcrumb(t, lang, brand, BRAND_NAME[brand]), faqPage(c.faq)]}>
+  <PageHead t={t} lang={lang} h1={c.h1} answer={c.answer} crumb={BRAND_NAME[brand]} lamps={lamps} caption={caption}>
+    <div class="actions"><a class="btn" href={DOWNLOAD}>{t.cta.download}</a><a class="link" href={ROUTES.pricing[lang]}>{t.cta.seePricing}</a></div>
+  </PageHead>
+  <section class="section wrap split">
+    <h2>{ui.sheet}</h2>
+    <dl class="rows">{facts.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+  </section>
+  <section class="section wrap">
+    <h2>{ui.steps} {c.steps.length} {lang === 'fr' ? 'étapes' : lang === 'en' ? 'steps' : 'pasos'}</h2>
+    <ol class="steps">{c.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+  </section>
+  <section class="section wrap split">
+    <h2>{ui.fixes}</h2>
+    <dl class="rows">{c.fixes.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+  </section>
+  <section class="section wrap split">
+    <h2>{ui.faq}</h2>
+    <Faq items={c.faq} open />
+  </section>
+  <nav class="section wrap" aria-labelledby="others">
+    <h2 id="others">{ui.others}</h2>
+    <ul class="others">{BRANDS.filter((b) => b !== brand).map((b) => <li><a href={ROUTES[b][lang]}>{BRAND_NAME[b]}</a></li>)}</ul>
+  </nav>
+</Base>
+
+<style>
+  .actions { margin-top: 1.75rem; }
+  .steps { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .others { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.25rem, 3vw, 2.75rem); margin-top: 2rem; }
+  .others a { display: inline-flex; align-items: center; min-height: 3rem; font: 500 clamp(1.5rem, 2.8vw, 2.5rem)/1.1 var(--display); letter-spacing: -.03em; text-decoration-color: var(--line); }
+  @media (hover: hover) { .others a:hover { text-decoration-color: currentColor; } }
+</style>
