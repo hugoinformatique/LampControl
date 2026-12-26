@@ -23,7 +23,9 @@ struct PremiumSettingsView: View {
 
             activationCard
 
-            earlyAccessNote
+            if licenseState.tier == .earlyAccess && LicenseState.earlyAccessEnabled {
+                earlyAccessNote
+            }
         }
     }
 
@@ -88,7 +90,7 @@ struct PremiumSettingsView: View {
                     }
 
                     if let instanceName = licenseState.instanceName {
-                        Text("Instance: \(instanceName)")
+                        Text("Mac : \(instanceName)")
                             .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(LCTheme.muted)
                     }
@@ -125,10 +127,20 @@ struct PremiumSettingsView: View {
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
 
-                    TextField("premium.license.email", text: $customerEmail)
+                    TextField("premium.email", text: $customerEmail)
                         .textFieldStyle(.roundedBorder)
                         .font(.system(size: 11, weight: .medium))
                 }
+
+                Button {
+                    appState.openPremiumCheckout()
+                } label: {
+                    Label("premium.buy.price", systemImage: "cart")
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 9)
+                }
+                .disabled(LicenseProviderConfig.checkoutURL == nil)
+                .liquidGlassButtonStyle(prominent: true)
 
                 HStack(spacing: 8) {
                     Button {

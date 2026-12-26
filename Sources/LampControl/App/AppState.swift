@@ -27,7 +27,7 @@ final class AppState: ObservableObject {
     @Published var expandedLampIds = Set<String>()
     @Published var isOnboardingPresented = false
     @Published var userScenes: [UserLightScene] = []
-    @Published var licenseState = LicenseState.earlyAccess
+    @Published var licenseState = LicenseState.free
     @Published var hideOfflineLamps = false
     @Published var lampOrderIds: [String] = []
     @Published var searchText = ""
@@ -824,7 +824,7 @@ final class AppState: ObservableObject {
             let next = try await licenseActivationService.activate(licenseKey: licenseKey, expectedEmail: email)
             licenseState = next
             try licenseStore.save(next)
-            message = "Achat Premium pris en compte."
+            message = next.tier == .premium ? "Premium activé. Merci !" : "Licence non reconnue."
         }
     }
 
@@ -833,24 +833,28 @@ final class AppState: ObservableObject {
             let next = try await licenseActivationService.validate(licenseState)
             licenseState = next
             try licenseStore.save(next)
-            message = next.tier == .premium ? "Premium activé." : "Achat Premium non détecté."
+            message = next.tier == .premium ? "Premium activé." : "Licence non reconnue. Version gratuite active."
         }
     }
 
     func deactivateLicense() async {
         await runBusy {
-            if licenseState.tier == .premium {
+            if licenseState.licenseKey != nil {
                 try await licenseActivationService.deactivate(licenseState)
             }
 
-            licenseState = .earlyAccess
+            licenseState = .free
             try licenseStore.save(licenseState)
-            message = "État local réinitialisé."
+            message = "Licence retirée de ce Mac."
         }
     }
 
     func openPremiumCheckout() {
-        Task { await activateLicense("", email: nil) }
+        guard let url = LicenseProviderConfig.checkoutURL else {
+            message = "Lien d'achat indisponible dans cette version."
+            return
+        }
+        NSWorkspace.shared.open(url)
     }
 
     func discoverHueBridges() async {
@@ -1290,17 +1294,15 @@ final class AppState: ObservableObject {
                         }
                     }
                 } catch {
-                    // Validation failed: downgrade to early access and persist.
-                    await MainActor.run {
-                        self.licenseState = .earlyAccess
-                        try? self.licenseStore.save(self.licenseState)
-                        self.message = "Licence non validée en ligne. Early Access actif."
-                    }
+                    // Network or server error: keep the last known state so a
+                    // paying user offline keeps Premium. A tampered license.json
+                    // is caught on the next successful validation (Polar answers
+                    // 404 and validate() returns Free).
                 }
             }
         } catch {
-            licenseState = .earlyAccess
-            message = "Licence locale illisible. Early Access actif."
+            licenseState = .free
+            message = "Licence locale illisible. Réactivez votre clé dans Réglages > Premium."
         }
     }
 

@@ -28,6 +28,7 @@ else
 fi
 
 cd "$ROOT_DIR"
+
 swift build -c release
 
 rm -rf "$APP_DIR"
@@ -36,6 +37,16 @@ mkdir -p "$APP_DIR/Contents/Frameworks"
 
 cp "$BUILD_DIR/LampControl" "$APP_DIR/Contents/MacOS/LampControl"
 cp "$INFO_PLIST_SRC" "$INFO_PLIST_DST"
+
+# Licences : Info.plist pointe vers Polar production. POLAR_ENV=sandbox
+# fabrique un build de test (achats avec la carte 4242), jamais à publier.
+if [[ "${POLAR_ENV:-production}" == "sandbox" ]]; then
+  echo "ATTENTION: build de test branché sur le sandbox Polar" >&2
+  /usr/libexec/PlistBuddy -c "Set :LCPolarAPIBase https://sandbox-api.polar.sh" "$INFO_PLIST_DST"
+  /usr/libexec/PlistBuddy -c "Set :LCPolarOrganizationID d581cbb1-10ea-450f-b480-8a4e53973ff0" "$INFO_PLIST_DST"
+  /usr/libexec/PlistBuddy -c "Set :LCPolarBenefitID 74f585ff-06b4-4522-a45f-87bdff2e1594" "$INFO_PLIST_DST"
+  /usr/libexec/PlistBuddy -c "Set :LCLicenseCheckoutURL https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_D7xBcf2IH323vdJMXP91b6H9gENK4xrJrcGw5491fG4/redirect" "$INFO_PLIST_DST"
+fi
 
 # Bundle app icon
 ICON_SRC="$ROOT_DIR/Resources/AppIcon.icns"

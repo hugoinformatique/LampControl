@@ -21,9 +21,9 @@
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.3.3</string>
+  <string>1.4.0</string>
   <key>CFBundleVersion</key>
-  <string>16</string>
+  <string>17</string>
   <key>LSMinimumSystemVersion</key>
   <string>13.0</string>
   <key>LSUIElement</key>
@@ -44,5 +44,13 @@
   <integer>86400</integer>
   <key>SUAllowsAutomaticUpdates</key>
   <true/>
+  <key>LCPolarAPIBase</key>
+  <string>https://api.polar.sh</string>
+  <key>LCPolarOrganizationID</key>
+  <string>2eb66fef-8b75-4950-b410-d067e9f09853</string>
+  <key>LCPolarBenefitID</key>
+  <string>1622751a-adb0-481b-b303-76f4496ebe35</string>
+  <key>LCLicenseCheckoutURL</key>
+  <string>https://buy.polar.sh/polar_cl_noD3PCwR1KwI1IjUMjaVs1jwcJC5NiqlcEla42IKkh3</string>
 </dict>
 </plist>

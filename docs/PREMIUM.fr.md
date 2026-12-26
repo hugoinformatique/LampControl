@@ -1,58 +1,59 @@
 # Premium et licences
 
-LampControl utilise Lemon Squeezy pour l'activation des licences Premium.
-L'application appelle uniquement l'API publique de licences depuis le Mac du
-client. Aucun secret API Lemon Squeezy ne doit être ajouté dans l'app.
+LampControl vend Premium (licence à vie, 5,99 €) via **Polar** (polar.sh), qui est
+le vendeur officiel (Merchant of Record) : Polar encaisse, gère la TVA et envoie la
+clé de licence à l'acheteur. Lemon Squeezy n'est plus utilisé (fermeture annoncée,
+plus de transactions après le 31 mars 2027).
 
-## Pourquoi Lemon Squeezy
+L'app appelle uniquement les endpoints publics `customer-portal` de Polar. Aucun
+token Polar ne doit être ajouté dans l'app ni dans le dépôt.
 
-- gestion native des clés de licence ;
-- activation par machine avec `instance_id` ;
-- validation et désactivation d'une licence ;
-- checkout hébergé, donc pas de paiement à gérer dans LampControl.
+## Configuration Polar
 
-## Configuration Lemon Squeezy
+- Organisation `lampcontrol`
+- Avantage « License Keys » : préfixe `LAMP`, 3 activations (3 Mac), le client peut
+  libérer un Mac depuis son portail Polar
+- Produit « LampControl Premium » : paiement unique, 5,99 EUR
+- Lien de paiement public (checkout link)
 
-1. Crée un produit LampControl dans Lemon Squeezy.
-2. Active les License Keys sur le produit ou la variante Premium.
-3. Définis une limite d'activation par licence, par exemple `1` ou `3`.
-4. Copie l'URL du checkout public de la variante Premium.
-5. Note les IDs Lemon Squeezy :
-   - `store_id`
-   - `product_id`
-   - `variant_id`
+## Configuration dans l'app (`Info.plist`)
 
-## Configuration dans l'app
+| Clé | Rôle |
+| - | - |
+| `LCPolarAPIBase` | `https://api.polar.sh` en production, `https://sandbox-api.polar.sh` en test |
+| `LCPolarOrganizationID` | UUID de l'organisation |
+| `LCPolarBenefitID` | UUID de l'avantage License Keys |
+| `LCLicenseCheckoutURL` | lien de paiement public |
 
-Renseigne ces clés dans `Info.plist` avant de publier la version commerciale :
+Sandbox et production sont deux environnements séparés : les identifiants
+changent tous au passage en production.
 
-```xml
-<key>LCLicenseCheckoutURL</key>
-<string>https://lampcontrol.lemonsqueezy.com/checkout/buy/12d32ac2-9a5a-4120-a95e-36a10afb51d9</string>
-<key>LCLicenseExpectedStoreID</key>
-<integer>356642</integer>
-<key>LCLicenseExpectedProductID</key>
-<integer>1005308</integer>
-<key>LCLicenseExpectedVariantID</key>
-<integer>1577348</integer>
-```
-
-Ces IDs verrouillent l'activation sur le produit LampControl Premium.
+`Info.plist` pointe vers la production. Pour un build de test branché sur le
+sandbox : `POLAR_ENV=sandbox scripts/build_app.sh` (achat avec la carte 4242).
+Ne jamais publier ce build : Premium s'y débloque gratuitement.
 
 ## Parcours utilisateur
 
-1. L'utilisateur achète Premium via Lemon Squeezy.
-2. Il colle sa clé de licence dans `Réglages > Premium`.
-3. Il peut renseigner son email d'achat pour renforcer la vérification.
-4. LampControl active la licence et stocke localement :
-   - la clé ;
-   - l'`instance_id` ;
-   - le nom du Mac ;
-   - l'email client renvoyé par Lemon Squeezy.
+1. Réglages > Premium > « Acheter Premium » ouvre le paiement Polar.
+2. Polar envoie la clé `LAMP-...` par email (elle est aussi dans le portail client).
+3. L'utilisateur colle la clé dans Réglages > Premium. L'email d'achat est facultatif ;
+   s'il est saisi, il doit correspondre à l'acheteur.
+4. L'app active la clé sur ce Mac (`activate`), puis la valide contre l'avantage
+   LampControl (`validate`). Elle stocke la clé et l'identifiant d'activation dans
+   `~/Library/Application Support/LampControl/license.json`.
+5. À chaque lancement, l'app revalide. Réponse 404 de Polar (clé inconnue,
+   désactivée, révoquée) : retour en gratuit. Pas de réseau : l'état connu est conservé.
+6. « Retirer » libère l'activation de ce Mac.
 
-## À faire avant commercialisation
+## Early Access
 
-- Décider si l'Early Access doit rester actif ou si l'état par défaut devient
-  `Gratuit`.
-- Tester une vraie clé avec activation, validation, relance de l'app, puis
-  désactivation.
+`LicenseState.earlyAccessEnabled = false` : la bêta gratuite est terminée, les
+installations en Early Access passent en gratuit au lancement. Remettre `true`
+rouvre une période où Premium est offert.
+
+## Avant la mise en vente
+
+- Tester en sandbox : achat avec la carte 4242 4242 4242 4242, activation,
+  relance de l'app, retrait, réactivation, clé désactivée dans Polar.
+- Créer l'organisation de production, passer la revue de compte Polar, remplacer
+  les 4 valeurs de `Info.plist`, mettre à jour le lien de la landing page.

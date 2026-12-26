@@ -370,3 +370,9 @@
 "focus.mapping.disabled" = "Mapping disabled";
 "focus.empty.message" = "No Focus mappings configured";
 "focus.premium.message" = "Focus mode automation is a Premium feature";
+
+/* Premium (Polar) */
+"premium.license" = "License";
+"premium.license.hint" = "After purchase, Polar emails you your key. Paste it here. The purchase email is optional.";
+"premium.buy.price" = "Buy Premium, €5.99";
+"premium.early.access.hint" = "During Early Access, Premium features stay enabled.";

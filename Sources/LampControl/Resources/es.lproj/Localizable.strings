@@ -370,3 +370,9 @@
 "focus.mapping.disabled" = "Mapeo deshabilitado";
 "focus.empty.message" = "No hay mapeos de enfoque configurados";
 "focus.premium.message" = "La automatización del modo de enfoque es una característica Premium";
+
+/* Premium (Polar) */
+"premium.license" = "Licencia";
+"premium.license.hint" = "Tras la compra, Polar te envía tu clave por email. Pégala aquí. El email de compra es opcional.";
+"premium.buy.price" = "Comprar Premium, 5,99 €";
+"premium.early.access.hint" = "Durante el Early Access, las funciones Premium siguen activas.";
