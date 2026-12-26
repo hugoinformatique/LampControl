@@ -92,7 +92,8 @@ final class AppStateTests: XCTestCase {
 
     func testSavedAutomationsDoNotRunOnTheFreePlan() async {
         let state = AppState(autostart: false)
-        let lights = FakeLights(.wiz, .success([.stub("w")]))
+        // Fails after counting, so that the widget file of the Mac is left alone.
+        let lights = FakeLights(.wiz, .failure(LampControlError.offline))
         state.lightProviders[.wiz] = lights
         state.lamps = [.stub("w")]
         let automation = Automation(name: "Nuit", hour: 23, minute: 0, action: .powerOffAll)
