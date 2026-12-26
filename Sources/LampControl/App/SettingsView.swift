@@ -124,7 +124,8 @@ struct SettingsView: View {
                 Text(route.title)
                     .font(LCTypo.subtitle())
                     .lcTrackedTitle()
-                Text(route.subtitle(appState: appState))
+                // The Home Assistant page shows its status right below.
+                Text(route == .homeAssistant ? L10n.text("provider.home.assistant") : route.subtitle(appState: appState))
                     .font(LCTypo.micro())
                     .foregroundStyle(muted)
                     .lineLimit(1)
@@ -138,7 +139,7 @@ struct SettingsView: View {
 
     private var overview: some View {
         VStack(spacing: 12) {
-            setupSummary
+            if isTuyaSetupRelevant { setupSummary }
 
             VStack(spacing: 8) {
                 settingsLink(
@@ -211,8 +212,8 @@ struct SettingsView: View {
                     icon: "lightbulb.2",
                     title: NSLocalizedString("route.devices", comment: ""),
                     subtitle: L10n.devicesSubtitle(
-                        total: appState.lamps.count + appState.homeDevices.count,
-                        online: appState.lamps.filter(\.online).count + appState.homeDevices.filter(\.online).count
+                        total: appState.lamps.count + appState.countedDevices.count,
+                        online: appState.lamps.filter(\.online).count + appState.countedDevices.filter(\.online).count
                     ),
                     tint: Color.blue.opacity(0.10)
                 )
@@ -1431,8 +1432,8 @@ struct SettingsView: View {
     private var devicesSettings: some View {
         VStack(spacing: 12) {
             settingsGroup {
-                infoRow("devices.detected", value: "\(appState.lamps.count + appState.homeDevices.count)", icon: "lightbulb.2")
-                infoRow("devices.online",   value: "\(appState.lamps.filter(\.online).count + appState.homeDevices.filter(\.online).count)", icon: "wifi")
+                infoRow("devices.detected", value: "\(appState.lamps.count + appState.countedDevices.count)", icon: "lightbulb.2")
+                infoRow("devices.online",   value: "\(appState.lamps.filter(\.online).count + appState.countedDevices.filter(\.online).count)", icon: "wifi")
                 infoRow("devices.sync",     value: syncSummary, icon: "arrow.triangle.2.circlepath")
             }
 
@@ -1831,6 +1832,14 @@ struct SettingsView: View {
         ]
     }
 
+    /// The checklist is about Tuya: pointless for someone who uses other brands only.
+    private var isTuyaSetupRelevant: Bool {
+        appState.configuredProviderKinds.isEmpty
+            || appState.hasSecret
+            || !appState.settings.accessId.trimmed.isEmpty
+            || !appState.settings.uid.trimmed.isEmpty
+    }
+
     private var completedSetupCount: Int { setupSteps.filter(\.isComplete).count }
     private var setupProgress: CGFloat  { CGFloat(completedSetupCount) / CGFloat(max(setupSteps.count, 1)) }
     private var isSetupComplete: Bool   { completedSetupCount == setupSteps.count }
@@ -2052,9 +2061,9 @@ enum SettingsRoute {
                 ? L10n.routeWizConnected(appState.wizSettings.devices.count)
                 : L10n.routeWizNone
         case .elgato:
-            L10n.format("local.count", appState.elgatoSettings.devices.count)
+            L10n.text("provider.elgato")
         case .shelly:
-            L10n.format("local.count", appState.shellySettings.devices.count)
+            L10n.text("provider.shelly")
         case .homeAssistant:
             appState.homeAssistantStatus.title
         case .shortcuts:
@@ -2072,7 +2081,7 @@ enum SettingsRoute {
                 ? L10n.routeCircadianActive(appState.circadianSettings.keyframes.count)
                 : L10n.routeCircadianDisabled
         case .devices:
-            L10n.routeDevices(appState.lamps.count + appState.homeDevices.count)
+            L10n.routeDevices(appState.lamps.count + appState.countedDevices.count)
         case .updates:
             L10n.routeUpdatesSubtitle
         case .premium:

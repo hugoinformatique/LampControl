@@ -117,7 +117,7 @@
 
 /* Providers */
 "providers.title" = "Providers";
-"providers.subtitle" = "%d connected, %d upcoming";
+"providers.subtitle" = "%d connected, %d available";
 "provider.connected" = "Connected and used for sync";
 "provider.tuya" = "Smart Life / Tuya Cloud account";
 "provider.hue" = "Local Hue bridge (LAN)";
@@ -209,7 +209,7 @@
 
 /* Automations */
 "automations.title" = "Automations";
-"automations.empty" = "Schedule your lamps";
+"automations.empty" = "Schedule your lamps and devices";
 "automations.active.count" = "%d active";
 "automations.header" = "Automations";
 "automations.header.detail" = "Trigger actions at a fixed time, every day or on certain days.";
@@ -390,7 +390,7 @@
 "status.off" = "Off";
 "status.running" = "Running";
 "status.battery" = "battery %d%%";
-"status.room" = "%@ in the room";
+"status.room" = "room %@";
 "hvac.off" = "Off";
 "hvac.heat" = "Heat";
 "hvac.cool" = "Cool";
@@ -506,3 +506,5 @@
 "focus.mode.focus" = "Focus";
 "focus.mode.sleep" = "Sleep";
 "error.keychain.delete" = "Could not delete the item from the Keychain (%d).";
+"percent" = "%d%%";
+"ha.entity.locked" = "Hidden on the free plan";

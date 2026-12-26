@@ -37,6 +37,7 @@ All notable changes to LampControl are documented here. The format follows
 
 - Automations created after launch were ignored until the next launch, and an
   automation could run twice or be skipped. A single timer now follows the clock.
+- Automations saved during the beta no longer run on the free plan.
 - Setups with only Nanoleaf or WiZ never synced automatically.
 - Plain HTTP to an IP address, which Nanoleaf uses, is blocked by default since
   macOS 14 according to Apple's documentation. Not reproduced on hardware.

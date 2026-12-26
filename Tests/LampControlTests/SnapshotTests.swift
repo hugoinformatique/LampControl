@@ -31,6 +31,12 @@ final class SnapshotTests: XCTestCase {
         try render(screen(LampsView()), home(), "maison-sombre", height: 1500, dark: true)
         try render(ControlCenterView(), home(), "popover")
 
+        let opened = home()
+        opened.expandedDeviceIds = Set(opened.homeDevices.map(\.id))
+        opened.deviceFilter = nil
+        try render(screen(LampsView()), opened, "maison-details", height: 1500)
+        try render(screen(LampsView()), opened, "maison-details-sombre", height: 1500, dark: true)
+
         let climate = home()
         climate.deviceFilter = .climate
         try render(ControlCenterView(), climate, "filtre-climat")
@@ -126,13 +132,14 @@ final class SnapshotTests: XCTestCase {
 
     private func render(_ view: some View, _ state: AppState, _ name: String, height: CGFloat? = nil, dark: Bool = false) throws {
         let size = NSSize(width: state.preferredPopoverSize.width, height: height ?? state.preferredPopoverSize.height)
-        let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
+        let window = KeyWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
         let host = NSHostingView(rootView: view.environmentObject(state).frame(width: size.width, height: size.height))
         host.frame = NSRect(origin: .zero, size: size)
         window.contentView = host
-        window.orderFrontRegardless()
+        NSApplication.shared.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
         RunLoop.main.run(until: Date().addingTimeInterval(0.6))
 
         // The window server is the only one to draw glass and materials.
@@ -153,13 +160,36 @@ final class SnapshotTests: XCTestCase {
     }
 }
 
+/// Switches and checkboxes are grey in a window that is not key.
+private final class KeyWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+}
+
 /// Strings come from `Bundle.main`, which is the test runner here.
 private final class LocalizedMainBundle: Bundle, @unchecked Sendable {
     nonisolated(unsafe) private static var strings: Bundle?
 
     static func use(_ language: String?) {
         strings = language.flatMap { Bundle(url: Fixture.resources.appendingPathComponent("\($0).lproj")) }
-        if !(Bundle.main is LocalizedMainBundle) { object_setClass(Bundle.main, LocalizedMainBundle.self) }
+        guard !(Bundle.main is LocalizedMainBundle) else { return }
+        object_setClass(Bundle.main, LocalizedMainBundle.self)
+
+        // SwiftUI resolves `Text("key")` through other methods of the same family.
+        let plain: @convention(block) (Bundle, String, String?, String?, [String]) -> NSString = { bundle, key, value, table, _ in
+            bundle.localizedString(forKey: key, value: value, table: table) as NSString
+        }
+        let attributed: @convention(block) (Bundle, String, String?, String?) -> NSAttributedString = { bundle, key, value, table in
+            NSAttributedString(string: bundle.localizedString(forKey: key, value: value, table: table))
+        }
+        for (name, block) in [
+            ("localizedStringForKey:value:table:localizations:", plain as Any),
+            ("localizedAttributedStringForKey:value:table:", attributed as Any)
+        ] {
+            let selector = NSSelectorFromString(name)
+            guard let method = class_getInstanceMethod(Bundle.self, selector) else { continue }
+            class_addMethod(LocalizedMainBundle.self, selector, imp_implementationWithBlock(block), method_getTypeEncoding(method))
+        }
     }
 
     override func localizedString(forKey key: String, value: String?, table: String?) -> String {

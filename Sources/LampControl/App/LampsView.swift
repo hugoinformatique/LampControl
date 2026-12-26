@@ -316,7 +316,7 @@ struct LampsView: View {
 
             Text("·").foregroundStyle(LCPalette.muted.opacity(0.5))
 
-            Text(L10n.onlineLamps(appState.visibleLamps.filter(\.online).count + appState.homeDevices.filter(\.online).count))
+            Text(L10n.onlineLamps(appState.visibleLamps.filter(\.online).count + appState.countedDevices.filter(\.online).count))
                 .font(LCTypo.micro())
                 .foregroundStyle(LCPalette.muted)
 

@@ -117,7 +117,7 @@
 
 /* Proveedores */
 "providers.title" = "Proveedores";
-"providers.subtitle" = "%d conectado(s), %d próximamente";
+"providers.subtitle" = "%d conectado(s), %d disponible(s)";
 "provider.connected" = "Conectado y usado para sincronización";
 "provider.tuya" = "Cuenta Smart Life / Tuya Cloud";
 "provider.hue" = "Bridge Hue local (LAN)";
@@ -209,7 +209,7 @@
 
 /* Automatizaciones */
 "automations.title" = "Automatizaciones";
-"automations.empty" = "Programa tus lámparas";
+"automations.empty" = "Programa tus lámparas y dispositivos";
 "automations.active.count" = "%d activa(s)";
 "automations.header" = "Automatizaciones";
 "automations.header.detail" = "Activa acciones a una hora fija, cada día o en ciertos días.";
@@ -390,7 +390,7 @@
 "status.off" = "Apagado";
 "status.running" = "En curso";
 "status.battery" = "batería %d %%";
-"status.room" = "%@ en la habitación";
+"status.room" = "ambiente %@";
 "hvac.off" = "Apagado";
 "hvac.heat" = "Calor";
 "hvac.cool" = "Frío";
@@ -506,3 +506,5 @@
 "focus.mode.focus" = "Concentración";
 "focus.mode.sleep" = "Descanso";
 "error.keychain.delete" = "No se pudo eliminar el elemento del Llavero (%d).";
+"percent" = "%d %%";
+"ha.entity.locked" = "Oculto en el plan gratuito";

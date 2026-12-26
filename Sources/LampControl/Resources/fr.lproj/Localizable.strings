@@ -117,7 +117,7 @@
 
 /* Fournisseurs */
 "providers.title" = "Fournisseurs";
-"providers.subtitle" = "%d connecté(s), %d à venir";
+"providers.subtitle" = "%d connecté(s), %d disponible(s)";
 "provider.connected" = "Connecté et utilisé pour la synchronisation";
 "provider.tuya" = "Compte Smart Life / Tuya Cloud";
 "provider.hue" = "Bridge Hue local (LAN)";
@@ -209,7 +209,7 @@
 
 /* Automations */
 "automations.title" = "Automations";
-"automations.empty" = "Planifiez vos lampes";
+"automations.empty" = "Planifiez vos lampes et appareils";
 "automations.active.count" = "%d active(s)";
 "automations.header" = "Automations";
 "automations.header.detail" = "Déclenchez des actions à heure fixe, chaque jour ou certains jours.";
@@ -390,7 +390,7 @@
 "status.off" = "Éteint";
 "status.running" = "En cours";
 "status.battery" = "batterie %d %%";
-"status.room" = "%@ dans la pièce";
+"status.room" = "pièce %@";
 "hvac.off" = "Arrêt";
 "hvac.heat" = "Chauffage";
 "hvac.cool" = "Froid";
@@ -506,3 +506,5 @@
 "focus.mode.focus" = "Concentration";
 "focus.mode.sleep" = "Sommeil";
 "error.keychain.delete" = "Suppression impossible dans le Trousseau (%d).";
+"percent" = "%d %%";
+"ha.entity.locked" = "Masqué avec l'offre gratuite";

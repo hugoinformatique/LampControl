@@ -10,6 +10,8 @@ extension L10n {
         String(format: NSLocalizedString(key, comment: ""), locale: .current, arguments: arguments)
     }
 
+    static func percent(_ value: Int) -> String { format("percent", value) }
+
     /// "21,5°": the unit is the one set in the user's own system, so it goes without saying.
     static func temperature(_ value: Double) -> String {
         value.formatted(.number.precision(.fractionLength(0...1))) + "°"
@@ -88,7 +90,7 @@ extension DeviceCommand {
         case .openCover:                        return L10n.text("command.open")
         case .closeCover:                       return L10n.text("command.close")
         case .stopCover:                        return L10n.text("command.stop")
-        case .setCoverPosition(let value), .setFanSpeed(let value): return "\(value) %"
+        case .setCoverPosition(let value), .setFanSpeed(let value): return L10n.percent(value)
         case .startCleaning:                    return L10n.text("command.clean")
         case .pauseCleaning:                    return L10n.text("command.pause")
         case .returnToBase:                     return L10n.text("command.dock")
@@ -101,8 +103,8 @@ extension DeviceCommand {
         case .setPower:                         return "power"
         case .setHVACMode(let mode):            return mode.icon
         case .setTargetTemperature, .setTargetRange: return "thermometer.medium"
-        case .openCover:                        return "chevron.up"
-        case .closeCover:                       return "chevron.down"
+        case .openCover:                        return "arrow.up"
+        case .closeCover:                       return "arrow.down"
         case .stopCover:                        return "stop.fill"
         case .setCoverPosition:                 return "blinds.horizontal.closed"
         case .startCleaning:                    return "play.fill"
@@ -141,7 +143,7 @@ extension HomeDevice {
 
         case .fan(let fan):
             guard fan.isOn else { return L10n.text("status.off") }
-            return fan.percentage.map { "\(L10n.text("status.on")), \($0) %" } ?? L10n.text("status.on")
+            return fan.percentage.map { "\(L10n.text("status.on")), \(L10n.percent($0))" } ?? L10n.text("status.on")
 
         case .scene(let scene):
             return L10n.text(scene.isRunning ? "status.running" : (scene.isScript ? "scene.script" : "scene.scene"))

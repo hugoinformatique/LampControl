@@ -396,7 +396,7 @@ private struct PercentSlider: View {
             .controlSize(.small)
             .accessibilityLabel(label)
 
-            Text("\(Int((draft ?? Double(value)).rounded())) %")
+            Text(L10n.percent(Int((draft ?? Double(value)).rounded())))
                 .font(.system(size: 11, weight: .semibold).monospacedDigit())
                 .foregroundStyle(LCPalette.muted)
                 .frame(width: 42, alignment: .trailing)

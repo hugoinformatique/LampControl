@@ -14,6 +14,9 @@ extension AppState {
         }
     }
 
+    /// Without scenes and scripts, which are actions: used by the device counters.
+    var countedDevices: [HomeDevice] { homeDevices.filter { $0.kind != .scene } }
+
     /// Kinds to offer as filters, in display order. Empty when there is only one.
     var availableDeviceKinds: [DeviceKind] {
         guard !homeDevices.isEmpty else { return [] }

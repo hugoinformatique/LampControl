@@ -218,6 +218,7 @@ struct HomeAssistantSettingsView: View {
 
     private func row(_ entry: HomeAssistantCatalogEntry) -> some View {
         let isSelected = appState.homeAssistantSettings.selectedEntityIDs.contains(entry.id)
+        let isLocked = isSelected && !appState.activeHomeAssistantEntityIDs.contains(entry.id)
         return Toggle(isOn: Binding(
             get: { isSelected },
             set: { appState.setHomeAssistantEntity(entry.id, isSelected: $0) }
@@ -226,9 +227,9 @@ struct HomeAssistantSettingsView: View {
                 Text(entry.name)
                     .font(LCTypo.bodyMedium())
                     .lineLimit(1)
-                Text(entry.isMissing ? L10n.text("ha.entity.missing") : entry.id)
+                Text(L10n.text(entry.isMissing ? "ha.entity.missing" : (isLocked ? "ha.entity.locked" : entry.id)))
                     .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(entry.isMissing ? LCPalette.warning : LCPalette.muted)
+                    .foregroundStyle(entry.isMissing || isLocked ? LCPalette.warning : LCPalette.muted)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
