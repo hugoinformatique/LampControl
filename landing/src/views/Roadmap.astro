@@ -1,0 +1,47 @@
+---
+import { CONTENT } from '../content/index.ts';
+import type { Lang } from '../lib/routes.ts';
+import { DOWNLOAD, SUPPORT } from '../lib/site.ts';
+import { css, kelvin } from '../lib/light.ts';
+import { breadcrumb, organization } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const r = t.roadmap;
+/** Un faisceau par sujet : allumé s'il est publié, en veille s'il est à l'étude. */
+const lamps = [
+  ...r.done.items.map((_, i) => ({ c: css(kelvin(2700 + i * 700)), b: 0.85 })),
+  ...r.study.items.map(() => ({ c: css(kelvin(3000)), b: 0.1 })),
+];
+---
+<Base lang={lang} page="roadmap" meta={r} graph={[organization(t), breadcrumb(t, lang, 'roadmap', t.nav.roadmap)]}>
+  <PageHead t={t} lang={lang} h1={r.h1} answer={r.answer} crumb={t.nav.roadmap} lamps={lamps} caption={r.caption}>
+    <div class="actions head"><a class="btn" href={DOWNLOAD}>{t.cta.download}</a></div>
+  </PageHead>
+  <section class="section wrap">
+    <h2>{r.done.h2}</h2>
+    <div class="list lit">{r.done.items.map((x) => <div><h3>{x.name}</h3><p>{x.text}</p></div>)}</div>
+  </section>
+  <section class="section wrap">
+    <div class="split"><h2>{r.study.h2}</h2><p class="lead">{r.study.text}</p></div>
+    <div class="list">{r.study.items.map((x) => <div><h3>{x.name}</h3><p>{x.text}</p></div>)}</div>
+  </section>
+  <section class="section wrap split">
+    <h2>{r.ask.h2}</h2>
+    <div><p class="lead">{r.ask.text}</p><a class="btn ask" href={`mailto:${SUPPORT}`}>{r.ask.mail}</a></div>
+  </section>
+</Base>
+
+<style>
+  .head { margin-top: 1.75rem; }
+  .list { margin-top: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--line); }
+  .list > div { display: grid; gap: .75rem clamp(2rem, 6vw, 6rem); padding-block: 1.5rem 2.25rem; border-top: 1px solid var(--line); align-items: baseline; }
+  .list h3 { font-size: clamp(1.75rem, 3vw, 2.625rem); letter-spacing: -.03em; line-height: 1.05; }
+  .list p { max-width: 40em; }
+  .lit > div { background: linear-gradient(90deg, var(--lit), transparent) no-repeat 0 0 / 100% 3px; }
+  @media (min-width: 60rem) { .list > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  .ask { margin-top: 1.5rem; }
+</style>

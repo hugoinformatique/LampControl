@@ -1,0 +1,35 @@
+---
+import { CONTENT } from '../content/index.ts';
+import type { Lang } from '../lib/routes.ts';
+import { REPO } from '../lib/site.ts';
+import { breadcrumb, organization } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const c = t.changelog;
+const df = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Base lang={lang} page="changelog" meta={c} graph={[organization(t), breadcrumb(t, lang, 'changelog', t.nav.changelog)]}>
+  <PageHead t={t} lang={lang} h1={c.h1} answer={c.answer} crumb={t.nav.changelog} />
+  <div class="wrap list">
+    {c.releases.map((r) => (
+      <article>
+        <h2>{r.version}</h2>
+        <div><time datetime={r.date}>{df.format(new Date(r.date))}</time><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>
+      </article>
+    ))}
+    <a class="link" href={`${REPO}/blob/main/CHANGELOG.md`}>{c.full}</a>
+  </div>
+</Base>
+
+<style>
+  .list { padding-top: clamp(3rem, 6vw, 5rem); }
+  article { display: grid; gap: .75rem clamp(2rem, 6vw, 6rem); padding-block: 1.75rem 2.25rem; border-top: 1px solid var(--line); }
+  @media (min-width: 60rem) { article { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  time { color: var(--mute); }
+  li { margin-top: .625rem; max-width: 40em; }
+  .link { margin-top: 1rem; }
+</style>

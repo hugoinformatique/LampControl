@@ -1,0 +1,27 @@
+---
+import type { Content } from '../content/index.ts';
+interface Props { t: Content }
+const { t } = Astro.props;
+const r = t.roadmap;
+const columns = [
+  { title: r.done.short, items: r.done.items, lit: true },
+  { title: r.study.h2, items: r.study.items, lit: false },
+];
+---
+<div class="topics">
+  {columns.map((c) => (
+    <div class:list={{ lit: c.lit }}>
+      <h3>{c.title}</h3>
+      <ul>{c.items.map((i) => <li>{i.name}</li>)}</ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .topics { display: grid; gap: 3.5rem clamp(2rem, 6vw, 6rem); }
+  @media (min-width: 60rem) { .topics { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  ul { margin-top: 1.5rem; border-bottom: 1px solid var(--line); }
+  li { padding: .875rem 0 1.125rem; border-top: 1px solid var(--line); color: var(--mute); font: 500 clamp(2.125rem, 3.8vw, 3.375rem)/1.05 var(--display); letter-spacing: -.035em; }
+  /* Publié : la ligne est allumée. À l'étude : elle reste éteinte. */
+  .lit li { color: var(--ink); background: linear-gradient(90deg, var(--lit), transparent) no-repeat 0 0 / 100% 3px; }
+</style>

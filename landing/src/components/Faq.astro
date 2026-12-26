@@ -1,0 +1,28 @@
+---
+import type { QA } from '../content/types.ts';
+interface Props { items: QA[]; open?: boolean }
+const { items, open = false } = Astro.props;
+---
+<div>
+  {items.map((x) => (
+    <details open={open}>
+      <summary><h3>{x.q.split(/(\S+-(?:t-)?(?:ils?|elles?|on)(?!\S))/).map((part, i) => (i % 2 ? <span class="nb">{part}</span> : part))}</h3><span aria-hidden="true"></span></summary>
+      <p>{x.a}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .nb { white-space: nowrap; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.25rem 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font-weight: 500; }
+  /* Le même interrupteur que dans l'app : il bascule quand la réponse s'ouvre. */
+  summary > span { flex: none; position: relative; width: 2.375rem; height: 1.5rem; border-radius: 1rem; background: color-mix(in srgb, var(--ink) 26%, transparent); transition: background-color .2s; }
+  summary > span::after { content: ''; position: absolute; inset: .125rem auto auto .125rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .22s var(--out); }
+  [open] summary > span { background: var(--lit); }
+  [open] summary > span::after { transform: translateX(.875rem); }
+  p { color: var(--mute); max-width: 42em; padding: 0 3rem 1.75rem 0; }
+</style>

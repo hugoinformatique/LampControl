@@ -1,0 +1,53 @@
+---
+import { CONTENT } from '../content/index.ts';
+import type { Lang } from '../lib/routes.ts';
+import { breadcrumb, organization, softwareApplication } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Offers from '../components/Offers.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const p = t.pricing;
+const cell = (v: string | boolean) => (v === true ? p.yes : v === false ? p.no : v);
+---
+<Base lang={lang} page="pricing" meta={p} graph={[organization(t), softwareApplication(t, lang), breadcrumb(t, lang, 'pricing', t.nav.pricing)]}>
+  <PageHead t={t} lang={lang} h1={p.h1} answer={p.answer} crumb={t.nav.pricing} />
+  <div class="wrap offers"><Offers t={t} level="h2" /></div>
+  <div class="section wrap">
+    <table>
+      <caption>{p.table.caption}</caption>
+      <thead><tr><th scope="col">{p.table.feature}</th><th scope="col">{p.free}</th><th scope="col">{p.premium}</th></tr></thead>
+      <tbody>
+        {p.table.rows.map((r) => <tr><th scope="row">{r.label}</th><td class:list={{ no: r.free === false }}>{cell(r.free)}</td><td>{cell(r.premium)}</td></tr>)}
+      </tbody>
+    </table>
+    <p class="limit">{t.home.day.limit}</p>
+  </div>
+  <section class="section wrap">
+    <h2>{p.after.h2}</h2>
+    <ol class="steps">{p.after.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+  </section>
+  <section class="section wrap split">
+    <h2>{p.details.h2}</h2>
+    <dl class="rows">{p.details.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+  </section>
+</Base>
+
+<style>
+  .offers { padding-top: clamp(1.25rem, 4vw, 3.5rem); }
+  .limit { color: var(--mute); margin-top: 1.25rem; max-width: 46em; }
+  .steps { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font: 500 clamp(2.125rem, 4.5vw, 4rem)/1 var(--display); letter-spacing: -.032em; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); text-wrap: balance; }
+  th, td { text-align: left; padding: 1rem 1rem 1rem 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+  tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+  tbody th { font-weight: 400; }
+  thead th { border: 0; font: 500 1.375rem/1.1 var(--display); }
+  td, thead th:not(:first-child) { width: 20%; }
+  th:last-child, td:last-child { padding-right: 0; }
+  td { font-weight: 600; }
+  .no { font-weight: 400; color: var(--mute); }
+  @media (max-width: 40rem) { th, td { padding-right: .75rem; } thead th { font-size: 1.125rem; } }
+</style>

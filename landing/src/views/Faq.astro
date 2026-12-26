@@ -1,0 +1,26 @@
+---
+import { CONTENT } from '../content/index.ts';
+import { ROUTES, type Lang } from '../lib/routes.ts';
+import { breadcrumb, faqPage, organization } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+---
+<Base lang={lang} page="faq" meta={t.faq} graph={[organization(t), breadcrumb(t, lang, 'faq', t.nav.faq), faqPage(t.faq.items)]}>
+  <PageHead t={t} lang={lang} h1={t.faq.h1} answer={t.faq.answer} crumb={t.nav.faq} />
+  <div class="wrap list">
+    <h2 class="sr">{t.faq.h1}</h2>
+    <Faq items={t.faq.items} open />
+    <a class="link" href={ROUTES.support[lang]}>{t.support.h1}</a>
+  </div>
+</Base>
+
+<style>
+  .list { padding-top: clamp(3rem, 6vw, 5rem); }
+  .link { margin-top: 1.5rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

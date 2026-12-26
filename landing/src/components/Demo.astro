@@ -1,0 +1,66 @@
+---
+import type { Content } from '../content/index.ts';
+import { BRANDS } from '../lib/routes.ts';
+import { SCENES } from '../lib/light.ts';
+import { DEMO_LAMPS } from '../lib/demo.ts';
+import Bulb from './Bulb.astro';
+interface Props { t: Content }
+const { demo } = Astro.props.t;
+---
+<div class="pop" data-on={demo.on} data-off={demo.off}>
+  <div class="head">
+    <p class="title">{demo.title}</p>
+    <p class="sync">{demo.auto}, {BRANDS.length} {demo.online}</p>
+  </div>
+  <div class="scenes">
+    {SCENES.map((s) => (
+      <button type="button" data-scene={s.id} style={`--c:${s.color}`}><i aria-hidden="true"></i>{demo.scenes[s.id]}</button>
+    ))}
+  </div>
+  <ul>
+    {BRANDS.map((b, i) => {
+      const lamp = DEMO_LAMPS[b];
+      const name = demo.lamps[b];
+      return (
+        <li style={`--c:${lamp.c};--b:${lamp.b / 100}`} data-lamp={i}>
+          <span class="glyph"><Bulb size={15} /></span>
+          <span class="name">{name}<small>{demo.on}</small></span>
+          <input type="range" min="5" max="100" step="1" value={lamp.b} aria-label={`${demo.brightness}, ${name}`} />
+          <input type="checkbox" role="switch" checked aria-label={`${demo.toggle}, ${name}`} />
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  .pop { width: 100%; font: 500 .8125rem/1.25 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 1.25rem; padding: .875rem; -webkit-backdrop-filter: blur(28px) saturate(1.5); backdrop-filter: blur(28px) saturate(1.5); box-shadow: 0 24px 60px -20px rgb(0 0 0 / .42), 0 0 0 1px rgb(0 0 0 / .07); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; padding: .125rem .375rem .75rem; }
+  .title { font-size: 1.0625rem; font-weight: 600; }
+  .sync { font-size: .75rem; color: var(--mute); }
+  .scenes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .375rem; margin-bottom: .5rem; }
+  .scenes button { display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 3.375rem; border: 0; border-radius: .875rem; background: color-mix(in srgb, var(--ink) 7%, transparent); font-size: .75rem; font-weight: 600; transition: background-color .15s, transform .15s var(--out); }
+  .scenes i { width: .875rem; height: .875rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgb(0 0 0 / .18), 0 0 10px var(--c); }
+  .scenes button:active { transform: scale(.96); }
+  @media (hover: hover) { .scenes button:hover { background: color-mix(in srgb, var(--ink) 13%, transparent); } }
+  li { display: grid; grid-template-columns: 1.875rem minmax(0, 1fr) 5.25rem 2.375rem; align-items: center; gap: .625rem; padding: .4375rem .375rem; }
+  li + li { border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
+  @media (max-width: 24rem) { li { grid-template-columns: 1.875rem minmax(0, 1fr) 4.25rem 2.375rem; } }
+  .glyph { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 50%; color: #17130b; background: var(--c); transition: background-color .3s; }
+  li.off .glyph { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--mute); }
+  .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  small { display: block; font-size: .6875rem; font-weight: 500; color: var(--mute); }
+  input[type='range'] { appearance: none; -webkit-appearance: none; width: 100%; height: 1.75rem; background: transparent; touch-action: pan-y; }
+  input[type='range']::-webkit-slider-runnable-track { height: .25rem; border-radius: 1rem; background: linear-gradient(90deg, var(--ink) calc(var(--b) * 100%), color-mix(in srgb, var(--ink) 22%, transparent) 0); }
+  input[type='range']::-moz-range-track { height: .25rem; border-radius: 1rem; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+  input[type='range']::-moz-range-progress { height: .25rem; border-radius: 1rem; background: var(--ink); }
+  input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1rem; height: 1rem; margin-top: -.375rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .4); }
+  input[type='range']::-moz-range-thumb { width: 1rem; height: 1rem; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .4); }
+  li.off input[type='range'] { opacity: .35; }
+  input[type='checkbox'] { appearance: none; -webkit-appearance: none; position: relative; width: 2.375rem; height: 1.5rem; border-radius: 1rem; background: color-mix(in srgb, var(--ink) 26%, transparent); cursor: pointer; transition: background-color .2s; }
+  input[type='checkbox']::after { content: ''; position: absolute; inset: .125rem auto auto .125rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .22s var(--out); }
+  input[type='checkbox']:checked { background: #2f9e4f; }
+  input[type='checkbox']:checked::after { transform: translateX(.875rem); }
+  /* Zone tactile de 44 px sans agrandir l'interrupteur. */
+  input[type='checkbox']::before { content: ''; position: absolute; inset: -.65rem -.25rem; }
+</style>

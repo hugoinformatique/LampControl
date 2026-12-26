@@ -1,0 +1,53 @@
+---
+import { CONTENT } from '../content/index.ts';
+import type { Lang } from '../lib/routes.ts';
+import { DOWNLOAD, REPO, SUPPORT, TERMINAL } from '../lib/site.ts';
+import { breadcrumb, organization } from '../lib/jsonld.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const s = t.support;
+---
+<Base lang={lang} page="support" meta={s} graph={[organization(t), breadcrumb(t, lang, 'support', t.nav.support)]}>
+  <PageHead t={t} lang={lang} h1={s.h1} answer={s.answer} crumb={t.nav.support}>
+    <div class="actions head"><a class="btn" href={`mailto:${SUPPORT}`}>{s.write.mail}</a><a class="link" href={DOWNLOAD}>{t.cta.download}</a></div>
+  </PageHead>
+  <section class="section wrap">
+    <h2>{s.install.h2}</h2>
+    <ol class="steps">{s.install.steps.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    <p class="term">{s.install.terminal}</p>
+    <pre tabindex="0"><code>{TERMINAL}</code></pre>
+  </section>
+  <section class="section wrap" id="connect">
+    <h2>{s.connect.h2}</h2>
+    <ol class="steps">{s.connect.steps.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    <dl class="rows notes">{s.connect.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+  </section>
+  {[s.issues, s.licence].map((b) => (
+    <section class="section wrap split">
+      <h2>{b.h2}</h2>
+      <dl class="rows">{b.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+    </section>
+  ))}
+  <section class="section wrap split">
+    <h2>{s.write.h2}</h2>
+    <div>
+      <p class="lead">{s.write.text}</p>
+      <ul class="list">{s.write.list.map((x) => <li>{x}</li>)}</ul>
+      <div class="actions"><a class="btn" href={`mailto:${SUPPORT}`}>{SUPPORT}</a><a class="link" href={`${REPO}/issues`}>{s.write.github}</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { margin-top: 1.75rem; }
+  .steps { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .notes { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .term { margin: 3.5rem 0 .75rem; }
+  pre { padding: 1.25rem; border-radius: .75rem; background: var(--deep); font: 400 .875rem/1.6 ui-monospace, 'SF Mono', Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .list { list-style: disc; padding-left: 1.2em; margin: 1rem 0 2rem; }
+  .list li { padding-block: .25rem; }
+</style>
