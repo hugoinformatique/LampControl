@@ -1,0 +1,319 @@
+[
+ {
+  "entity_id": "scene.soiree_cinema",
+  "state": "unknown",
+  "attributes": {
+   "entity_id": [
+    "light.bed_light"
+   ],
+   "friendly_name": "Soiree cinema"
+  }
+ },
+ {
+  "entity_id": "script.arrosage_test",
+  "state": "off",
+  "attributes": {
+   "last_triggered": null,
+   "mode": "single",
+   "current": 0,
+   "friendly_name": "Arrosage test"
+  }
+ },
+ {
+  "entity_id": "climate.heatpump",
+  "state": "heat",
+  "attributes": {
+   "hvac_modes": [
+    "heat",
+    "off"
+   ],
+   "temperature_unit": "°C",
+   "min_temp": 7.0,
+   "max_temp": 35.0,
+   "current_temperature": 25.0,
+   "temperature": 20.0,
+   "hvac_action": "heating",
+   "friendly_name": "HeatPump",
+   "supported_features": 385
+  }
+ },
+ {
+  "entity_id": "climate.hvac",
+  "state": "cool",
+  "attributes": {
+   "hvac_modes": [
+    "off",
+    "heat",
+    "cool",
+    "auto",
+    "dry",
+    "fan_only"
+   ],
+   "temperature_unit": "°C",
+   "min_temp": 7,
+   "max_temp": 35,
+   "min_humidity": 30,
+   "max_humidity": 99,
+   "target_humidity_step": 5,
+   "fan_modes": [
+    "on_low",
+    "on_high",
+    "auto_low",
+    "auto_high",
+    "off"
+   ],
+   "swing_modes": [
+    "auto",
+    "1",
+    "2",
+    "3",
+    "off"
+   ],
+   "swing_horizontal_modes": [
+    "auto",
+    "rangefull",
+    "off"
+   ],
+   "current_temperature": 22,
+   "temperature": 21,
+   "target_temp_high": null,
+   "target_temp_low": null,
+   "current_humidity": 54.2,
+   "humidity": 67.4,
+   "fan_mode": "on_high",
+   "hvac_action": "cooling",
+   "swing_mode": "off",
+   "swing_horizontal_mode": "auto",
+   "friendly_name": "Hvac",
+   "supported_features": 943
+  }
+ },
+ {
+  "entity_id": "climate.ecobee",
+  "state": "heat_cool",
+  "attributes": {
+   "hvac_modes": [
+    "off",
+    "cool",
+    "heat_cool",
+    "auto",
+    "dry",
+    "fan_only"
+   ],
+   "temperature_unit": "°C",
+   "min_temp": 7,
+   "max_temp": 35,
+   "fan_modes": [
+    "on_low",
+    "on_high",
+    "auto_low",
+    "auto_high",
+    "off"
+   ],
+   "preset_modes": [
+    "home",
+    "eco",
+    "away"
+   ],
+   "swing_modes": [
+    "auto",
+    "1",
+    "2",
+    "3",
+    "off"
+   ],
+   "current_temperature": 23,
+   "target_temp_high": 24,
+   "target_temp_low": 21,
+   "fan_mode": "auto_low",
+   "preset_mode": "home",
+   "swing_mode": "auto",
+   "friendly_name": "Ecobee",
+   "supported_features": 442
+  }
+ },
+ {
+  "entity_id": "cover.kitchen_window",
+  "state": "closed",
+  "attributes": {
+   "is_closed": true,
+   "friendly_name": "Kitchen Window",
+   "supported_features": 11
+  }
+ },
+ {
+  "entity_id": "cover.hall_window",
+  "state": "open",
+  "attributes": {
+   "is_closed": false,
+   "current_position": 10,
+   "device_class": "shutter",
+   "friendly_name": "Hall Window",
+   "supported_features": 15
+  }
+ },
+ {
+  "entity_id": "cover.garage_door",
+  "state": "closed",
+  "attributes": {
+   "is_closed": true,
+   "device_class": "garage",
+   "friendly_name": "Garage Door",
+   "supported_features": 3
+  }
+ },
+ {
+  "entity_id": "fan.ceiling_fan",
+  "state": "off",
+  "attributes": {
+   "preset_modes": null,
+   "percentage": null,
+   "percentage_step": 33.333333333333336,
+   "preset_mode": null,
+   "friendly_name": "Ceiling Fan",
+   "supported_features": 49
+  }
+ },
+ {
+  "entity_id": "light.bed_light",
+  "state": "off",
+  "attributes": {
+   "min_color_temp_kelvin": 2000,
+   "max_color_temp_kelvin": 6535,
+   "effect_list": [
+    "rainbow",
+    "off"
+   ],
+   "supported_color_modes": [
+    "color_temp",
+    "hs"
+   ],
+   "effect": null,
+   "color_mode": null,
+   "brightness": null,
+   "color_temp_kelvin": null,
+   "hs_color": null,
+   "rgb_color": null,
+   "xy_color": null,
+   "friendly_name": "Bed Light",
+   "supported_features": 4
+  }
+ },
+ {
+  "entity_id": "light.ceiling_lights",
+  "state": "on",
+  "attributes": {
+   "min_color_temp_kelvin": 2000,
+   "max_color_temp_kelvin": 6535,
+   "supported_color_modes": [
+    "color_temp",
+    "hs"
+   ],
+   "color_mode": "color_temp",
+   "brightness": 180,
+   "color_temp_kelvin": 2631,
+   "hs_color": [
+    28.55,
+    67.974
+   ],
+   "rgb_color": [
+    255,
+    164,
+    82
+   ],
+   "xy_color": [
+    0.532,
+    0.388
+   ],
+   "friendly_name": "Ceiling Lights",
+   "supported_features": 0
+  }
+ },
+ {
+  "entity_id": "light.kitchen_lights",
+  "state": "on",
+  "attributes": {
+   "min_color_temp_kelvin": 2000,
+   "max_color_temp_kelvin": 6535,
+   "supported_color_modes": [
+    "color_temp",
+    "hs"
+   ],
+   "color_mode": "hs",
+   "brightness": 180,
+   "color_temp_kelvin": null,
+   "hs_color": [
+    345,
+    75
+   ],
+   "rgb_color": [
+    255,
+    64,
+    112
+   ],
+   "xy_color": [
+    0.588,
+    0.274
+   ],
+   "friendly_name": "Kitchen Lights",
+   "supported_features": 0
+  }
+ },
+ {
+  "entity_id": "switch.decorative_lights",
+  "state": "on",
+  "attributes": {
+   "assumed_state": true,
+   "friendly_name": "Decorative Lights"
+  }
+ },
+ {
+  "entity_id": "switch.ac",
+  "state": "off",
+  "attributes": {
+   "device_class": "outlet",
+   "friendly_name": "AC"
+  }
+ },
+ {
+  "entity_id": "vacuum.demo_vacuum_0_ground_floor",
+  "state": "docked",
+  "attributes": {
+   "fan_speed_list": [
+    "min",
+    "medium",
+    "high",
+    "max"
+   ],
+   "fan_speed": "medium",
+   "cleaned_area": 0,
+   "friendly_name": "Demo vacuum 0 ground floor",
+   "supported_features": 32700
+  }
+ },
+ {
+  "entity_id": "vacuum.demo_vacuum_2_second_floor",
+  "state": "docked",
+  "attributes": {
+   "cleaned_area": 0,
+   "friendly_name": "Demo vacuum 2 second floor",
+   "supported_features": 12296
+  }
+ },
+ {
+  "entity_id": "sensor.sun_next_dawn",
+  "state": "2026-12-26T22:44:31+00:00",
+  "attributes": {
+   "device_class": "timestamp",
+   "friendly_name": "Sun Next dawn"
+  }
+ },
+ {
+  "entity_id": "sensor.sun_next_dusk",
+  "state": "2026-12-27T09:39:28+00:00",
+  "attributes": {
+   "device_class": "timestamp",
+   "friendly_name": "Sun Next dusk"
+  }
+ }
+]

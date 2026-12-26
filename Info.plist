@@ -44,6 +44,13 @@
   <integer>86400</integer>
   <key>SUAllowsAutomaticUpdates</key>
   <true/>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>LampControl talks directly to your lights, plugs and Home Assistant on your home network.</string>
   <key>LCPolarAPIBase</key>
   <string>https://api.polar.sh</string>
   <key>LCPolarOrganizationID</key>

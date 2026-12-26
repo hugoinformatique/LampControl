@@ -17,4 +17,15 @@ jobs:
       - name: Compile
         run: swift build -c release
       - name: Tests
+        env:
+          LC_SNAPSHOT_DIR: ${{ runner.temp }}/captures
         run: if [ -d Tests ]; then swift test; fi
+      # Rendus des écrans, pour relire l'interface sans Mac sous la main.
+      - name: Captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: ${{ runner.temp }}/captures
+          if-no-files-found: ignore
+          retention-days: 7

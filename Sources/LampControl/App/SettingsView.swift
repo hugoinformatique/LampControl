@@ -3,7 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
-    @State private var route: SettingsRoute = .overview
+    @State private var route: SettingsRoute
     @State private var newYeelightHost: String = ""
     @State private var newYeelightName: String = ""
     @State private var newNanoleafHost: String = ""
@@ -23,6 +23,10 @@ struct SettingsView: View {
     private let ink = LCTheme.ink
     private let muted = LCTheme.muted
     private let accent = LCTheme.accent
+
+    init(route: SettingsRoute = .overview) {
+        _route = State(initialValue: route)
+    }
 
     var body: some View {
         if #available(macOS 26.0, *) {
@@ -1839,7 +1843,7 @@ struct SettingsView: View {
 
 // MARK: - AutomationEditor
 
-private struct AutomationEditor: View {
+struct AutomationEditor: View {
     @Binding var isPresented: Bool
     let devices: [HomeDevice]
     var onSave: (Automation) -> Void
@@ -1990,7 +1994,7 @@ private struct AutomationEditor: View {
     }
 }
 
-private enum SettingsRoute {
+enum SettingsRoute {
     case overview, providers, tuya, hue, lifx, govee, yeelight, nanoleaf, wiz
     case elgato, shelly, homeAssistant
     case shortcuts, automations, focus, circadian, devices, updates, premium, about

@@ -1,0 +1,159 @@
+import AppKit
+import SwiftUI
+import XCTest
+@testable import LampControl
+
+/// Draws the real screens to PNG files, for people reviewing without a Mac.
+/// Nothing is compared: only runs when `LC_SNAPSHOT_DIR` is set (see build.yml).
+@MainActor
+final class SnapshotTests: XCTestCase {
+    private var directory: URL!
+
+    override func setUpWithError() throws {
+        guard let path = ProcessInfo.processInfo.environment["LC_SNAPSHOT_DIR"], !path.isEmpty else {
+            throw XCTSkip("LC_SNAPSHOT_DIR is not set")
+        }
+        directory = URL(fileURLWithPath: path)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        _ = NSApplication.shared
+    }
+
+    override func tearDown() {
+        LocalizedMainBundle.use(nil)
+    }
+
+    func testMenuBar() throws {
+        for language in ["fr", "en", "es"] {
+            LocalizedMainBundle.use(language)
+            try render(ControlCenterView(), home(), "maison-\(language)", height: 1500)
+        }
+        LocalizedMainBundle.use("fr")
+        try render(ControlCenterView(), home(), "maison-sombre", height: 1500, dark: true)
+        try render(ControlCenterView(), home(), "popover")
+
+        let climate = home()
+        climate.deviceFilter = .climate
+        try render(ControlCenterView(), climate, "filtre-climat")
+
+        let lampsOnly = AppState(autostart: false)
+        lampsOnly.wizSettings.devices = [WizDevice(name: "Salon", host: "10.0.0.1")]
+        lampsOnly.lamps = [.stub("salon", name: "Salon"), .stub("bureau", name: "Bureau")]
+        try render(ControlCenterView(), lampsOnly, "lampes-seules")
+        try render(ControlCenterView(), AppState(autostart: false), "accueil-vide")
+    }
+
+    func testSettings() throws {
+        LocalizedMainBundle.use("fr")
+        let routes: [(SettingsRoute, String)] = [
+            (.overview, "apercu"), (.providers, "marques"), (.homeAssistant, "home-assistant"),
+            (.elgato, "elgato"), (.shelly, "shelly"), (.automations, "automatisations"), (.premium, "premium")
+        ]
+        for (route, name) in routes {
+            try render(screen(SettingsView(route: route)), home(), "reglages-\(name)", height: 1100)
+        }
+        try render(screen(SettingsView(route: .homeAssistant)), home(), "reglages-home-assistant-sombre", height: 1100, dark: true)
+        try render(screen(SettingsView(route: .homeAssistant)), AppState(autostart: false), "reglages-home-assistant-vide")
+
+        let refused = home()
+        refused.homeAssistantStatus = .unauthorized
+        try render(screen(SettingsView(route: .homeAssistant)), refused, "reglages-home-assistant-refuse")
+
+        let devices = home().homeDevices
+        try render(
+            screen(AutomationEditor(isPresented: .constant(true), devices: devices) { _ in }),
+            home(), "automatisation-editeur"
+        )
+    }
+
+    // MARK: Content
+
+    /// Invented household, long names included on purpose.
+    private func home() -> AppState {
+        let state = AppState(autostart: false)
+        state.homeAssistantSettings = HomeAssistantSettings(
+            baseURL: "http://homeassistant.local:8123",
+            selectedEntityIDs: ["climate.salon", "vacuum.robot", "cover.baie", "switch.cafe"]
+        )
+        state.hasHomeAssistantToken = true
+        state.homeAssistantStatus = .live
+        state.homeAssistantCatalog = [
+            HomeAssistantCatalogEntry(id: "climate.salon", kind: .climate, name: "Clim salon"),
+            HomeAssistantCatalogEntry(id: "cover.baie", kind: .cover, name: "Volet de la grande baie vitrée du séjour"),
+            HomeAssistantCatalogEntry(id: "switch.cafe", kind: .plug, name: "Machine à café"),
+            HomeAssistantCatalogEntry(id: "switch.tv", kind: .plug, name: "Télévision"),
+            HomeAssistantCatalogEntry(id: "vacuum.robot", kind: .vacuum, name: "Robot", isMissing: true)
+        ]
+        state.elgatoSettings.devices = [LocalDevice(name: "Key Light", host: "192.168.1.40")]
+        state.shellySettings.devices = [LocalDevice(name: "Garage", host: "192.168.1.41")]
+        state.lamps = [
+            .stub("light.salon", provider: .homeAssistant, name: "Salon", color: HSVColor(h: 28, s: 700, v: 800)),
+            .stub("192.168.1.40", provider: .elgato, name: "Key Light")
+        ]
+        var unplugged = HomeDevice.stub("switch.tv", name: "Télévision", .plug(PlugState(isOn: false, watts: nil)))
+        unplugged.online = false
+        state.homeDevices = [
+            .stub("climate.salon", name: "Clim salon", .climate(ClimateState(
+                mode: .cool, modes: [.off, .heat, .cool, .heatCool, .auto, .dry, .fanOnly], activity: .cooling,
+                currentTemperature: 24.5, targetTemperature: 21.5, targetLow: nil, targetHigh: nil,
+                minTemperature: 7, maxTemperature: 35, step: 0.5, supportsTarget: true, supportsRange: false
+            ))),
+            .stub("climate.etage", name: "Thermostat étage", .climate(ClimateState(
+                mode: .heatCool, modes: [.off, .heatCool], activity: .idle,
+                currentTemperature: 22, targetTemperature: nil, targetLow: 19, targetHigh: 24,
+                minTemperature: 7, maxTemperature: 35, step: 1, supportsTarget: true, supportsRange: true
+            ))),
+            .stub("cover.baie", name: "Volet de la grande baie vitrée du séjour", .cover(CoverState(motion: .open, position: 60, canStop: true, canSetPosition: true))),
+            .stub("cover:0", provider: .shelly, name: "Garage", .cover(CoverState(motion: .closed, position: nil, canStop: false, canSetPosition: false, isGarage: true))),
+            .stub("vacuum.robot", name: "Robot", .vacuum(VacuumState(activity: .cleaning, battery: 68, canStart: true, canPause: true, canReturn: true))),
+            .stub("relay:0", provider: .shelly, name: "Machine à café", .plug(PlugState(isOn: true, watts: 1240))),
+            unplugged,
+            .stub("fan.chambre", name: "Ventilateur chambre", .fan(FanState(isOn: true, percentage: 66, percentageStep: 33.3, canSetSpeed: true))),
+            .stub("scene.cinema", name: "Soirée cinéma", .scene(SceneState(isScript: false, isRunning: false))),
+            .stub("script.arrosage", name: "Arrosage du potager", .scene(SceneState(isScript: true, isRunning: true)))
+        ]
+        return state
+    }
+
+    private func screen(_ content: some View) -> some View {
+        ZStack(alignment: .top) {
+            LCBackdrop()
+            content.padding(LCSpacing.md)
+        }
+        .foregroundStyle(LCPalette.ink)
+    }
+
+    // MARK: Drawing
+
+    private func render(_ view: some View, _ state: AppState, _ name: String, height: CGFloat? = nil, dark: Bool = false) throws {
+        let size = NSSize(width: state.preferredPopoverSize.width, height: height ?? state.preferredPopoverSize.height)
+        let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+        let host = NSHostingView(rootView: view.environmentObject(state).frame(width: size.width, height: size.height))
+        host.frame = NSRect(origin: .zero, size: size)
+        window.contentView = host
+        window.orderFrontRegardless()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.6))
+
+        let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+        host.cacheDisplay(in: host.bounds, to: bitmap)
+        try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+            .write(to: directory.appendingPathComponent("\(name).png"))
+        window.close()
+    }
+}
+
+/// Strings come from `Bundle.main`, which is the test runner here.
+private final class LocalizedMainBundle: Bundle, @unchecked Sendable {
+    nonisolated(unsafe) private static var strings: Bundle?
+
+    static func use(_ language: String?) {
+        strings = language.flatMap { Bundle(url: Fixture.resources.appendingPathComponent("\($0).lproj")) }
+        if !(Bundle.main is LocalizedMainBundle) { object_setClass(Bundle.main, LocalizedMainBundle.self) }
+    }
+
+    override func localizedString(forKey key: String, value: String?, table: String?) -> String {
+        guard let strings = Self.strings else { return super.localizedString(forKey: key, value: value, table: table) }
+        return strings.localizedString(forKey: key, value: value, table: table)
+    }
+}

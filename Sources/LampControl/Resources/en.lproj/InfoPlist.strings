@@ -1,0 +1,1 @@
+NSLocalNetworkUsageDescription = "LampControl talks directly to your lights, plugs and Home Assistant on your home network.";
