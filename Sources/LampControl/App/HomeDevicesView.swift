@@ -106,12 +106,14 @@ private struct HomeDeviceRow: View {
                 .foregroundStyle(device.isActive ? device.tint : LCPalette.muted)
                 .frame(width: 32, height: 32)
                 .lcCard(radius: 16, tint: device.isActive ? device.tint.opacity(0.18) : Color.white.opacity(0.05))
+                .opacity(device.online ? 1 : 0.52)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(device.name)
                     .font(LCTypo.bodySemibold())
-                    .foregroundStyle(LCPalette.ink)
-                    .lineLimit(1)
+                    .foregroundStyle(device.online ? LCPalette.ink : LCPalette.muted)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(device.statusText)
                     .font(LCTypo.micro())
                     .foregroundStyle(isFaulty ? LCPalette.danger : LCPalette.muted)
@@ -120,7 +122,6 @@ private struct HomeDeviceRow: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .opacity(device.online ? 1 : 0.52)
         .help(device.name)
         .accessibilityElement(children: .combine)
     }
@@ -437,11 +438,12 @@ private struct SceneButton: View {
                 Text(device.name)
                     .font(LCTypo.bodyMedium())
                     .foregroundStyle(LCPalette.ink)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, LCSpacing.sm)
-            .frame(height: 40)
+            .frame(height: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(LCPressableButtonStyle())

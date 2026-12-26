@@ -29,10 +29,10 @@
 "lamps.capture.state" = "État de %d lampe(s) sauvegardé";
 "lamps.capture.state.detail" = "Power, luminosité, température et couleur de chaque lampe.";
 "lamps.group.title" = "Groupe";
-"lamps.group.select.hint" = "Sélectionne 2 lampes";
+"lamps.group.select.hint" = "Sélectionnez 2 lampes";
 "lamps.group.selected" = "%d sélectionnée(s)";
 "lamps.group.scene.title" = "Scène groupée";
-"lamps.group.scene.hint" = "Sélectionne au moins deux lampes pour appliquer une scène groupée.";
+"lamps.group.scene.hint" = "Sélectionnez au moins deux lampes pour appliquer une scène groupée.";
 "lamps.apply.color" = "Appliquer la couleur";
 "lamps.in.group" = "Dans le groupe";
 "lamps.add.to.group" = "Ajouter au groupe";

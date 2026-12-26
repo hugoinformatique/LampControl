@@ -14,6 +14,9 @@ struct HomeAssistantSettingsView: View {
         appState.homeAssistantSettings.isConfigured && appState.hasHomeAssistantToken
     }
 
+    /// The only way out is a new token, so the form opens by itself.
+    private var isTokenRefused: Bool { appState.homeAssistantStatus == .unauthorized }
+
     var body: some View {
         VStack(spacing: LCSpacing.sm) {
             connectionCard
@@ -58,7 +61,7 @@ struct HomeAssistantSettingsView: View {
                 }
             }
 
-            if !isConnected || isEditingConnection { connectionForm }
+            if !isConnected || isEditingConnection || isTokenRefused { connectionForm }
         }
         .padding(LCSpacing.md)
         .lcCard(radius: LCRadius.panel)
@@ -70,18 +73,11 @@ struct HomeAssistantSettingsView: View {
                 TextField("homeassistant.local:8123", text: $address)
             }
             field("ha.token", icon: "key.fill") {
-                SecureField(L10n.text(appState.hasHomeAssistantToken ? "ha.token.saved" : "ha.token.placeholder"), text: $token)
+                SecureField(L10n.text(appState.hasHomeAssistantToken && !isTokenRefused ? "ha.token.saved" : "ha.token.placeholder"), text: $token)
             }
 
             Button {
-                Task {
-                    await appState.connectHomeAssistant(address: address, token: token)
-                    if isConnected, appState.message != appState.errorMessage {
-                        token = ""
-                        address = appState.homeAssistantSettings.baseURL
-                        isEditingConnection = false
-                    }
-                }
+                Task { await connect() }
             } label: {
                 Text("ha.connect")
                     .font(LCTypo.bodySemibold())
@@ -104,8 +100,16 @@ struct HomeAssistantSettingsView: View {
         }
         .onSubmit {
             guard canConnect else { return }
-            Task { await appState.connectHomeAssistant(address: address, token: token) }
+            Task { await connect() }
         }
+    }
+
+    private func connect() async {
+        await appState.connectHomeAssistant(address: address, token: token)
+        guard isConnected, appState.message != appState.errorMessage else { return }
+        token = ""
+        address = appState.homeAssistantSettings.baseURL
+        isEditingConnection = false
     }
 
     private var canConnect: Bool {
@@ -218,6 +222,7 @@ struct HomeAssistantSettingsView: View {
 
     private func row(_ entry: HomeAssistantCatalogEntry) -> some View {
         let isSelected = appState.homeAssistantSettings.selectedEntityIDs.contains(entry.id)
+        let canToggle = isSelected || appState.canSelectMoreHomeAssistantEntities
         let isLocked = isSelected && !appState.activeHomeAssistantEntityIDs.contains(entry.id)
         return Toggle(isOn: Binding(
             get: { isSelected },
@@ -236,7 +241,8 @@ struct HomeAssistantSettingsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .toggleStyle(.checkbox)
-        .disabled(!isSelected && !appState.canSelectMoreHomeAssistantEntities)
+        .disabled(!canToggle)
+        .opacity(canToggle ? 1 : 0.5)
         .padding(.horizontal, LCSpacing.xs)
         .padding(.vertical, 5)
     }
