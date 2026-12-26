@@ -15,6 +15,9 @@ enum LicenseTier: String, Codable {
 }
 
 enum LicenseProvider: String, Codable {
+    case polar
+    /// Legacy provider (test-mode only, never sold). Kept so old license.json
+    /// files still decode; such keys fail Polar validation and fall back to Free.
     case lemonSqueezy
 
     init(from decoder: Decoder) throws {
@@ -23,15 +26,16 @@ enum LicenseProvider: String, Codable {
         switch raw {
         case "lemonsqueezy", "lemon_squeezy", "lemon squeezy":
             self = .lemonSqueezy
-        case .none:
-            self = .lemonSqueezy
         default:
-            self = .lemonSqueezy
+            self = .polar
         }
     }
 
     var title: String {
-        "Lemon Squeezy"
+        switch self {
+        case .polar:        return "Polar"
+        case .lemonSqueezy: return "Lemon Squeezy"
+        }
     }
 }
 
@@ -103,8 +107,8 @@ struct LicenseState: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        tier = try container.decodeIfPresent(LicenseTier.self, forKey: .tier) ?? .earlyAccess
-        provider = try container.decodeIfPresent(LicenseProvider.self, forKey: .provider) ?? .lemonSqueezy
+        tier = try container.decodeIfPresent(LicenseTier.self, forKey: .tier) ?? .free
+        provider = try container.decodeIfPresent(LicenseProvider.self, forKey: .provider) ?? .polar
         licenseKey = try container.decodeIfPresent(String.self, forKey: .licenseKey)
         instanceID = try container.decodeIfPresent(String.self, forKey: .instanceID)
         instanceName = try container.decodeIfPresent(String.self, forKey: .instanceName)
@@ -115,27 +119,33 @@ struct LicenseState: Codable, Equatable {
     }
 
     static let earlyAccess = LicenseState(
-        tier: .earlyAccess, provider: .lemonSqueezy,
+        tier: .earlyAccess, provider: .polar,
         licenseKey: nil, instanceID: nil, instanceName: nil,
         customerEmail: nil, productName: nil,
         activatedAt: Date(), validatedAt: nil
     )
 
     static let free = LicenseState(
-        tier: .free, provider: .lemonSqueezy,
+        tier: .free, provider: .polar,
         licenseKey: nil, instanceID: nil, instanceName: nil,
         customerEmail: nil, productName: nil,
         activatedAt: nil, validatedAt: nil
     )
 
-    var isPremiumEnabled: Bool { tier == .earlyAccess || tier == .premium }
+    /// Early Access (every Premium feature free during the beta) ends with
+    /// paid Premium. Flip to `true` only to reopen a free beta period.
+    static let earlyAccessEnabled = false
+
+    var isPremiumEnabled: Bool {
+        tier == .premium || (tier == .earlyAccess && Self.earlyAccessEnabled)
+    }
 
     var entitlements: LicenseEntitlements { isPremiumEnabled ? .premium : .free }
 
     var statusText: String {
         switch tier {
         case .free:        return L10n.licenseStatusFree
-        case .earlyAccess: return L10n.licenseStatusEarlyAccess
+        case .earlyAccess: return Self.earlyAccessEnabled ? L10n.licenseStatusEarlyAccess : L10n.licenseStatusFree
         case .premium:     return L10n.licenseStatusPremium
         }
     }

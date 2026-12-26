@@ -28,6 +28,14 @@ else
 fi
 
 cd "$ROOT_DIR"
+
+# Garde-fou licences : un build configuré sur le sandbox Polar se débloque avec
+# la carte de test 4242..., il ne doit jamais partir en release publique.
+if grep -q "sandbox-api.polar.sh" "$INFO_PLIST_SRC" && [[ "${ALLOW_SANDBOX_LICENSES:-0}" != "1" ]]; then
+  echo "Erreur: Info.plist pointe vers le sandbox Polar. Passe en production ou lance avec ALLOW_SANDBOX_LICENSES=1 pour un build de test." >&2
+  exit 1
+fi
+
 swift build -c release
 
 rm -rf "$APP_DIR"

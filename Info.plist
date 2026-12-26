@@ -44,5 +44,13 @@
   <integer>86400</integer>
   <key>SUAllowsAutomaticUpdates</key>
   <true/>
+  <key>LCPolarAPIBase</key>
+  <string>https://sandbox-api.polar.sh</string>
+  <key>LCPolarOrganizationID</key>
+  <string>d581cbb1-10ea-450f-b480-8a4e53973ff0</string>
+  <key>LCPolarBenefitID</key>
+  <string>74f585ff-06b4-4522-a45f-87bdff2e1594</string>
+  <key>LCLicenseCheckoutURL</key>
+  <string>https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_D7xBcf2IH323vdJMXP91b6H9gENK4xrJrcGw5491fG4/redirect</string>
 </dict>
 </plist>
