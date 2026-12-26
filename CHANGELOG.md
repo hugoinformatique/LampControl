@@ -6,6 +6,12 @@ All notable changes to LampControl are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-26
+
+### Security
+
+- Sparkle updated to 2.11.1 (fixes several advisories in the update engine).
+
 ### Changed
 
 - The landing page is now a static Astro site in `landing/`: home, one page per
