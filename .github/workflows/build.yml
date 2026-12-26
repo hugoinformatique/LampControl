@@ -4,9 +4,14 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: macos-26
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Select latest Xcode
@@ -16,5 +21,29 @@ jobs:
           swift --version
       - name: Compile
         run: swift build -c release
+
+  tests:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select latest Xcode
+        run: |
+          LATEST_XCODE="$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$LATEST_XCODE" ] && sudo xcode-select -s "$LATEST_XCODE"
+          swift --version
+      - name: Compile tests
+        run: swift build --build-tests
       - name: Tests
-        run: if [ -d Tests ]; then swift test; fi
+        env:
+          LC_SNAPSHOT_DIR: ${{ runner.temp }}/captures
+        run: ./scripts/run_tests.sh
+      # Rendus des écrans, pour relire l'interface sans Mac sous la main.
+      - name: Captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: ${{ runner.temp }}/captures
+          if-no-files-found: ignore
+          retention-days: 7

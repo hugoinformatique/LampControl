@@ -7,6 +7,8 @@ enum AutomationAction: Codable, Equatable, Hashable {
     case applyProfile(id: UUID)
     case enableAdaptiveLighting
     case disableAdaptiveLighting
+    /// The name is stored too, so the list stays readable while the device is offline.
+    case deviceCommand(deviceID: String, name: String, command: DeviceCommand)
 
     var title: String {
         switch self {
@@ -16,6 +18,8 @@ enum AutomationAction: Codable, Equatable, Hashable {
         case .applyProfile:             return L10n.actionApplyProfile
         case .enableAdaptiveLighting:   return L10n.actionEnableAdaptive
         case .disableAdaptiveLighting:  return L10n.actionDisableAdaptive
+        case .deviceCommand(_, let name, let command):
+            return L10n.format("action.device", name, command.title)
         }
     }
 
@@ -27,6 +31,7 @@ enum AutomationAction: Codable, Equatable, Hashable {
         case .applyProfile:           return "square.stack.3d.up.fill"
         case .enableAdaptiveLighting: return "sun.and.horizon.fill"
         case .disableAdaptiveLighting:return "sun.and.horizon"
+        case .deviceCommand(_, _, let command): return command.icon
         }
     }
 }

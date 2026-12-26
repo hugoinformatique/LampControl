@@ -49,9 +49,11 @@ final class UpdateService: NSObject, ObservableObject {
         updaterController.updater.canCheckForUpdates
     }
 
-    override init() {
+    /// - Parameter startingUpdater: false in tests, where Sparkle would open an
+    ///   alert because there is no app bundle to update.
+    init(startingUpdater: Bool = true) {
         let controller = SPUStandardUpdaterController(
-            startingUpdater: true,
+            startingUpdater: startingUpdater,
             updaterDelegate: nil,
             userDriverDelegate: nil
         )

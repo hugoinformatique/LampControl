@@ -1,9 +1,9 @@
-# Guide de configuration — Tuya, Hue, LIFX, Govee, Yeelight
+# Guide de configuration
 
 > 🇬🇧 [Read this guide in English](CONFIGURATION.md)
 
-LampControl gère cinq écosystèmes en parallèle. Vous pouvez en activer un seul
-ou les cinq — la liste de lampes est fusionnée et triée par nom.
+LampControl gère neuf marques et Home Assistant en parallèle. Vous pouvez en activer
+un seul ou tous : les appareils apparaissent dans une seule liste.
 
 | Marque | Type d'accès | Internet requis ? |
 | --- | --- | --- |
@@ -12,6 +12,11 @@ ou les cinq — la liste de lampes est fusionnée et triée par nom.
 | **LIFX** | Cloud (token personnel) | Oui |
 | **Govee** | Cloud (clé API Developer) | Oui |
 | **Yeelight** | LAN direct (mode développeur) | Non (LAN) |
+| **Nanoleaf** | LAN local (appairage) | Non (LAN) |
+| **WiZ** | LAN direct (UDP) | Non (LAN) |
+| **Elgato Key Light** (2.0) | LAN direct (HTTP) | Non (LAN) |
+| **Shelly** (2.0) | LAN direct (HTTP) | Non (LAN) |
+| **Home Assistant** (2.0) | Votre instance (jeton d'accès) | Seulement si elle est distante |
 
 Chaque marque a sa propre section de réglages dans **Réglages → Fournisseurs**.
 Sautez directement à la section correspondante :
@@ -21,6 +26,11 @@ Sautez directement à la section correspondante :
 - [LIFX](#lifx)
 - [Govee](#govee)
 - [Yeelight](#yeelight)
+- [Nanoleaf](#nanoleaf)
+- [WiZ](#wiz)
+- [Elgato Key Light](#elgato-key-light)
+- [Shelly](#shelly)
+- [Home Assistant](#home-assistant)
 
 ---
 
@@ -207,8 +217,9 @@ lampe que le cloud ne joint pas.
 
 **LampControl fonctionne-t-il sans internet ?**
 
-Oui, partiellement : Hue et Yeelight fonctionnent entièrement en LAN local.
-Tuya, LIFX et Govee passent par leur cloud respectif.
+Oui, partiellement : Hue, Yeelight, Nanoleaf, WiZ, Elgato, Shelly et une instance
+Home Assistant locale fonctionnent sur votre réseau. Tuya, LIFX et Govee passent
+par leur cloud respectif.
 
 **Où est stocké mon Access Secret ?**
 
@@ -386,3 +397,112 @@ secret à protéger : il n'y a ni clé ni mot de passe).
 - **L'IP a changé** — Yeelight prend une IP DHCP. Si votre routeur change le
   bail, supprimez l'ancienne entrée (icône poubelle) et ré-ajoutez avec la
   nouvelle IP. Mieux : réservez une IP dans votre routeur.
+
+---
+
+## Nanoleaf
+
+Tout se passe sur le réseau local.
+
+1. **Réglages → Fournisseurs → Nanoleaf**, saisissez l'**adresse IP** du panneau
+   (port par défaut : 16021).
+2. Maintenez le bouton d'alimentation du panneau 5 à 7 secondes, jusqu'au
+   clignotement.
+3. Cliquez sur **Appairer et synchroniser**.
+
+---
+
+## WiZ
+
+Rien à activer : LampControl parle à l'ampoule en UDP, port 38899.
+
+1. Relevez l'**adresse IP** dans l'app WiZ, paramètres de l'ampoule.
+2. **Réglages → Fournisseurs → WiZ**, saisissez l'adresse et validez.
+
+---
+
+## Elgato Key Light
+
+> Disponible avec la version 2.0. Pas encore testé sur du matériel réel.
+
+1. Relevez l'**adresse IP** dans Elgato Control Center, réglages de la lampe.
+2. **Réglages → Fournisseurs → Elgato**, saisissez l'adresse, puis **Ajouter**.
+
+La lampe se pilote sur le réseau local (HTTP, port 9123), sans compte : marche,
+luminosité, température de 2900 à 7000 K. Elgato ne publie pas cette API ; une mise
+à jour du firmware peut la modifier.
+
+---
+
+## Shelly
+
+> Disponible avec la version 2.0. Pas encore testé sur du matériel réel.
+
+1. Relevez l'**adresse IP** dans l'app Shelly, informations de l'appareil.
+2. **Réglages → Fournisseurs → Shelly**, saisissez l'adresse, puis **Ajouter**.
+
+LampControl reconnaît la génération (Gen1 ou Gen2 et suivantes) et affiche chaque
+sortie : relais et prises avec leur puissance quand elle est mesurée, volets,
+variateurs parmi les lampes.
+
+- **Mot de passe** : les appareils protégés par mot de passe ne sont pas pris en
+  charge.
+- **Position d'un volet** : elle n'apparaît que si le volet a été calibré dans
+  l'app Shelly.
+
+---
+
+## Home Assistant
+
+> Disponible avec la version 2.0.
+
+### Étape 1 : créer un jeton
+
+1. Dans Home Assistant, cliquez sur votre nom en bas à gauche, puis ouvrez
+   l'onglet **Sécurité**.
+2. Tout en bas, sous **Jetons d'accès longue durée**, créez un jeton nommé
+   `LampControl` et copiez-le. Il ne sera plus affiché ensuite.
+
+Ce jeton donne les mêmes droits que votre compte. Pour les limiter, créez-le depuis
+un utilisateur Home Assistant qui n'est pas administrateur.
+
+### Étape 2 : connecter LampControl
+
+1. **Réglages → Fournisseurs → Home Assistant**.
+2. Saisissez l'adresse, par exemple `homeassistant.local:8123`, et collez le jeton.
+3. Cliquez sur **Connecter**, puis cochez les appareils à afficher.
+
+Le jeton est enregistré dans le Trousseau macOS, service
+`LampControl.HomeAssistant`. L'adresse et la liste des appareils sont dans
+`~/Library/Application Support/LampControl/`, sans secret.
+
+### Adresse locale ou distante
+
+- **Sur votre réseau** : `http://` fonctionne avec une adresse IP, un nom en
+  `.local` ou un nom sans point.
+- **Depuis l'extérieur** : macOS exige `https://` avec un certificat reconnu.
+  LampControl choisit le HTTPS si vous n'indiquez rien pour un nom de domaine.
+- **Changer d'adresse** : dès que l'hôte, le port ou `http`/`https` change,
+  LampControl efface le jeton enregistré et vous le redemande. Il n'est jamais envoyé
+  à une adresse pour laquelle vous ne l'avez pas saisi. Gardez-en une copie dans un
+  gestionnaire de mots de passe, ou créez un nouveau jeton.
+- **Redirections** : si l'adresse redirige vers une autre, par exemple de `http` vers
+  `https`, LampControl ne suit pas. Saisissez directement l'adresse finale.
+
+### Offre gratuite
+
+L'offre gratuite affiche trois entités, dans l'ordre où elles ont été choisies.
+Premium lève la limite.
+
+### Dépannage Home Assistant
+
+- **« Jeton refusé »** : il a été supprimé ou mal copié. Créez-en un autre.
+- **« Home Assistant bloque ce Mac »** : trop d'essais avec un mauvais jeton.
+  Retirez l'adresse du Mac de `ip_bans.yaml`, puis redémarrez Home Assistant.
+- **« Connecté, sans mises à jour en direct »** : le WebSocket ne passe pas, souvent
+  à cause d'un reverse proxy. Les appareils restent pilotables et l'état est relu
+  régulièrement.
+- **« Introuvable »** à côté d'un appareil : l'entité a été renommée ou supprimée
+  dans Home Assistant. Décochez-la, puis choisissez la nouvelle.
+- **Aucune réponse sur le réseau local** : depuis macOS 15, vérifiez que LampControl
+  est autorisé dans **Réglages Système → Confidentialité et sécurité → Réseau local**.

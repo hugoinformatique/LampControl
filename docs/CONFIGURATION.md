@@ -1,9 +1,9 @@
-# Configuration guide — Tuya, Hue, LIFX, Govee, Yeelight
+# Configuration guide
 
 > 🇫🇷 [Lire ce guide en français](CONFIGURATION.fr.md)
 
-LampControl talks to five ecosystems in parallel. You can enable just one or
-all five — the lamp list is merged and sorted by name.
+LampControl talks to nine brands and Home Assistant in parallel. Enable just one or
+all of them: devices show up in a single list.
 
 | Brand | Access type | Internet required? |
 | --- | --- | --- |
@@ -12,6 +12,11 @@ all five — the lamp list is merged and sorted by name.
 | **LIFX** | Cloud (personal token) | Yes |
 | **Govee** | Cloud (Developer API key) | Yes |
 | **Yeelight** | Direct LAN (developer mode) | No (LAN) |
+| **Nanoleaf** | Local LAN (pairing) | No (LAN) |
+| **WiZ** | Direct LAN (UDP) | No (LAN) |
+| **Elgato Key Light** (2.0) | Direct LAN (HTTP) | No (LAN) |
+| **Shelly** (2.0) | Direct LAN (HTTP) | No (LAN) |
+| **Home Assistant** (2.0) | Your instance (access token) | Only if it is remote |
 
 Each brand has its own settings page in **Settings → Providers**. Jump to the
 brand you need:
@@ -21,6 +26,11 @@ brand you need:
 - [LIFX](#lifx)
 - [Govee](#govee)
 - [Yeelight](#yeelight)
+- [Nanoleaf](#nanoleaf)
+- [WiZ](#wiz)
+- [Elgato Key Light](#elgato-key-light)
+- [Shelly](#shelly)
+- [Home Assistant](#home-assistant)
 
 ---
 
@@ -200,8 +210,8 @@ reach.
 
 **Does LampControl work without internet?**
 
-Partially: Hue and Yeelight run entirely on the local LAN. Tuya, LIFX and
-Govee use their respective clouds.
+Partially: Hue, Yeelight, Nanoleaf, WiZ, Elgato, Shelly and a local Home Assistant
+instance work on your network. Tuya, LIFX and Govee use their respective clouds.
 
 **Where is my Access Secret stored?**
 
@@ -376,3 +386,110 @@ secret to protect — there's no key or password).
 - **IP changed** — Yeelight bulbs use DHCP. If your router rotates the
   lease, remove the old entry (trash icon) and re-add with the new IP.
   Better: reserve an IP in your router.
+
+---
+
+## Nanoleaf
+
+Everything stays on your local network.
+
+1. **Settings → Providers → Nanoleaf**, enter the **IP address** of the panel
+   (default port: 16021).
+2. Hold the power button of the panel for 5 to 7 seconds, until it blinks.
+3. Click **Pair and sync**.
+
+---
+
+## WiZ
+
+Nothing to enable: LampControl talks to the bulb over UDP, port 38899.
+
+1. Find the **IP address** in the WiZ app, in the settings of the bulb.
+2. **Settings → Providers → WiZ**, enter the address and confirm.
+
+---
+
+## Elgato Key Light
+
+> Available with version 2.0. Not tested on real hardware yet.
+
+1. Find the **IP address** in Elgato Control Center, in the settings of the light.
+2. **Settings → Providers → Elgato**, enter the address, then **Add**.
+
+The light is controlled over the local network (HTTP, port 9123), without an
+account: power, brightness, temperature from 2900 to 7000 K. Elgato does not
+publish this API; a firmware update may change it.
+
+---
+
+## Shelly
+
+> Available with version 2.0. Not tested on real hardware yet.
+
+1. Find the **IP address** in the Shelly app, in the device information.
+2. **Settings → Providers → Shelly**, enter the address, then **Add**.
+
+LampControl detects the generation (Gen1, or Gen2 and later) and shows every
+output: relays and plugs with their power when it is measured, covers, and dimmers
+among your lamps.
+
+- **Password**: devices protected by a password are not supported.
+- **Cover position**: only shown once the cover has been calibrated in the Shelly
+  app.
+
+---
+
+## Home Assistant
+
+> Available with version 2.0.
+
+### Step 1: create a token
+
+1. In Home Assistant, click your name at the bottom left, then open the
+   **Security** tab.
+2. At the very bottom, under **Long-lived access tokens**, create a token named
+   `LampControl` and copy it. It will not be shown again.
+
+This token grants the same rights as your account. To restrict them, create it from
+a Home Assistant user who is not an administrator.
+
+### Step 2: connect LampControl
+
+1. **Settings → Providers → Home Assistant**.
+2. Enter the address, for example `homeassistant.local:8123`, and paste the token.
+3. Click **Connect**, then tick the devices to show.
+
+The token is stored in the macOS Keychain, service `LampControl.HomeAssistant`. The
+address and the list of devices are in
+`~/Library/Application Support/LampControl/`, without any secret.
+
+### Local or remote address
+
+- **On your network**: `http://` works with an IP address, a `.local` name or a name
+  without a dot.
+- **From outside**: macOS requires `https://` with a trusted certificate.
+  LampControl picks HTTPS for a domain name when you do not specify anything.
+- **Changing the address**: as soon as the host, the port or `http`/`https` changes,
+  LampControl erases the saved token and asks for it again. It is never sent to an
+  address you did not type it for. Keep a copy in a password manager, or create a new
+  token.
+- **Redirects**: if the address redirects to another one, for example from `http` to
+  `https`, LampControl does not follow. Enter the final address directly.
+
+### Free plan
+
+The free plan shows three entities, in the order they were picked. Premium removes
+the limit.
+
+### Home Assistant troubleshooting
+
+- **"Home Assistant rejected the token"**: it was deleted or badly copied. Create another one.
+- **"Home Assistant is blocking this Mac"**: too many attempts with a wrong token.
+  Remove the address of the Mac from `ip_bans.yaml`, then restart Home Assistant.
+- **"Connected, no live updates"**: the WebSocket does not get through, often
+  because of a reverse proxy. Devices can still be controlled and their state is
+  read again regularly.
+- **"Not found"** next to a device: the entity was renamed or deleted in Home
+  Assistant. Untick it, then pick the new one.
+- **No answer on the local network**: since macOS 15, check that LampControl is
+  allowed in **System Settings → Privacy & Security → Local Network**.

@@ -1,10 +1,9 @@
 # LampControl
 
-> Une seule app de barre de menu pour piloter vos ampoules **Philips Hue,
-> LIFX, Tuya / Smart Life, Govee, Yeelight, Nanoleaf et WiZ** depuis macOS.
-> Pilote aussi les **Ledvance Smart+ Wi-Fi** et les **Sylvania Smart Wi-Fi**
-> via l'intégration Tuya (elles partagent le backend Smart Life). Native,
-> légère, en verre liquide, et sécurisée par le Keychain.
+> Vos lampes et votre maison depuis la barre de menus du Mac. **Philips Hue,
+> LIFX, Tuya / Smart Life, Govee, Yeelight, Nanoleaf, WiZ, Elgato Key Light,
+> Shelly** en direct, et le reste via **Home Assistant** : climatisation, volets,
+> aspirateurs, prises, ventilateurs, scènes.
 >
 > 🇬🇧 [Read this README in English](README.md)
 
@@ -17,7 +16,11 @@ suffit pour allumer vos lampes, changer la luminosité, choisir une couleur ou
 appliquer une scène à un groupe — sans interrompre ce que vous êtes en train
 de faire.
 
-L'app gère **sept écosystèmes en parallèle** :
+## Appareils pris en charge
+
+> Elgato, Shelly et Home Assistant arrivent avec la version 2.0, qui n'est pas
+> encore publiée. La dernière version téléchargeable gère les sept premières
+> marques du tableau.
 
 | Marque | Type d'accès | Internet ? |
 | --- | --- | --- |
@@ -28,25 +31,40 @@ L'app gère **sept écosystèmes en parallèle** :
 | Yeelight | LAN direct (mode développeur) | Non |
 | Nanoleaf | LAN local (token d'auth) | Non |
 | WiZ | LAN direct (UDP) | Non |
+| Elgato Key Light | LAN direct (HTTP) | Non |
+| Shelly Gen1 et Gen2+ : relais, prises, volets, variateurs | LAN direct (HTTP) | Non |
+| Home Assistant | Votre instance (jeton d'accès) | Seulement si votre instance est distante |
+
+**Via Home Assistant**, LampControl affiche les entités que vous choisissez parmi
+ces domaines : `light`, `switch`, `climate`, `cover`, `vacuum`, `fan`, `scene` et
+`script`. Les autres (serrures, alarmes, caméras, capteurs) ne sont pas gérés.
+
+**Non pris en charge en direct** : TP-Link Kasa et Tapo, HomeKit, Matter. Ils
+passent par Home Assistant ; les raisons sont dans
+[docs/ROADMAP-2.0.md](docs/ROADMAP-2.0.md).
+
+Elgato ne publie pas son API locale : l'intégration repose sur la documentation
+de la communauté. Elgato et Shelly n'ont pas encore été testés sur du matériel réel.
 
 **OEM compatibles (sans config supplémentaire)** : les ampoules Ledvance
 Smart+ Wi-Fi et Sylvania Smart Wi-Fi utilisent le backend Tuya / Smart Life.
 Appairez-les dans l'app Smart Life, puis elles apparaissent dans LampControl
 sous l'intégration Tuya.
 
-Activez-en autant que vous voulez — les lampes de tous les fournisseurs
-configurés apparaissent dans une seule liste triée.
+Activez-en autant que vous voulez : tout apparaît dans une seule liste, avec un
+filtre par type d'appareil.
 
 ---
 
 ## Fonctionnalités
 
 - 🪶 **App barre de menu légère** — pas d'icône Dock, pas d'Electron, ~5 Mo.
-- 🌐 **Sept fournisseurs dans une seule app** — Hue, LIFX, Tuya, Govee, Yeelight, Nanoleaf, WiZ (couvre aussi Ledvance & Sylvania Smart Wi-Fi via Tuya).
+- 🌐 **Dix intégrations dans une seule app** : neuf marques et Home Assistant (couvre aussi Ledvance & Sylvania Smart Wi-Fi via Tuya).
+- 🏠 **Climatisation, volets, aspirateurs, prises, ventilateurs et scènes** à côté des lampes.
 - 💡 **Allumer, varier, recolorer** n'importe quelle ampoule compatible.
 - 🎨 **Scènes groupées** — sélectionnez plusieurs lampes RGB et appliquez une
   même couleur.
-- 🔁 **Synchro automatique** toutes les 60 secondes, en silence.
+- 🔁 **Synchro automatique** toutes les 60 secondes, et en direct avec Home Assistant.
 - 🔐 **Secrets stockés dans le Keychain** — tokens, clés API et clés bridge ne
   touchent jamais un fichier en clair.
 - 🚀 **Auto-update via Sparkle** — un push sur `main`, les utilisateurs sont
@@ -105,6 +123,9 @@ Nécessite macOS 13+, les outils ligne de commande Xcode 15.4+, et Swift 5.9+.
      Apply for API Key*).
    - **Yeelight** — activez *LAN Control* sur chaque ampoule dans l'app
      Yeelight, puis ajoutez son IP.
+   - **Elgato** et **Shelly** : ajoutez l'adresse IP de l'appareil.
+   - **Home Assistant** : adresse et jeton d'accès longue durée, puis choix des
+     appareils à afficher.
 4. Les lampes apparaissent dans l'onglet **Lampes** dès qu'un fournisseur est
    connecté.
 
@@ -126,28 +147,29 @@ jour intégrées.
 
 ## Premium
 
-La préparation de l'offre Premium et de l'activation Lemon Squeezy est
-documentée dans [docs/PREMIUM.fr.md](docs/PREMIUM.fr.md).
+L'offre gratuite couvre deux lampes et, dans la version 2.0, trois entités Home
+Assistant. Premium est une licence à vie à 5,99 €,
+vendue par Polar. Détails dans [docs/PREMIUM.fr.md](docs/PREMIUM.fr.md).
 
 ## Roadmap
 
 - **Phase 1** : support Tuya, auto-update, doc bilingue, release publique. ✅
 - **Phase 2** : abstraction multi-fournisseurs + Philips Hue, LIFX, Govee,
   Yeelight. ✅
-- **Phase 3** : modèle freemium — gratuit (ON/OFF, 2 lampes), licence à vie à
-  10 € pour débloquer couleur, luminosité, multi-fournisseurs et lampes
-  illimitées.
-- **Phase 4** : notarisation Apple, installation automatique au lancement,
-  onboarding guidé.
-- **Phase 5** : localisation (UI anglaise), pont HomeKit, automatisations.
+- **Phase 3** : offre gratuite et Premium, licence à vie vendue par Polar. ✅
+- **Phase 4** : la maison depuis la barre de menus (version 2.0), en cours.
+- **Phase 5** : notarisation Apple.
+
+Matter et HomeKit : étude de faisabilité dans
+[docs/ROADMAP-2.0.md](docs/ROADMAP-2.0.md).
 
 ## Limites connues
 
 - 🔓 **Signature ad-hoc uniquement.** Tant qu'aucun Apple Developer ID payant
   n'est en place, Gatekeeper affiche un avertissement au premier lancement.
   Clic droit → *Ouvrir* une fois, macOS retient votre choix.
-- 🇫🇷 Les libellés in-app sont actuellement en français ; la localisation
-  complète est en route.
+- 🌍 L'interface existe en français, anglais et espagnol. Le guide de
+  configuration existe en français et en anglais.
 
 ## Contribuer
 

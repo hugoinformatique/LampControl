@@ -4,9 +4,46 @@ All notable changes to LampControl are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - Unreleased
 
-### Planned
+### Added
+
+- **Home Assistant**: address and long-lived access token, then you pick the
+  entities to show. Lights, switches, climate, covers, vacuums, fans, scenes and
+  scripts. Changes arrive live over WebSocket; if it is unavailable the app falls
+  back to polling and reconnects on its own. The token is stored in the Keychain
+  with the address it was typed for: changing the host, port or scheme erases it and
+  asks for it again, and it never follows a redirect to another address.
+- **Devices next to lamps** in the menu bar, with a filter by kind and controls
+  adapted to each one: mode and target temperature, cover position, vacuum start,
+  pause and dock, plug power, fan speed, scene buttons.
+- **Shelly** Gen1 and Gen2+ (relays, plugs, covers, dimmers) over local HTTP.
+  Devices protected by a password are not supported.
+- **Elgato Key Light** over local HTTP. Elgato does not publish this API: it is
+  documented by the community and may change with a firmware update.
+- Automations can control these devices (Premium).
+- `docs/ROADMAP-2.0.md`: Matter and HomeKit feasibility study (French).
+- Unit tests, run by CI on every pull request.
+
+### Changed
+
+- Free plan: lamps are unchanged (two lamps), plus up to three Home Assistant
+  entities. Home Assistant lights do not use the two lamp slots.
+- The Tuya checklist in Settings only shows to people who use Tuya, and the welcome
+  message no longer asks for Tuya credentials.
+- One failing brand no longer hides the devices of the others.
+- `Info.plist` allows plain HTTP on the local network only, and explains the
+  local network permission in English, French and Spanish.
+
+### Fixed
+
+- Automations created after launch were ignored until the next launch, and an
+  automation could run twice or be skipped. A single timer now follows the clock.
+- Automations saved during the beta no longer run on the free plan.
+- Setups with only Nanoleaf or WiZ never synced automatically.
+- Plain HTTP to an IP address, which Nanoleaf uses, is blocked by default since
+  macOS 14 according to Apple's documentation. Not reproduced on hardware.
+- Three Focus labels were missing from the translations.
 
 ## [1.4.0] - 2026-12-26
 

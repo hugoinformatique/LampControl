@@ -48,6 +48,12 @@ struct LicenseEntitlements: Codable, Equatable {
     var canUseAdaptiveLighting: Bool
     var canUseRooms: Bool
     var canUseFocusMappings: Bool
+    /// Home Assistant entities shown at once, lights included. nil = no limit.
+    var maxHomeAssistantEntities: Int?
+
+    /// Enough to try Home Assistant for real (one climate, one cover, one vacuum),
+    /// not to run a house.
+    static let freeHomeAssistantEntities = 3
 
     static let free = LicenseEntitlements(
         maxLamps: 2,
@@ -57,7 +63,8 @@ struct LicenseEntitlements: Codable, Equatable {
         canUseAutomations: false,
         canUseAdaptiveLighting: false,
         canUseRooms: false,
-        canUseFocusMappings: false
+        canUseFocusMappings: false,
+        maxHomeAssistantEntities: freeHomeAssistantEntities
     )
 
     static let premium = LicenseEntitlements(
@@ -68,7 +75,8 @@ struct LicenseEntitlements: Codable, Equatable {
         canUseAutomations: true,
         canUseAdaptiveLighting: true,
         canUseRooms: true,
-        canUseFocusMappings: true
+        canUseFocusMappings: true,
+        maxHomeAssistantEntities: nil
     )
 }
 

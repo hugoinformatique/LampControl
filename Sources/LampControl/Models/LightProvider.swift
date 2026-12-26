@@ -1,6 +1,8 @@
 import Foundation
 
-enum LightProviderKind: String, Codable, CaseIterable, Hashable {
+/// Every integration, including those that expose more than lights (see `HomeProvider`).
+enum LightProviderKind: String, Codable, CaseIterable, Hashable, Sendable {
+    case homeAssistant
     case tuya
     case philipsHue
     case lifx
@@ -8,9 +10,12 @@ enum LightProviderKind: String, Codable, CaseIterable, Hashable {
     case govee
     case nanoleaf
     case wiz
+    case elgato
+    case shelly
 
     var title: String {
         switch self {
+        case .homeAssistant: "Home Assistant"
         case .tuya:      "Tuya / Smart Life"
         case .philipsHue: "Philips Hue"
         case .lifx:      "LIFX"
@@ -18,6 +23,8 @@ enum LightProviderKind: String, Codable, CaseIterable, Hashable {
         case .govee:     "Govee"
         case .nanoleaf:  "Nanoleaf"
         case .wiz:       "WiZ (Signify)"
+        case .elgato:    "Elgato Key Light"
+        case .shelly:    "Shelly"
         }
     }
 

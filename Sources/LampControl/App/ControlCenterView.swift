@@ -153,6 +153,7 @@ struct ControlCenterView: View {
     }
 
     private var isErrorMessage: Bool {
+        if appState.message == appState.errorMessage { return true }
         let lowered = appState.message.lowercased()
         return lowered.contains("error") || lowered.contains("erreur") ||
                lowered.contains("impossible") || lowered.contains("failed") ||

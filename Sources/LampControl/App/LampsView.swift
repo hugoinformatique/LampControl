@@ -31,7 +31,7 @@ struct LampsView: View {
             statusBar
 
             // Search and filter controls
-            if !appState.lamps.isEmpty && appState.canSync {
+            if (!appState.lamps.isEmpty || !appState.homeDevices.isEmpty) && appState.canSync {
                 HStack(spacing: LCSpacing.xs) {
                     HStack(spacing: 8) {
                         Image(systemName: "magnifyingglass")
@@ -71,11 +71,13 @@ struct LampsView: View {
                 }
             }
 
+            if !appState.availableDeviceKinds.isEmpty { DeviceFilterBar() }
+
             if !appState.canSync {
                 onboardingCard
-            } else if appState.lamps.isEmpty && !appState.isAutoSyncing {
+            } else if appState.lamps.isEmpty && appState.homeDevices.isEmpty && !appState.isAutoSyncing {
                 emptyStateCard
-            } else if appState.visibleLamps.isEmpty && !appState.lamps.isEmpty {
+            } else if isFilteredEmpty {
                 HStack(spacing: LCSpacing.sm) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 14, weight: .semibold))
@@ -97,15 +99,35 @@ struct LampsView: View {
                 .lcCard(radius: LCRadius.card, tint: LCPalette.accent.opacity(0.08))
             }
 
-            if appState.lamps.contains(where: { $0.capabilities.colorCode != nil }) {
+            if showsLights && appState.lamps.contains(where: { $0.capabilities.colorCode != nil }) {
                 ScenePresetBar()
                 GroupControlEntry()
             }
 
-            if appState.hiddenLampCount > 0 {
+            if showsLights && appState.hiddenLampCount > 0 {
                 premiumLimitCard
             }
 
+            if showsLights { lampList }
+
+            if appState.deviceFilter != .light && !appState.homeDevices.isEmpty { HomeDevicesSection() }
+        }
+        .foregroundStyle(ink)
+    }
+
+    private var showsLights: Bool {
+        appState.deviceFilter == nil || appState.deviceFilter == .light
+    }
+
+    /// Search or "hide offline" left nothing to show.
+    private var isFilteredEmpty: Bool {
+        let lightsEmpty = !showsLights || appState.visibleLamps.isEmpty
+        let kinds = DeviceKind.allCases.filter { $0 != .light && (appState.deviceFilter == nil || appState.deviceFilter == $0) }
+        let devicesEmpty = kinds.allSatisfy { appState.devices(of: $0).isEmpty }
+        return lightsEmpty && devicesEmpty && !(appState.lamps.isEmpty && appState.homeDevices.isEmpty)
+    }
+
+    private var lampList: some View {
             LazyVStack(spacing: 8) {
                 // Group lamps by room
                 let rooms = appState.rooms
@@ -211,8 +233,6 @@ struct LampsView: View {
                     }
                 }
             }
-        }
-        .foregroundStyle(ink)
     }
 
     private var canReorderLamps: Bool {
@@ -257,12 +277,34 @@ struct LampsView: View {
         .help("lamps.open.settings")
     }
 
+    @ViewBuilder
     private var emptyStateCard: some View {
-        LCEmptyState(
-            icon: "lightbulb.slash",
-            title: "lamps.empty.title",
-            subtitle: "lamps.empty.subtitle"
-        )
+        if appState.configuredProviderKinds == [.homeAssistant] {
+            LCEmptyState(
+                icon: "house",
+                title: "ha.empty.title",
+                subtitle: LocalizedStringKey(homeAssistantEmptyText),
+                cta: "ha.empty.action",
+                action: {
+                    appState.requestedProviderSettings = .homeAssistant
+                    appState.selectedTab = .settings
+                }
+            )
+        } else {
+            LCEmptyState(
+                icon: "lightbulb.slash",
+                title: "lamps.empty.title",
+                subtitle: "lamps.empty.subtitle"
+            )
+        }
+    }
+
+    /// Nothing picked yet, or the reason why nothing comes in.
+    private var homeAssistantEmptyText: String {
+        switch appState.homeAssistantStatus {
+        case .unreachable, .unauthorized: return appState.homeAssistantStatus.title
+        default: return L10n.text("ha.empty.subtitle")
+        }
     }
 
     private var statusBar: some View {
@@ -274,7 +316,7 @@ struct LampsView: View {
 
             Text("·").foregroundStyle(LCPalette.muted.opacity(0.5))
 
-            Text(L10n.onlineLamps(appState.visibleLamps.filter(\.online).count))
+            Text(L10n.onlineLamps(appState.visibleLamps.filter(\.online).count + appState.countedDevices.filter(\.online).count))
                 .font(LCTypo.micro())
                 .foregroundStyle(LCPalette.muted)
 
@@ -864,12 +906,12 @@ private struct LampRow: View {
             }
 
             if let brightness = brightnessCapability {
-                Text("\(brightnessPercentage(for: brightness))%")
+                Text(L10n.percent(brightnessPercentage(for: brightness)))
                     .font(.system(size: 13, weight: .semibold).monospacedDigit())
                     .foregroundStyle(lamp.power ? ink : muted)
                     .frame(width: 40, alignment: .trailing)
             } else if let temperature = temperatureCapability {
-                Text("\(temperaturePercentage(for: temperature))%")
+                Text(L10n.percent(temperaturePercentage(for: temperature)))
                     .font(.system(size: 13, weight: .semibold).monospacedDigit())
                     .foregroundStyle(lamp.power ? ink : muted)
                     .frame(width: 40, alignment: .trailing)
@@ -924,7 +966,7 @@ private struct LampRow: View {
                     .tint(Color(red: 0.96, green: 0.77, blue: 0.26))
                     .disabled(!lamp.online)
 
-                    Text("\(brightnessPercentage(for: brightness))%")
+                    Text(L10n.percent(brightnessPercentage(for: brightness)))
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(muted)
                         .frame(width: 32, alignment: .trailing)
@@ -1060,6 +1102,8 @@ private struct LampRow: View {
         // Most devices report temperature as a value in their capability range
         // We'll map min -> 2700K, max -> 6500K as a reasonable default
         let tempValue = temperatureValue(for: capability)
+        // WiZ, Yeelight, LIFX, Elgato and Home Assistant already count in kelvins.
+        if capability.min >= 1000 { return tempValue }
         let minValue = capability.min
         let maxValue = capability.max
         let range = max(1, maxValue - minValue)

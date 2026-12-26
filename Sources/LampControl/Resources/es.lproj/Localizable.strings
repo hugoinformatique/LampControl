@@ -6,7 +6,7 @@
 
 /* Vista de lámparas */
 "lamps.welcome.title" = "Bienvenido a LampControl";
-"lamps.welcome.subtitle" = "Añade tus credenciales Tuya para comenzar";
+"lamps.welcome.subtitle" = "Conecta una marca o Home Assistant para comenzar";
 "lamps.open.settings" = "Abrir ajustes Tuya";
 "lamps.empty.title" = "No se encontraron lámparas";
 "lamps.empty.subtitle" = "Asegúrate de que tus lámparas estén encendidas y vinculadas a Smart Life";
@@ -49,7 +49,7 @@
 "lamp.temp.cold" = "Fría";
 
 /* Centro de control */
-"cloud.active" = "Nube activa";
+"cloud.active" = "Conectado";
 "config.required" = "Configuración requerida";
 "tab.lamps" = "Lámparas";
 "tab.settings" = "Ajustes";
@@ -92,7 +92,7 @@
 "settings.providers.section" = "Proveedores";
 "route.settings.sub.active" = "Configuración activa";
 "route.settings.sub.required" = "Configuración requerida";
-"route.providers.subtitle" = "Tuya, Hue, LIFX, Govee, Yeelight, Nanoleaf, WiZ";
+"route.providers.subtitle" = "Home Assistant y 9 marcas";
 "route.tuya.subtitle" = "Credenciales Smart Life / Tuya Cloud";
 "route.hue.sub.connected" = "Bridge Hue conectado";
 "route.hue.sub.disconnected" = "Bridge local a conectar";
@@ -111,13 +111,13 @@
 "route.automations.sub.active" = "%d/%d activas";
 "route.circadian.sub.disabled" = "Desactivado";
 "route.circadian.sub.active" = "Activo — %d puntos de control";
-"route.devices.subtitle" = "%d lámpara(s) sincronizada(s)";
+"route.devices.subtitle" = "%d dispositivo(s) sincronizado(s)";
 "route.updates.subtitle" = "Actualizaciones de App Store";
 "route.about.subtitle" = "Versión e información local";
 
 /* Proveedores */
 "providers.title" = "Proveedores";
-"providers.subtitle" = "%d conectado(s), %d próximamente";
+"providers.subtitle" = "%d conectado(s), %d disponible(s)";
 "provider.connected" = "Conectado y usado para sincronización";
 "provider.tuya" = "Cuenta Smart Life / Tuya Cloud";
 "provider.hue" = "Bridge Hue local (LAN)";
@@ -209,7 +209,7 @@
 
 /* Automatizaciones */
 "automations.title" = "Automatizaciones";
-"automations.empty" = "Programa tus lámparas";
+"automations.empty" = "Programa tus lámparas y dispositivos";
 "automations.active.count" = "%d activa(s)";
 "automations.header" = "Automatizaciones";
 "automations.header.detail" = "Activa acciones a una hora fija, cada día o en ciertos días.";
@@ -246,23 +246,23 @@
 
 /* Dispositivos */
 "devices.title" = "Dispositivos";
-"devices.subtitle" = "%d lámpara(s), %d en línea";
-"devices.detected" = "Lámparas detectadas";
+"devices.subtitle" = "%d dispositivo(s), %d en línea";
+"devices.detected" = "Dispositivos detectados";
 "devices.online" = "En línea";
 "devices.sync" = "Sincronización";
 "devices.sync.now" = "Sincronizar ahora";
 "devices.sync.hint" = "La lista de lámparas también se actualiza automáticamente cada minuto.";
-"devices.sync.required.hint" = "Configura la cuenta Tuya antes de sincronizar.";
+"devices.sync.required.hint" = "Conecta una marca o Home Assistant antes de sincronizar.";
 "devices.display.options" = "Opciones de visualización";
 "devices.hide.offline" = "Ocultar lámparas sin conexión";
 
 /* Lámparas */
-"lamps.search.placeholder" = "Buscar lámparas";
+"lamps.search.placeholder" = "Buscar dispositivos";
 "lamps.unassigned" = "Sin asignar";
-"lamps.filter.empty.title" = "No se encontraron lámparas";
+"lamps.filter.empty.title" = "No se encontraron dispositivos";
 "lamps.filter.empty.search" = "Prueba con otra búsqueda";
-"lamps.filter.empty.offline" = "Todas las lámparas están sin conexión";
-"lamps.hide.offline.help" = "Oculta las lámparas que están sin conexión";
+"lamps.filter.empty.offline" = "Todos los dispositivos están sin conexión";
+"lamps.hide.offline.help" = "Oculta los dispositivos que están sin conexión";
 "lamps.show.all.help" = "Muestra de nuevo las lámparas sin conexión";
 
 /* Actualizaciones */
@@ -376,3 +376,137 @@
 "premium.license.hint" = "Tras la compra, Polar te envía tu clave por email. Pégala aquí. El email de compra es opcional.";
 "premium.buy.price" = "Comprar Premium, 5,99 €";
 "premium.early.access.hint" = "Durante el Early Access, las funciones Premium siguen activas.";
+
+/* Appareils de la maison / Home devices / Dispositivos */
+"kind.all" = "Todo";
+"kind.light" = "Luces";
+"kind.climate" = "Clima";
+"kind.cover" = "Persianas";
+"kind.vacuum" = "Aspiradores";
+"kind.plug" = "Enchufes";
+"kind.fan" = "Ventiladores";
+"kind.scene" = "Escenas y scripts";
+"status.on" = "Encendido";
+"status.off" = "Apagado";
+"status.running" = "En curso";
+"status.battery" = "batería %d %%";
+"status.room" = "ambiente %@";
+"hvac.off" = "Apagado";
+"hvac.heat" = "Calor";
+"hvac.cool" = "Frío";
+"hvac.heat.cool" = "Calor y frío";
+"hvac.auto" = "Auto";
+"hvac.dry" = "Seco";
+"hvac.fan" = "Ventilación";
+"activity.heating" = "Calentando";
+"activity.cooling" = "Enfriando";
+"activity.drying" = "Deshumidificando";
+"activity.defrosting" = "Descongelando";
+"climate.lower" = "Bajar la temperatura";
+"climate.raise" = "Subir la temperatura";
+"climate.low" = "Mín.";
+"climate.high" = "Máx.";
+"cover.open" = "Abierta";
+"cover.closed" = "Cerrada";
+"cover.opening" = "Abriendo";
+"cover.closing" = "Cerrando";
+"cover.stopped" = "Detenida";
+"cover.open.at" = "Abierta al %d %%";
+"cover.position" = "Posición de la persiana";
+"vacuum.cleaning" = "Limpiando";
+"vacuum.docked" = "En la base";
+"vacuum.paused" = "En pausa";
+"vacuum.idle" = "En espera";
+"vacuum.returning" = "Volviendo a la base";
+"vacuum.error" = "Requiere atención";
+"fan.speed" = "Velocidad del ventilador";
+"scene.scene" = "Escena";
+"scene.script" = "Script";
+"scene.run" = "Ejecutar «%@»";
+"command.on" = "Encender";
+"command.off" = "Apagar";
+"command.open" = "Abrir";
+"command.close" = "Cerrar";
+"command.stop" = "Detener";
+"command.clean" = "Empezar a limpiar";
+"command.pause" = "Pausar";
+"command.dock" = "Enviar a la base";
+"command.run" = "Ejecutar";
+"home.error.unsupported" = "Este dispositivo no admite esa orden.";
+"home.error.not.found" = "Dispositivo no encontrado. Sincroniza y vuelve a intentarlo.";
+"sync.devices.count" = "%d dispositivo(s) sincronizado(s).";
+"sync.partial" = "Sin respuesta de: %@. El resto está al día.";
+
+/* Automations */
+"action.device" = "%@: %@";
+"automation.temperature" = "Temperatura %@";
+"automation.device.unavailable" = "Automatización omitida: «%@» está sin conexión.";
+
+/* Home Assistant */
+"provider.home.assistant" = "Clima, persianas, aspiradores, enchufes, escenas";
+"ha.address" = "Dirección de la instancia";
+"ha.token" = "Token de acceso de larga duración";
+"ha.token.placeholder" = "Pega el token";
+"ha.token.saved" = "Token guardado, déjalo vacío para conservarlo";
+"ha.token.address.changed" = "Dirección nueva: el token guardado se borrará. Pega uno para esta dirección.";
+"ha.token.hint" = "El token se crea en Home Assistant, en la página Seguridad de tu perfil. Se guarda en el Llavero de este Mac.";
+"ha.token.open" = "Abrir la página Seguridad";
+"ha.connect" = "Conectar";
+"ha.connected.count" = "Home Assistant conectado. %d entidades compatibles.";
+"ha.edit" = "Editar conexión";
+"ha.disconnect" = "Desconectar";
+"ha.options" = "Opciones de conexión";
+"ha.status.disconnected" = "No conectado";
+"ha.status.connecting" = "Conectando";
+"ha.status.live" = "Conectado, actualizaciones en directo";
+"ha.status.polling" = "Conectado, sin actualizaciones en directo";
+"ha.entities.title" = "Dispositivos que mostrar";
+"ha.entities.empty" = "Todavía no hay entidades compatibles.";
+"ha.entity.missing" = "No encontrado en Home Assistant";
+"ha.limit.note" = "El plan gratuito muestra %d entidades de Home Assistant. Premium elimina el límite.";
+"ha.limit.reached" = "El plan gratuito está limitado a %d entidades de Home Assistant.";
+"ha.empty.title" = "Home Assistant está configurado";
+"ha.empty.subtitle" = "Elige los dispositivos que quieres ver aquí.";
+"ha.empty.action" = "Elegir dispositivos";
+"ha.error.url" = "Dirección no válida. Ejemplo: homeassistant.local:8123";
+"ha.error.token.missing" = "Falta el token de acceso.";
+"ha.error.unauthorized" = "Home Assistant rechazó el token. Crea uno nuevo.";
+"ha.error.banned" = "Home Assistant bloquea este Mac. Revisa el archivo ip_bans.yaml.";
+"ha.error.not.ha" = "Esta dirección no responde como Home Assistant.";
+"ha.error.redirected" = "Esta dirección redirige a otra. Escribe directamente la dirección final.";
+"ha.error.unreachable" = "No se puede contactar con Home Assistant. Revisa la dirección y la red.";
+"ha.error.certificate" = "macOS no reconoce el certificado HTTPS de esta dirección.";
+"ha.error.insecure" = "macOS bloquea HTTP hacia esta dirección. Usa la dirección local o HTTPS.";
+"ha.error.server" = "Home Assistant respondió con un error (%d).";
+"ha.error.rejected" = "Home Assistant lo rechazó: %@";
+
+/* Elgato, Shelly */
+"provider.elgato" = "Key Light por Wi-Fi local, sin cuenta";
+"provider.shelly" = "Relés, enchufes, persianas y reguladores en local";
+"elgato.hint" = "La dirección IP aparece en Elgato Control Center, en los ajustes de la luz. Resérvala en tu router para que no cambie.";
+"shelly.hint" = "La dirección IP aparece en la app Shelly, en la información del dispositivo. No se admiten dispositivos protegidos con contraseña.";
+"local.address" = "Dirección IP";
+"local.add" = "Añadir";
+"local.count" = "%d dispositivo(s) añadido(s)";
+"local.added" = "«%@» añadido.";
+"local.removed" = "«%@» eliminado.";
+"local.remove" = "Eliminar «%@»";
+"local.error.address" = "Dirección IP no válida.";
+"local.error.duplicate" = "%@ ya está añadido.";
+"local.error.unreachable" = "%@ no responde. ¿Está encendido y en la misma red?";
+"local.error.password" = "%@ está protegido con contraseña y LampControl no lo admite.";
+"local.error.unexpected" = "%@ responde, pero no es un dispositivo compatible.";
+"local.error.server" = "%@ respondió con un error (%d).";
+
+/* Premium 2.0 */
+"premium.home.assistant" = "Entidades de Home Assistant";
+"premium.unlimited" = "Ilimitadas";
+"premium.automations" = "Automatizaciones";
+
+/* Focus */
+"focus.mode.donotdisturb" = "No molestar";
+"focus.mode.focus" = "Concentración";
+"focus.mode.sleep" = "Descanso";
+"error.keychain.delete" = "No se pudo eliminar el elemento del Llavero (%d).";
+"percent" = "%d %%";
+"ha.entity.locked" = "Oculto en el plan gratuito";

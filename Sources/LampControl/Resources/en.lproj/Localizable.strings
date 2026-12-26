@@ -6,7 +6,7 @@
 
 /* Lamps View */
 "lamps.welcome.title" = "Welcome to LampControl";
-"lamps.welcome.subtitle" = "Add your Tuya credentials to get started";
+"lamps.welcome.subtitle" = "Connect a brand or Home Assistant to get started";
 "lamps.open.settings" = "Open Tuya settings";
 "lamps.empty.title" = "No lamps found";
 "lamps.empty.subtitle" = "Make sure your lamps are on and linked to your Smart Life account";
@@ -49,7 +49,7 @@
 "lamp.temp.cold" = "Cold";
 
 /* Control Center */
-"cloud.active" = "Cloud active";
+"cloud.active" = "Connected";
 "config.required" = "Setup required";
 "tab.lamps" = "Lamps";
 "tab.settings" = "Settings";
@@ -92,7 +92,7 @@
 "settings.providers.section" = "Providers";
 "route.settings.sub.active" = "Active configuration";
 "route.settings.sub.required" = "Setup required";
-"route.providers.subtitle" = "Tuya, Hue, LIFX, Govee, Yeelight, Nanoleaf, WiZ";
+"route.providers.subtitle" = "Home Assistant and 9 brands";
 "route.tuya.subtitle" = "Smart Life / Tuya Cloud credentials";
 "route.hue.sub.connected" = "Hue bridge connected";
 "route.hue.sub.disconnected" = "Local bridge to connect";
@@ -111,13 +111,13 @@
 "route.automations.sub.active" = "%d/%d active";
 "route.circadian.sub.disabled" = "Disabled";
 "route.circadian.sub.active" = "Active — %d checkpoints";
-"route.devices.subtitle" = "%d lamp(s) synced";
+"route.devices.subtitle" = "%d device(s) synced";
 "route.updates.subtitle" = "App Store updates";
 "route.about.subtitle" = "Version and local information";
 
 /* Providers */
 "providers.title" = "Providers";
-"providers.subtitle" = "%d connected, %d upcoming";
+"providers.subtitle" = "%d connected, %d available";
 "provider.connected" = "Connected and used for sync";
 "provider.tuya" = "Smart Life / Tuya Cloud account";
 "provider.hue" = "Local Hue bridge (LAN)";
@@ -209,7 +209,7 @@
 
 /* Automations */
 "automations.title" = "Automations";
-"automations.empty" = "Schedule your lamps";
+"automations.empty" = "Schedule your lamps and devices";
 "automations.active.count" = "%d active";
 "automations.header" = "Automations";
 "automations.header.detail" = "Trigger actions at a fixed time, every day or on certain days.";
@@ -246,23 +246,23 @@
 
 /* Devices */
 "devices.title" = "Devices";
-"devices.subtitle" = "%d lamp(s), %d online";
-"devices.detected" = "Detected lamps";
+"devices.subtitle" = "%d device(s), %d online";
+"devices.detected" = "Detected devices";
 "devices.online" = "Online";
 "devices.sync" = "Sync";
 "devices.sync.now" = "Sync now";
 "devices.sync.hint" = "The lamp list also updates automatically every minute.";
-"devices.sync.required.hint" = "Set up Tuya account before syncing.";
+"devices.sync.required.hint" = "Connect a brand or Home Assistant before syncing.";
 "devices.display.options" = "Display Options";
 "devices.hide.offline" = "Hide offline lamps";
 
 /* Lamps */
-"lamps.search.placeholder" = "Search lamps";
+"lamps.search.placeholder" = "Search devices";
 "lamps.unassigned" = "Unassigned";
-"lamps.filter.empty.title" = "No lamps found";
+"lamps.filter.empty.title" = "No devices found";
 "lamps.filter.empty.search" = "Try a different search";
-"lamps.filter.empty.offline" = "All lamps are offline";
-"lamps.hide.offline.help" = "Hide lamps that are currently offline";
+"lamps.filter.empty.offline" = "All devices are offline";
+"lamps.hide.offline.help" = "Hides devices that are currently offline";
 "lamps.show.all.help" = "Show offline lamps again";
 
 /* Updates */
@@ -376,3 +376,137 @@
 "premium.license.hint" = "After purchase, Polar emails you your key. Paste it here. The purchase email is optional.";
 "premium.buy.price" = "Buy Premium, €5.99";
 "premium.early.access.hint" = "During Early Access, Premium features stay enabled.";
+
+/* Appareils de la maison / Home devices / Dispositivos */
+"kind.all" = "All";
+"kind.light" = "Lights";
+"kind.climate" = "Climate";
+"kind.cover" = "Covers";
+"kind.vacuum" = "Vacuums";
+"kind.plug" = "Plugs";
+"kind.fan" = "Fans";
+"kind.scene" = "Scenes and scripts";
+"status.on" = "On";
+"status.off" = "Off";
+"status.running" = "Running";
+"status.battery" = "battery %d%%";
+"status.room" = "room %@";
+"hvac.off" = "Off";
+"hvac.heat" = "Heat";
+"hvac.cool" = "Cool";
+"hvac.heat.cool" = "Heat and cool";
+"hvac.auto" = "Auto";
+"hvac.dry" = "Dry";
+"hvac.fan" = "Fan";
+"activity.heating" = "Heating";
+"activity.cooling" = "Cooling";
+"activity.drying" = "Drying";
+"activity.defrosting" = "Defrosting";
+"climate.lower" = "Lower the temperature";
+"climate.raise" = "Raise the temperature";
+"climate.low" = "Min.";
+"climate.high" = "Max.";
+"cover.open" = "Open";
+"cover.closed" = "Closed";
+"cover.opening" = "Opening";
+"cover.closing" = "Closing";
+"cover.stopped" = "Stopped";
+"cover.open.at" = "%d%% open";
+"cover.position" = "Cover position";
+"vacuum.cleaning" = "Cleaning";
+"vacuum.docked" = "Docked";
+"vacuum.paused" = "Paused";
+"vacuum.idle" = "Idle";
+"vacuum.returning" = "Returning to dock";
+"vacuum.error" = "Needs attention";
+"fan.speed" = "Fan speed";
+"scene.scene" = "Scene";
+"scene.script" = "Script";
+"scene.run" = "Run “%@”";
+"command.on" = "Turn on";
+"command.off" = "Turn off";
+"command.open" = "Open";
+"command.close" = "Close";
+"command.stop" = "Stop";
+"command.clean" = "Start cleaning";
+"command.pause" = "Pause";
+"command.dock" = "Send to dock";
+"command.run" = "Run";
+"home.error.unsupported" = "This device does not support that command.";
+"home.error.not.found" = "Device not found. Sync, then try again.";
+"sync.devices.count" = "%d device(s) synced.";
+"sync.partial" = "No answer from: %@. Everything else is up to date.";
+
+/* Automations */
+"action.device" = "%@: %@";
+"automation.temperature" = "Temperature %@";
+"automation.device.unavailable" = "Automation skipped: “%@” is offline.";
+
+/* Home Assistant */
+"provider.home.assistant" = "Climate, covers, vacuums, plugs, scenes";
+"ha.address" = "Instance address";
+"ha.token" = "Long-lived access token";
+"ha.token.placeholder" = "Paste the token";
+"ha.token.saved" = "Token saved, leave empty to keep it";
+"ha.token.address.changed" = "New address: the saved token will be erased. Paste one for this address.";
+"ha.token.hint" = "Create the token in Home Assistant, on the Security page of your profile. It is stored in this Mac's Keychain.";
+"ha.token.open" = "Open the Security page";
+"ha.connect" = "Connect";
+"ha.connected.count" = "Home Assistant connected. %d compatible entities.";
+"ha.edit" = "Edit connection";
+"ha.disconnect" = "Disconnect";
+"ha.options" = "Connection options";
+"ha.status.disconnected" = "Not connected";
+"ha.status.connecting" = "Connecting";
+"ha.status.live" = "Connected, live updates";
+"ha.status.polling" = "Connected, no live updates";
+"ha.entities.title" = "Devices to show";
+"ha.entities.empty" = "No compatible entity yet.";
+"ha.entity.missing" = "Not found in Home Assistant";
+"ha.limit.note" = "The free plan shows %d Home Assistant entities. Premium removes the limit.";
+"ha.limit.reached" = "The free plan is limited to %d Home Assistant entities.";
+"ha.empty.title" = "Home Assistant is set up";
+"ha.empty.subtitle" = "Pick the devices to show here.";
+"ha.empty.action" = "Pick devices";
+"ha.error.url" = "Invalid address. Example: homeassistant.local:8123";
+"ha.error.token.missing" = "Access token missing.";
+"ha.error.unauthorized" = "Home Assistant rejected the token. Create a new one.";
+"ha.error.banned" = "Home Assistant is blocking this Mac. Check the ip_bans.yaml file.";
+"ha.error.not.ha" = "This address does not answer like Home Assistant.";
+"ha.error.redirected" = "This address redirects to another one. Enter the final address directly.";
+"ha.error.unreachable" = "Home Assistant cannot be reached. Check the address and the network.";
+"ha.error.certificate" = "macOS does not trust the HTTPS certificate of this address.";
+"ha.error.insecure" = "macOS blocks HTTP to this address. Use the local address or HTTPS.";
+"ha.error.server" = "Home Assistant answered with an error (%d).";
+"ha.error.rejected" = "Home Assistant refused: %@";
+
+/* Elgato, Shelly */
+"provider.elgato" = "Key Light over local Wi-Fi, no account";
+"provider.shelly" = "Relays, plugs, covers and dimmers, local";
+"elgato.hint" = "The IP address is shown in Elgato Control Center, in the light settings. Reserve it in your router so it does not change.";
+"shelly.hint" = "The IP address is shown in the Shelly app, in the device information. Password-protected devices are not supported.";
+"local.address" = "IP address";
+"local.add" = "Add";
+"local.count" = "%d device(s) added";
+"local.added" = "“%@” added.";
+"local.removed" = "“%@” removed.";
+"local.remove" = "Remove “%@”";
+"local.error.address" = "Invalid IP address.";
+"local.error.duplicate" = "%@ is already added.";
+"local.error.unreachable" = "No answer from %@. Is the device on and on the same network?";
+"local.error.password" = "%@ is password-protected, which LampControl does not support.";
+"local.error.unexpected" = "%@ answers, but it is not a compatible device.";
+"local.error.server" = "%@ answered with an error (%d).";
+
+/* Premium 2.0 */
+"premium.home.assistant" = "Home Assistant entities";
+"premium.unlimited" = "Unlimited";
+"premium.automations" = "Automations";
+
+/* Focus */
+"focus.mode.donotdisturb" = "Do Not Disturb";
+"focus.mode.focus" = "Focus";
+"focus.mode.sleep" = "Sleep";
+"error.keychain.delete" = "Could not delete the item from the Keychain (%d).";
+"percent" = "%d%%";
+"ha.entity.locked" = "Hidden on the free plan";
