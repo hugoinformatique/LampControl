@@ -122,8 +122,9 @@ const groups = [
   @media (min-width: 60rem) { .nets { grid-template-columns: 1fr 1fr; } }
   .nets ul { margin-top: 1.5rem; border-bottom: 1px solid var(--line); }
   .nets li a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem 1.5rem; padding: .875rem 0 1.125rem; border-top: 1px solid var(--line); text-decoration: none; background: linear-gradient(90deg, var(--c), transparent) no-repeat 0 0 / 0 3px; transition: background-size .5s var(--out); }
-  .big { font: 500 clamp(2.125rem, 4.2vw, 3.75rem)/1.05 var(--display); letter-spacing: -.035em; }
+  .big { font: 500 clamp(2.125rem, 3.8vw, 3.375rem)/1.05 var(--display); letter-spacing: -.035em; }
   .needs { color: var(--mute); }
+  @media (max-width: 40rem) { .nets li a { flex-direction: column; } }
   @media (hover: hover) { .nets li a:hover { background-size: 100% 3px; } .nets li a:hover .needs { color: var(--ink); } }
   .nets li a:focus-visible { background-size: 100% 3px; }
   .after { margin-top: 2rem; max-width: 46em; }

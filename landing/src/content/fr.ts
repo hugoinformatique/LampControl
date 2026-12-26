@@ -26,7 +26,7 @@ export const fr: Content = {
   home: {
     title: 'LampControl : contrôler ses lampes connectées depuis un Mac',
     description: 'App de barre de menu macOS pour Philips Hue, LIFX, Nanoleaf, Govee, WiZ, Yeelight et Tuya. Gratuite avec 2 lampes, Premium à vie à 5,99 €.',
-    h1: 'Toutes vos lampes dans la barre de menu du Mac',
+    h1: 'Toutes vos lampes dans la barre de\u00a0menu du Mac',
     answer: 'LampControl est une app macOS qui pilote Philips Hue, LIFX, Nanoleaf, Govee, WiZ, Yeelight et Tuya depuis une seule fenêtre. Elle est gratuite avec deux lampes. Premium coûte 5,99 €, une seule fois.',
     brands: {
       h2: 'Sept marques, une seule liste',
@@ -44,7 +44,7 @@ export const fr: Content = {
     day: {
       h2: 'La lumière suit l’heure',
       text: 'Avec Premium, l’éclairage adaptatif règle la luminosité et la température de blanc selon l’heure, avec une mise à jour toutes les 15 minutes. Il agit sur les lampes qui savent varier leur blanc.',
-      slider: 'Heure de la journée', brightness: 'luminosité', now: 'Il est', at: 'À', points: 'Les six points de contrôle par défaut', note: 'Courbe et valeurs par défaut de l’app.',
+      slider: 'Heure de la journée', brightness: 'luminosité', now: 'Il est', at: 'À', points: 'Les six points de contrôle par défaut', limit: 'Jusqu’à la version 1.4.0, l’éclairage adaptatif est mal réglé sur Hue, LIFX et Tuya : la lumière y est trop faible ou son blanc ne correspond pas à l’heure.',
     },
     offer: {
       h2: 'Gratuit avec deux lampes, 5,99 € pour toutes',
@@ -80,7 +80,7 @@ export const fr: Content = {
     hue: {
       title: 'Contrôler Philips Hue depuis un Mac | LampControl',
       description: 'Pilotez vos lampes Philips Hue depuis la barre de menu du Mac, par le bridge et le réseau local. Étapes de connexion, réglages et dépannage.',
-      h1: 'Contrôler Philips Hue depuis un Mac',
+      h1: 'Contrôler Philips\u00a0Hue depuis un Mac',
       answer: 'Pour contrôler des lampes Philips Hue depuis un Mac, installez LampControl, détectez le bridge Hue, appuyez sur son bouton puis cliquez sur Connecter Hue. Les commandes passent ensuite par votre réseau local, sans le cloud Hue.',
       needs: 'Le bridge Hue et son bouton',
       facts: [
@@ -245,7 +245,7 @@ export const fr: Content = {
       description: 'Pilotez vos lampes Tuya, Smart Life, Ledvance Smart+ Wi-Fi et Sylvania Smart Wi-Fi depuis la barre de menu du Mac. Projet cloud et connexion.',
       h1: 'Contrôler Tuya et Smart Life depuis un Mac',
       answer: 'Pour contrôler des lampes Tuya ou Smart Life depuis un Mac, créez un projet cloud sur iot.tuya.com, liez-y votre compte Smart Life, puis collez Access ID, Access Secret et UID dans LampControl. Comptez environ cinq minutes, une seule fois.',
-      needs: 'Access ID, Access Secret et UID',
+      needs: 'Access ID, Secret et UID',
       facts: [
         { label: 'Connexion', value: 'Cloud Tuya, dans la région de votre compte' },
         { label: 'À fournir', value: 'Access ID, Access Secret, UID et région' },

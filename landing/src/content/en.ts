@@ -44,7 +44,7 @@ export const en: Content = {
     day: {
       h2: 'Light that follows the clock',
       text: 'With Premium, adaptive lighting sets brightness and white temperature by time of day, updated every 15 minutes. It acts on lights that can adjust their white.',
-      slider: 'Time of day', brightness: 'brightness', now: 'It is', at: 'At', points: 'The six default control points', note: 'Default curve and values from the app.',
+      slider: 'Time of day', brightness: 'brightness', now: 'It is', at: 'At', points: 'The six default control points', limit: 'Up to version 1.4.0, adaptive lighting is wrong on Hue, LIFX and Tuya: the light is too dim, or its white does not match the time of day.',
     },
     offer: { h2: 'Free with two lights, €5.99 for all of them', text: 'Premium is a lifetime licence, not a subscription. It activates on three Macs.', compare: 'Compare the two plans' },
     trust: {
@@ -77,7 +77,7 @@ export const en: Content = {
     hue: {
       title: 'Control Philips Hue from a Mac | LampControl',
       description: 'Control Philips Hue lights from the Mac menu bar, through the bridge and your local network. Connection steps, settings and troubleshooting.',
-      h1: 'Control Philips Hue from a Mac',
+      h1: 'Control Philips\u00a0Hue from a Mac',
       answer: 'To control Philips Hue lights from a Mac, install LampControl, detect the Hue bridge, press its button, then click Connect Hue. Commands then travel over your local network, without the Hue cloud.',
       needs: 'The Hue bridge and its button',
       facts: [
@@ -242,7 +242,7 @@ export const en: Content = {
       description: 'Control Tuya, Smart Life, Ledvance Smart+ Wi-Fi and Sylvania Smart Wi-Fi lights from the Mac menu bar. Cloud project setup and connection.',
       h1: 'Control Tuya and Smart Life from a Mac',
       answer: 'To control Tuya or Smart Life lights from a Mac, create a cloud project on iot.tuya.com, link your Smart Life account to it, then paste the Access ID, Access Secret and UID into LampControl. Allow about five minutes, once.',
-      needs: 'Access ID, Access Secret and UID',
+      needs: 'Access ID, Secret and UID',
       facts: [
         { label: 'Connection', value: 'Tuya cloud, in your account’s region' },
         { label: 'What you need', value: 'Access ID, Access Secret, UID and region' },

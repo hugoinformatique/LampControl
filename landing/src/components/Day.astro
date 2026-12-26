@@ -15,7 +15,7 @@ const nf = new Intl.NumberFormat(lang, { useGrouping: false });
 ---
 <div class="day" data-slider={day.brightness} data-now={day.now} data-at={day.at} style={`--c:${css(kelvin(start.temperature))};--x:${720 / 1439};--b:${start.brightness / 100}`}>
   <div class="top">
-  <div><h2>{day.h2}</h2><p class="lead">{day.text}</p></div>
+  <div><h2>{day.h2}</h2><p class="lead">{day.text}</p><p class="limit">{day.limit}</p></div>
   <p class="read"><span class="clock"><span class="when">{day.at}</span> <b data-time>12:00</b></span><span class="vals"><b data-b>{start.brightness}</b> % {day.brightness}<br /><b data-k>{nf.format(start.temperature)}</b> K</span></p>
   </div>
   <div class="chart">
@@ -29,7 +29,7 @@ const nf = new Intl.NumberFormat(lang, { useGrouping: false });
   <h3 class="points">{day.points}</h3>
   <ol>
     {KEYFRAMES.map((k) => (
-      <li><i style={`background:${css(kelvin(k.temperature))};opacity:${0.35 + k.brightness / 154}`} aria-hidden="true"></i><b>{String(k.hour).padStart(2, '0')}:00</b><span>{k.brightness} %</span><span>{nf.format(k.temperature)} K</span></li>
+      <li style={`--h:${k.hour / 24}`}><i style={`background:${css(kelvin(k.temperature))};opacity:${0.35 + k.brightness / 154}`} aria-hidden="true"></i><b>{String(k.hour).padStart(2, '0')}:00</b><span>{k.brightness} %</span><span>{nf.format(k.temperature)} K</span></li>
     ))}
   </ol>
 </div>
@@ -65,9 +65,11 @@ const nf = new Intl.NumberFormat(lang, { useGrouping: false });
 </script>
 
 <style>
+  .day { position: relative; }
   .top { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); margin-bottom: 1.5rem; }
   @media (min-width: 60rem) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); align-items: end; } }
   h2 { margin-bottom: 1.5rem; }
+  .limit { margin-top: 1rem; max-width: 40em; color: var(--mute); }
   .read { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 2rem; }
   .clock { font: 500 clamp(1.25rem, 2vw, 1.75rem)/1 var(--display); }
   .clock b { display: block; font-weight: 500; font-size: clamp(5rem, 12vw, 11rem); line-height: .86; letter-spacing: -.055em; font-variant-numeric: tabular-nums; margin-left: -.03em; }
@@ -85,5 +87,12 @@ const nf = new Intl.NumberFormat(lang, { useGrouping: false });
   li { display: grid; color: var(--mute); }
   li b { font-weight: 600; color: var(--ink); }
   li i { height: .5rem; border-radius: 1rem; margin-bottom: .75rem; box-shadow: 0 0 0 1px var(--line); }
-  @media (max-width: 40rem) { ol { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 59.99rem) { ol { grid-template-columns: repeat(3, 1fr); } }
+  /* Sur grand écran, chaque point est posé sous son heure, à l'échelle de la courbe. */
+  @media (min-width: 60rem) {
+    .points { position: absolute; margin: 1.5rem 0 0 calc(50% - 50vw + var(--pad)); width: calc(25vw - var(--pad) - 1rem); line-height: 1.35; }
+    .points + ol { display: block; position: relative; height: 8.5rem; margin-inline: calc(50% - 50vw); }
+    li { position: absolute; left: calc(var(--h) * 100%); padding-top: 1.5rem; }
+    li i { position: absolute; top: 0; left: -1px; width: 2px; height: 1rem; margin: 0; border-radius: 0; box-shadow: none; opacity: 1 !important; background: var(--ink) !important; }
+  }
 </style>

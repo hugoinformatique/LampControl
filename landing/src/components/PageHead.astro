@@ -23,8 +23,8 @@ const { t, lang, h1, answer, crumb, lamps = [{ c: css(kelvin(3000)), b: 0.9 }], 
   /* Le fil d'Ariane reste hors du mur : au ras des lampes, le texte ne serait plus lisible. */
   nav { display: flex; gap: .6rem; font-size: .9688rem; min-height: 2.75rem; align-items: center; }
   nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-  .light { position: absolute; z-index: -2; inset: 0 0 0 auto; width: min(100%, 44rem); }
-  .many .light { width: 100%; }
+  .light { position: absolute; z-index: -2; inset: 0 0 0 auto; width: min(100%, 27rem); right: clamp(0rem, 5vw, 6rem); }
+  .many .light { width: 100%; right: 0; }
   .body { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: clamp(27rem, 45vw, 38rem); padding-block: 1rem clamp(2.5rem, 5vw, 4.5rem); }
   .many .body { min-height: clamp(34rem, 53vw, 47rem); }
   h1 { max-width: 12em; margin-block: clamp(9rem, 14vw, 13rem) 1.5rem; }

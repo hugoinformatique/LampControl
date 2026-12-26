@@ -39,7 +39,7 @@ ${t.home.keys.text} Option+0 turns everything off, Option+1 Focus, Option+2 Rela
 
 ### Adaptive lighting
 
-${t.home.day.text} Default control points: ${KEYFRAMES.map((k) => `${String(k.hour).padStart(2, '0')}:00 at ${k.brightness}% and ${k.temperature} K`).join('; ')}.
+${t.home.day.text} ${t.home.day.limit} Default control points: ${KEYFRAMES.map((k) => `${String(k.hour).padStart(2, '0')}:00 at ${k.brightness}% and ${k.temperature} K`).join('; ')}.
 
 ### Security
 
