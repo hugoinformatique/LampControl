@@ -19,7 +19,7 @@ export const es: Content = {
   demo: {
     title: 'Lámparas', auto: 'Auto-sync', online: 'en línea', on: 'Encendida', off: 'Apagada',
     caption: 'Demostración interactiva. Los interruptores encienden de verdad esta página.',
-    lamps: { hue: 'Salón Hue', lifx: 'Escritorio LIFX', nanoleaf: 'Paneles Nanoleaf', govee: 'Tira Govee', wiz: 'Cocina WiZ', yeelight: 'Mesilla Yeelight', tuya: 'Entrada Tuya' },
+    lamps: { hue: 'Salón Hue', lifx: 'Escritorio LIFX', nanoleaf: 'Pared Nanoleaf', govee: 'Tira Govee', wiz: 'Cocina WiZ', yeelight: 'Mesilla Yeelight', tuya: 'Entrada Tuya' },
     toggle: 'Encender o apagar', brightness: 'Brillo',
     scenes: { focus: 'Focus', relax: 'Relax', neon: 'Neon', night: 'Noche' }, allOff: 'Apagar todo',
   },
@@ -46,7 +46,7 @@ export const es: Content = {
       text: 'Con Premium, la iluminación adaptativa ajusta el brillo y la temperatura del blanco según la hora, con una actualización cada 15 minutos. Actúa sobre las luces que pueden variar su blanco.',
       slider: 'Hora del día', brightness: 'de brillo', now: 'Son las', at: 'A las', points: 'Los seis puntos de control por defecto', note: 'Curva y valores por defecto de la app.',
     },
-    offer: { h2: 'Gratis con dos luces, 5,99 € para todas', text: 'Premium es una licencia de por vida, no una suscripción. Se activa en tres Mac.' },
+    offer: { h2: 'Gratis con dos luces, 5,99 € para todas', text: 'Premium es una licencia de por vida, no una suscripción. Se activa en tres Mac.', compare: 'Comparar los dos planes' },
     trust: {
       h2: 'Tus claves se quedan en tu Mac',
       text: 'La app habla directamente con tus luces o con el servicio de su fabricante, sin ningún servidor de LampControl en medio. Las credenciales de Hue, LIFX, Govee y Tuya se guardan en el llavero de macOS. El código es abierto, con licencia MIT: puedes comprobarlo.',
@@ -146,6 +146,7 @@ export const es: Content = {
         { title: 'Empareja', text: 'En LampControl, abre Ajustes, Proveedores, Nanoleaf, escribe la dirección IP y haz clic en Emparejar y sincronizar.' },
       ],
       fixes: [
+        { label: 'La lista queda vacía', value: 'Hasta la versión 1.4.0, Nanoleaf solo aparece si también está configurado Hue, LIFX, Govee, Yeelight o Tuya.' },
         { label: 'El emparejamiento falla', value: 'El plazo es corto. Repite la pulsación larga, espera el parpadeo y haz clic enseguida.' },
         { label: 'No encuentra el panel', value: 'Comprueba que el Mac y el panel están en la misma red, y no en una Wi-Fi de invitados.' },
         { label: 'La dirección ha cambiado', value: 'Reserva una dirección IP para el panel en tu router y añádelo de nuevo.' },
@@ -200,6 +201,7 @@ export const es: Content = {
         { title: 'Sincroniza', text: 'Haz clic en Añadir y sincronizar y repite con cada bombilla.' },
       ],
       fixes: [
+        { label: 'La lista queda vacía', value: 'Hasta la versión 1.4.0, WiZ solo aparece si también está configurado Hue, LIFX, Govee, Yeelight o Tuya.' },
         { label: 'La bombilla no responde', value: 'El Mac y la bombilla deben estar en la misma red. Una Wi-Fi de invitados o un cortafuegos que bloquee UDP impide el control.' },
         { label: 'La dirección ha cambiado', value: 'Reserva una dirección IP para la bombilla en tu router y añádela de nuevo.' },
       ],
@@ -348,6 +350,7 @@ export const es: Content = {
         { label: 'No se ofrecen actualizaciones', value: 'Las versiones 1.3.0 a 1.3.2 no pueden actualizarse solas. Instala una vez la última versión a mano y las siguientes serán automáticas.' },
         { label: 'Una luz no aparece', value: 'Comprueba que responde en la app de su fabricante. El plan gratuito muestra dos luces: las demás quedan ocultas.' },
         { label: 'Una luz local ya no responde', value: 'Puede que haya cambiado su dirección IP. Resérvale una dirección en el router y añádela de nuevo.' },
+        { label: 'Luz adaptativa incorrecta en Hue, LIFX o Tuya', value: 'Hasta la versión 1.4.0, la app envía a estas tres marcas valores en una unidad equivocada. La luz queda demasiado débil o su blanco no corresponde a la hora. Desactiva la iluminación adaptativa si lo notas.' },
         { label: 'Un atajo no hace nada', value: 'Los ambientes actúan sobre las luces de color en línea. Comprueba también que el atajo está activado en Ajustes, Atajos.' },
       ],
     },
@@ -356,7 +359,7 @@ export const es: Content = {
       rows: [
         { label: 'Funciones bloqueadas desde la 1.4.0', value: 'Durante la beta, Premium estaba abierto a todos. Ese periodo ha terminado: la app muestra dos luces y una licencia abre el resto.' },
         { label: 'Clave perdida', value: 'Está en el correo de Polar y en tu portal de cliente de Polar.' },
-        { label: 'Cambiar de Mac', value: 'Retira la licencia en Ajustes, Premium en el Mac antiguo, o libéralo desde el portal de Polar. Después activa la clave en el nuevo.' },
+        { label: 'Cambiar de Mac', value: 'En el Mac antiguo, haz clic en la cruz en Ajustes, Premium, o libéralo desde el portal de Polar. Después activa la clave en el nuevo.' },
         { label: 'Clave rechazada', value: 'Deja vacío el campo de correo o escribe exactamente la dirección usada en la compra.' },
       ],
     },

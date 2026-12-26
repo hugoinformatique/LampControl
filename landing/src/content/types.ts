@@ -35,7 +35,7 @@ export type Content = {
     brands: { h2: string; text: string; local: string; localText: string; cloud: string; cloudText: string; oem: string; soon: string };
     keys: { h2: string; text: string; try: string };
     day: { h2: string; text: string; slider: string; brightness: string; now: string; at: string; points: string; note: string };
-    offer: { h2: string; text: string };
+    offer: { h2: string; text: string; compare: string };
     trust: { h2: string; text: string; link: string };
     quote: { text: string; by: string };
     start: { h2: string; steps: { title: string; text: string }[]; help: string };

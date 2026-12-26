@@ -19,7 +19,7 @@ export const fr: Content = {
   demo: {
     title: 'Lampes', auto: 'Auto-sync', online: 'en ligne', on: 'Allumée', off: 'Éteinte',
     caption: 'Démonstration jouable. Les interrupteurs allument vraiment cette page.',
-    lamps: { hue: 'Salon Hue', lifx: 'Bureau LIFX', nanoleaf: 'Panneaux Nanoleaf', govee: 'Ruban Govee', wiz: 'Cuisine WiZ', yeelight: 'Chevet Yeelight', tuya: 'Entrée Tuya' },
+    lamps: { hue: 'Salon Hue', lifx: 'Bureau LIFX', nanoleaf: 'Mur Nanoleaf', govee: 'Ruban Govee', wiz: 'Cuisine WiZ', yeelight: 'Chevet Yeelight', tuya: 'Entrée Tuya' },
     toggle: 'Allumer ou éteindre', brightness: 'Luminosité',
     scenes: { focus: 'Focus', relax: 'Relax', neon: 'Neon', night: 'Nuit' }, allOff: 'Éteindre tout',
   },
@@ -48,7 +48,7 @@ export const fr: Content = {
     },
     offer: {
       h2: 'Gratuit avec deux lampes, 5,99 € pour toutes',
-      text: 'Premium est une licence à vie, pas un abonnement. Elle s’active sur trois Mac.',
+      text: 'Premium est une licence à vie, pas un abonnement. Elle s’active sur trois Mac.', compare: 'Comparer les deux offres',
     },
     trust: {
       h2: 'Vos clés restent sur votre Mac',
@@ -149,6 +149,7 @@ export const fr: Content = {
         { title: 'Appairez', text: 'Dans LampControl, ouvrez Réglages, Fournisseurs, Nanoleaf, saisissez l’adresse IP puis cliquez sur Appairer et synchroniser.' },
       ],
       fixes: [
+        { label: 'La liste reste vide', value: 'Jusqu’à la version 1.4.0, Nanoleaf ne s’affiche que si Hue, LIFX, Govee, Yeelight ou Tuya est aussi configuré.' },
         { label: 'L’appairage échoue', value: 'La fenêtre d’appairage est courte. Refaites l’appui long, attendez le clignotement, puis cliquez aussitôt.' },
         { label: 'Panneau introuvable', value: 'Vérifiez que le Mac et le panneau sont sur le même réseau, et pas sur un Wi-Fi invité.' },
         { label: 'L’adresse a changé', value: 'Réservez une adresse IP au panneau dans votre box, puis ajoutez-le à nouveau.' },
@@ -203,6 +204,7 @@ export const fr: Content = {
         { title: 'Synchronisez', text: 'Cliquez sur Ajouter et synchroniser, puis répétez pour chaque ampoule.' },
       ],
       fixes: [
+        { label: 'La liste reste vide', value: 'Jusqu’à la version 1.4.0, WiZ ne s’affiche que si Hue, LIFX, Govee, Yeelight ou Tuya est aussi configuré.' },
         { label: 'L’ampoule ne répond pas', value: 'Le Mac et l’ampoule doivent être sur le même réseau. Un Wi-Fi invité ou un pare-feu qui bloque l’UDP empêche la commande.' },
         { label: 'L’adresse a changé', value: 'Réservez une adresse IP à l’ampoule dans votre box, puis ajoutez-la à nouveau.' },
       ],
@@ -301,7 +303,7 @@ export const fr: Content = {
     details: {
       h2: 'La licence en détail',
       rows: [
-        { label: 'Nombre de Mac', value: 'Trois activations. Le bouton Retirer, ou votre portail Polar, libère un Mac pour en activer un autre.' },
+        { label: 'Nombre de Mac', value: 'Trois activations. La croix à côté de votre licence, ou votre portail Polar, libère un Mac pour en activer un autre.' },
         { label: 'Hors ligne', value: 'Si le réseau manque au lancement, l’app garde le dernier état connu de la licence.' },
         { label: 'Vérification', value: 'La licence est revalidée auprès de Polar à chaque lancement.' },
       ],
@@ -351,6 +353,7 @@ export const fr: Content = {
         { label: 'Les mises à jour ne se proposent pas', value: 'Les versions 1.3.0 à 1.3.2 ne savent pas se mettre à jour seules. Installez une fois la dernière version à la main, les suivantes seront automatiques.' },
         { label: 'Une lampe n’apparaît pas', value: 'Vérifiez qu’elle répond dans l’app de son fabricant. L’offre gratuite affiche deux lampes : les autres sont masquées.' },
         { label: 'Une lampe locale ne répond plus', value: 'Son adresse IP a pu changer. Réservez-lui une adresse dans votre box et ajoutez-la à nouveau.' },
+        { label: 'Éclairage adaptatif faux sur Hue, LIFX ou Tuya', value: 'Jusqu’à la version 1.4.0, l’app envoie à ces trois marques des valeurs dans la mauvaise unité. La lumière est trop faible ou son blanc ne correspond pas à l’heure. Désactivez l’éclairage adaptatif si vous le constatez.' },
         { label: 'Un raccourci ne fait rien', value: 'Les ambiances agissent sur les lampes couleur en ligne. Vérifiez aussi que le raccourci est activé dans Réglages, Raccourcis.' },
       ],
     },
@@ -359,7 +362,7 @@ export const fr: Content = {
       rows: [
         { label: 'Fonctions verrouillées depuis la 1.4.0', value: 'Pendant la bêta, Premium était ouvert à tous. Cette période est terminée : l’app affiche deux lampes et une licence rouvre le reste.' },
         { label: 'Clé perdue', value: 'Elle figure dans l’e-mail de Polar et dans votre portail client Polar.' },
-        { label: 'Changer de Mac', value: 'Cliquez sur Retirer dans Réglages, Premium sur l’ancien Mac, ou libérez-le depuis le portail Polar. Activez ensuite la clé sur le nouveau.' },
+        { label: 'Changer de Mac', value: 'Sur l’ancien Mac, cliquez sur la croix dans Réglages, Premium, ou libérez-le depuis le portail Polar. Activez ensuite la clé sur le nouveau.' },
         { label: 'Clé refusée', value: 'Laissez le champ e-mail vide ou saisissez exactement l’adresse utilisée pour l’achat.' },
       ],
     },

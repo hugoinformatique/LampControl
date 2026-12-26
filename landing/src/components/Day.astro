@@ -6,14 +6,18 @@ interface Props { t: Content; lang: Lang }
 const { t: { home: { day } }, lang } = Astro.props;
 const W = 1440, H = 320;
 const y = (b: number) => H - (b / 100) * (H - 24);
-const minutes = Array.from({ length: 97 }, (_, i) => Math.min(i * 15, 1439));
-const line = minutes.map((m) => `${m} ${y(adaptiveAt(m).brightness).toFixed(1)}`).join('L');
+// Segments droits entre les points de contrôle, comme l'interpolation de l'app.
+const midnight = y(adaptiveAt(0).brightness);
+const line = [[0, midnight], ...KEYFRAMES.map((k) => [k.hour * 60, y(k.brightness)]), [W, midnight]].map((p) => p.join(' ')).join('L');
 const stops = Array.from({ length: 25 }, (_, i) => ({ o: i / 24, c: css(kelvin(adaptiveAt(Math.min(i * 60, 1439)).temperature)) }));
 const start = adaptiveAt(720);
 const nf = new Intl.NumberFormat(lang, { useGrouping: false });
 ---
-<div class="day" data-slider={day.brightness} data-now={day.now} data-at={day.at} style={`--c:${css(kelvin(start.temperature))};--x:${720 / 1439}`}>
+<div class="day" data-slider={day.brightness} data-now={day.now} data-at={day.at} style={`--c:${css(kelvin(start.temperature))};--x:${720 / 1439};--b:${start.brightness / 100}`}>
+  <div class="top">
+  <div><h2>{day.h2}</h2><p class="lead">{day.text}</p></div>
   <p class="read"><span class="clock"><span class="when">{day.at}</span> <b data-time>12:00</b></span><span class="vals"><b data-b>{start.brightness}</b> % {day.brightness}<br /><b data-k>{nf.format(start.temperature)}</b> K</span></p>
+  </div>
   <div class="chart">
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
       <linearGradient id="k" gradientUnits="userSpaceOnUse" x1="0" x2={W} y1="0" y2="0">{stops.map((s) => <stop offset={s.o} stop-color={s.c} />)}</linearGradient>
@@ -45,6 +49,7 @@ const nf = new Intl.NumberFormat(lang, { useGrouping: false });
       range.setAttribute('aria-valuetext', `${clock}, ${brightness} % ${root.dataset.slider}, ${temperature} K`);
       root.style.setProperty('--c', css(kelvin(temperature)));
       root.style.setProperty('--x', String(minute / 1439));
+      root.style.setProperty('--b', String(brightness / 100));
     };
     // La courbe s'ouvre sur l'heure du visiteur.
     const now = new Date();
@@ -60,15 +65,19 @@ const nf = new Intl.NumberFormat(lang, { useGrouping: false });
 </script>
 
 <style>
-  .read { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 3rem; margin-bottom: 1.25rem; }
+  .top { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); margin-bottom: 1.5rem; }
+  @media (min-width: 60rem) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); align-items: end; } }
+  h2 { margin-bottom: 1.5rem; }
+  .read { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 2rem; }
   .clock { font: 500 clamp(1.25rem, 2vw, 1.75rem)/1 var(--display); }
-  .clock b { display: block; font-weight: 500; font-size: clamp(4.5rem, 13vw, 12rem); line-height: .86; letter-spacing: -.055em; font-variant-numeric: tabular-nums; margin-left: -.03em; }
+  .clock b { display: block; font-weight: 500; font-size: clamp(5rem, 12vw, 11rem); line-height: .86; letter-spacing: -.055em; font-variant-numeric: tabular-nums; margin-left: -.03em; }
   .vals { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.35; font-variant-numeric: tabular-nums; }
   .vals b { font-weight: 600; }
   .chart { position: relative; margin-inline: calc(50% - 50vw); height: clamp(12rem, 26vw, 23rem); background: var(--deep); }
   svg { display: block; width: 100%; height: 100%; }
   .needle { position: absolute; inset: 0 auto 0 calc(var(--x) * 100%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
-  .needle::before { content: ''; position: absolute; left: 50%; top: 50%; width: 3rem; height: 3rem; translate: -50% -50%; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); }
+  /* La boule roule sur la courbe : même échelle que y() plus haut (24 px de marge sur 320). */
+  .needle::before { content: ''; position: absolute; left: 50%; top: calc((1 - var(--b) * .925) * 100%); width: 2.75rem; height: 2.75rem; translate: -50% -50%; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); }
   input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
   .chart:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
   .points { font-family: var(--text); font-size: 1rem; font-weight: 600; letter-spacing: 0; margin: 2rem 0 1rem; }

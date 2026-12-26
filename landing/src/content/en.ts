@@ -19,7 +19,7 @@ export const en: Content = {
   demo: {
     title: 'Lamps', auto: 'Auto-sync', online: 'online', on: 'On', off: 'Off',
     caption: 'Playable demo. The switches really light this page.',
-    lamps: { hue: 'Living room Hue', lifx: 'Desk LIFX', nanoleaf: 'Nanoleaf panels', govee: 'Govee strip', wiz: 'Kitchen WiZ', yeelight: 'Bedside Yeelight', tuya: 'Hallway Tuya' },
+    lamps: { hue: 'Living room Hue', lifx: 'Desk LIFX', nanoleaf: 'Nanoleaf wall', govee: 'Govee strip', wiz: 'Kitchen WiZ', yeelight: 'Bedside Yeelight', tuya: 'Hallway Tuya' },
     toggle: 'Turn on or off', brightness: 'Brightness',
     scenes: { focus: 'Focus', relax: 'Relax', neon: 'Neon', night: 'Night' }, allOff: 'Turn off all',
   },
@@ -46,7 +46,7 @@ export const en: Content = {
       text: 'With Premium, adaptive lighting sets brightness and white temperature by time of day, updated every 15 minutes. It acts on lights that can adjust their white.',
       slider: 'Time of day', brightness: 'brightness', now: 'It is', at: 'At', points: 'The six default control points', note: 'Default curve and values from the app.',
     },
-    offer: { h2: 'Free with two lights, €5.99 for all of them', text: 'Premium is a lifetime licence, not a subscription. It activates on three Macs.' },
+    offer: { h2: 'Free with two lights, €5.99 for all of them', text: 'Premium is a lifetime licence, not a subscription. It activates on three Macs.', compare: 'Compare the two plans' },
     trust: {
       h2: 'Your keys stay on your Mac',
       text: 'The app talks directly to your lights or to their maker’s service, with no LampControl server in between. Hue, LIFX, Govee and Tuya credentials are stored in the macOS Keychain. The code is open under the MIT licence, so you can check for yourself.',
@@ -146,6 +146,7 @@ export const en: Content = {
         { title: 'Pair', text: 'In LampControl, open Settings, Providers, Nanoleaf, enter the IP address, then pair and sync.' },
       ],
       fixes: [
+        { label: 'The list stays empty', value: 'Up to version 1.4.0, Nanoleaf only shows up if Hue, LIFX, Govee, Yeelight or Tuya is configured too.' },
         { label: 'Pairing fails', value: 'The pairing window is short. Repeat the long press, wait for the flash, then click straight away.' },
         { label: 'Panel not found', value: 'Check that the Mac and the panel are on the same network, not on a guest Wi-Fi.' },
         { label: 'The address changed', value: 'Reserve an IP address for the panel in your router, then add it again.' },
@@ -200,6 +201,7 @@ export const en: Content = {
         { title: 'Sync', text: 'Click Add and sync, then repeat for each bulb.' },
       ],
       fixes: [
+        { label: 'The list stays empty', value: 'Up to version 1.4.0, WiZ only shows up if Hue, LIFX, Govee, Yeelight or Tuya is configured too.' },
         { label: 'The bulb does not respond', value: 'The Mac and the bulb must be on the same network. A guest Wi-Fi or a firewall that blocks UDP prevents control.' },
         { label: 'The address changed', value: 'Reserve an IP address for the bulb in your router, then add it again.' },
       ],
@@ -348,6 +350,7 @@ export const en: Content = {
         { label: 'Updates are not offered', value: 'Versions 1.3.0 to 1.3.2 cannot update themselves. Install the latest version by hand once, and later ones will be automatic.' },
         { label: 'A light does not appear', value: 'Check that it responds in its maker’s app. The free plan shows two lights: the others are hidden.' },
         { label: 'A local light stopped responding', value: 'Its IP address may have changed. Reserve an address for it in your router and add it again.' },
+        { label: 'Adaptive lighting is wrong on Hue, LIFX or Tuya', value: 'Up to version 1.4.0, the app sends these three brands values in the wrong unit. The light is too dim, or its white does not match the time of day. Turn adaptive lighting off if you see this.' },
         { label: 'A shortcut does nothing', value: 'Moods act on colour lights that are online. Also check that the shortcut is enabled in Settings, Shortcuts.' },
       ],
     },
@@ -356,7 +359,7 @@ export const en: Content = {
       rows: [
         { label: 'Features locked since 1.4.0', value: 'During the beta, Premium was open to everyone. That period is over: the app shows two lights, and a licence unlocks the rest.' },
         { label: 'Lost key', value: 'It is in the email from Polar and in your Polar customer portal.' },
-        { label: 'Changing Macs', value: 'Remove the licence in Settings, Premium on the old Mac, or free it from the Polar portal. Then activate the key on the new one.' },
+        { label: 'Changing Macs', value: 'On the old Mac, click the cross in Settings, Premium, or free it from the Polar portal. Then activate the key on the new one.' },
         { label: 'Key refused', value: 'Leave the email field empty, or enter the exact address used for the purchase.' },
       ],
     },

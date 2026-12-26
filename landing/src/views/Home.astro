@@ -65,13 +65,13 @@ const groups = [
   </section>
 
   <section class="section wrap">
-    <div class="split intro"><h2>{h.day.h2}</h2><p class="lead">{h.day.text}</p></div>
     <Day t={t} lang={lang} />
   </section>
 
   <section class="section wrap">
-    <div class="split intro"><h2>{h.offer.h2}</h2><p class="lead">{h.offer.text} <a href={ROUTES.pricing[lang]}>{t.cta.seePricing}</a></p></div>
+    <h2 class="wide">{h.offer.h2}</h2>
     <Offers t={t} />
+    <p class="after">{h.offer.text} <a href={ROUTES.pricing[lang]}>{h.offer.compare}</a>.</p>
   </section>
 
   <section class="section wrap split">
@@ -102,7 +102,8 @@ const groups = [
 <script>import '../lib/scenes.client.ts';</script>
 
 <style>
-  .hero .beams { --fall: 25rem; }
+  /* Posé sur la section : la classe .beams appartient à un autre composant. */
+  .hero { --fall: 25rem; }
   .hero .wrap { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); padding-block: 1rem clamp(2rem, 4vw, 3.5rem); }
   .hero .say { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(12.5rem, 54vw, 20rem); }
   .hero .lead { margin: 1.5rem 0 1.75rem; max-width: 33em; }
@@ -111,11 +112,12 @@ const groups = [
   .demo .note { padding-inline: .5rem; max-width: 24em; }
   @media (min-width: 60rem) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr) 23.5rem; min-height: min(calc(100svh - var(--bar)), 58rem); align-items: end; }
-    .hero .beams { --fall: min(72%, 42rem); }
+    .hero { --fall: min(74%, 42rem); }
     .hero .say { padding-top: 12rem; }
     .demo { align-self: start; }
   }
   .intro { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); align-items: end; }
+  .wide { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
   .nets { display: grid; gap: 3.5rem clamp(2rem, 6vw, 6rem); }
   @media (min-width: 60rem) { .nets { grid-template-columns: 1fr 1fr; } }
   .nets ul { margin-top: 1.5rem; border-bottom: 1px solid var(--line); }

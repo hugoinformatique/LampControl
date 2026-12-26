@@ -6,7 +6,7 @@ const { items, open = false } = Astro.props;
 <div>
   {items.map((x) => (
     <details open={open}>
-      <summary><h3>{x.q}</h3><span aria-hidden="true"></span></summary>
+      <summary><h3>{x.q.replace(/-t-(ils?|elles?)/g, '\u2060-\u2060t\u2060-\u2060$1')}</h3><span aria-hidden="true"></span></summary>
       <p>{x.a}</p>
     </details>
   ))}

@@ -35,7 +35,8 @@ def beam(w=480, h=840, gap=0.055, half_angle=23.0, soft=3.4):
     yy = np.linspace(0, 1, h)[:, None]
     a = a * np.clip((1 - yy) / 0.55, 0, 1) ** 1.35
     xx = np.abs(np.linspace(-1, 1, w))[None, :]
-    a = a * np.clip((1 - xx) / 0.22, 0, 1) ** 1.2
+    s = np.clip((1 - xx) / 0.6, 0, 1)
+    a = a * s * s * (3 - 2 * s)
     return np.clip(a, 0, 1)
 
 

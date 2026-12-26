@@ -45,6 +45,7 @@ const { demo } = Astro.props.t;
   @media (hover: hover) { .scenes button:hover { background: color-mix(in srgb, var(--ink) 13%, transparent); } }
   li { display: grid; grid-template-columns: 1.875rem minmax(0, 1fr) 5.25rem 2.375rem; align-items: center; gap: .625rem; padding: .4375rem .375rem; }
   li + li { border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
+  @media (max-width: 24rem) { li { grid-template-columns: 1.875rem minmax(0, 1fr) 4.25rem 2.375rem; } }
   .glyph { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 50%; color: #17130b; background: var(--c); transition: background-color .3s; }
   li.off .glyph { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--mute); }
   .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
