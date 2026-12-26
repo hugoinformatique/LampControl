@@ -67,7 +67,7 @@ final class SnapshotTests: XCTestCase {
         for language in ["fr", "en", "es"] {
             LocalizedMainBundle.use(language)
             let moved = HomeAssistantSettingsView(draftAddress: "https://maison.example.com") {}
-            try render(screen(moved), home(), "home-assistant-nouvelle-adresse-\(language)", height: 700)
+            try render(screen(moved), home(), "home-assistant-nouvelle-adresse-\(language)", height: 1100)
         }
         LocalizedMainBundle.use("fr")
 

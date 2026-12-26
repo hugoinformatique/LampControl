@@ -87,10 +87,15 @@ struct HomeAssistantSettingsView: View {
                 SecureField(L10n.text(canReuseToken && !isTokenRefused ? "ha.token.saved" : "ha.token.placeholder"), text: $token)
             }
             if appState.hasHomeAssistantToken, !canReuseToken, HomeAssistantURL.normalize(address) != nil {
-                Text("ha.token.address.changed")
-                    .font(LCTypo.micro())
-                    .foregroundStyle(LCPalette.warning)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: LCSpacing.xs) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(LCPalette.warning)
+                        .accessibilityHidden(true)
+                    Text("ha.token.address.changed")
+                        .foregroundStyle(LCPalette.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(LCTypo.micro())
             }
 
             Button {

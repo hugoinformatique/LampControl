@@ -57,6 +57,9 @@ et la 1.4.0 publiée pendant la mission, sans intervention de ma part.
   d'une vraie instance 2026.12.3.
 - Pour savoir si les tests servent à quelque chose, j'ai introduit 22 bugs volontaires
   sur une branche jetable, supprimée depuis : les 22 ont fait échouer le test prévu.
+  Même contrôle pour la décision 4 : jeton non lié à l'adresse, jeton gardé pendant
+  l'essai d'une nouvelle adresse, port ignoré. Les trois versions ont fait échouer
+  `HomeAssistantTokenTests`.
 - Les écrans sont dessinés par macOS et publiés en images (artefact `captures` de
   chaque run) : clair, sombre, trois langues, états vide et refusé. Les défauts vus
   dessus, par moi puis par un second relecteur, sont corrigés quand ils concernent la
