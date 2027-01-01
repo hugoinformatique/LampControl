@@ -61,7 +61,7 @@ export const en: Content = {
     day: {
       h2: 'Light that follows the clock',
       text: 'With Premium, adaptive lighting sets brightness and white temperature by time of day, updated every 15 minutes. It acts on lights that can adjust their white.',
-      slider: 'Time of day', brightness: 'brightness', now: 'It is', at: 'At', points: 'The six default control points', limit: 'In version 2.0.0, adaptive lighting is still wrong on Hue, LIFX and Tuya: the light is too dim, or its white does not match the time of day.',
+      slider: 'Time of day', brightness: 'brightness', now: 'It is', at: 'At', points: 'The six default control points', limit: 'In version 2.0.1, adaptive lighting is still wrong on Hue, LIFX and Tuya: the light is too dim, or its white does not match the time of day.',
     },
     offer: { h2: 'Free with two lights, €5.99 for all of them', text: 'Premium is a lifetime licence, not a subscription. It activates on three Macs.', compare: 'Compare the two plans' },
     trust: {
@@ -391,7 +391,7 @@ export const en: Content = {
         { label: 'Updates are not offered', value: 'Versions 1.3.0 to 1.3.2 cannot update themselves. Install the latest version by hand once, and later ones will be automatic.' },
         { label: 'A light does not appear', value: 'Check that it responds in its maker’s app. The free plan shows two lights: the others are hidden.' },
         { label: 'A local light stopped responding', value: 'Its IP address may have changed. Reserve an address for it in your router and add it again.' },
-        { label: 'Adaptive lighting is wrong on Hue, LIFX or Tuya', value: 'In version 2.0.0, the app still sends these three brands values in the wrong unit. The light is too dim, or its white does not match the time of day. Turn adaptive lighting off if you see this.' },
+        { label: 'Adaptive lighting is wrong on Hue, LIFX or Tuya', value: 'In version 2.0.1, the app still sends these three brands values in the wrong unit. The light is too dim, or its white does not match the time of day. Turn adaptive lighting off if you see this.' },
         { label: 'No local device responds', value: 'Since macOS 15, check that LampControl is allowed in System Settings, Privacy & Security, Local Network.' },
         { label: 'A shortcut does nothing', value: 'Moods act on colour lights that are online. Also check that the shortcut is enabled in Settings, Shortcuts.' },
       ],
@@ -416,9 +416,10 @@ export const en: Content = {
     title: 'What’s new in LampControl: release notes',
     description: 'Every LampControl release for macOS: new brands, global shortcuts, adaptive lighting, automations and fixes.',
     h1: 'What’s new',
-    answer: 'The latest published version of LampControl is 2.0.0, released on 26 December 2026. Here are the main points of each release.',
+    answer: 'The latest published version of LampControl is 2.0.1, released on 26 December 2026. Here are the main points of each release.',
     full: 'Full changelog on GitHub',
     releases: [
+      { version: '2.0.1', date: '2026-12-26', items: ['Security update of the automatic update engine, Sparkle 2.11.1.'] },
       { version: '2.0.0', date: '2026-12-26', items: ['Home Assistant: lights, plugs, climate, covers, vacuums, fans, scenes and scripts, with their live state.', 'Shelly, Gen1 and later, and Elgato Key Light on the local network.', 'Premium automations control these devices too.', 'The free plan keeps its two lights and adds three Home Assistant entities.', 'Nanoleaf and WiZ sync even when they are the only brands configured.', 'Automations created after launch run without restarting the app, and one failing brand no longer hides the others.'] },
       { version: '1.4.0', date: '2026-12-26', items: ['Premium is sold by Polar: one €5.99 payment, a lifetime licence, three Macs.', 'Early Access is over. Beta installs return to the free plan.', 'The purchase button no longer tries to activate an empty key.'] },
       { version: '1.3.3', date: '2026-05-14', items: ['Automatic updates work again. They had been broken since 1.3.0.', 'Automatic check and install settings are kept between launches.', 'The app looks for an update at launch.'] },

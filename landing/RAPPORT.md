@@ -97,6 +97,8 @@ Le domaine pointe déjà vers 82.25.113.188 et le certificat couvre `lampcontrol
    - `curl -I https://www.lampcontrol.app/tarif/` renvoie une 301 vers le domaine sans `www` ;
    - `curl -I https://lampcontrol.app/nimporte` renvoie une 404 ;
    - `curl -I https://lampcontrol.app/sitemap.xml` renvoie une 301 vers `sitemap-index.xml` ;
+   - `curl -I https://lampcontrol.app/` contient un en-tête `link` vers `index.md` et `llms.txt` ;
+   - `curl -I -H 'Accept: text/markdown' https://lampcontrol.app/` renvoie `content-type: text/markdown`, et la même commande sans `-H` renvoie `text/html` ;
    - un achat et un téléchargement depuis le site.
 7. Google Search Console et Bing Webmaster Tools : déclarer `https://lampcontrol.app/sitemap-index.xml`.
 8. Passer l'accueil et une page de marque au test des résultats enrichis de Google.

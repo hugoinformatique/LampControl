@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { ALTERNATES } from './src/lib/routes.ts';
 import { SITE } from './src/lib/site.ts';
+import { markdownPages } from './src/lib/markdown.ts';
 
 export default defineConfig({
   site: SITE,
@@ -10,6 +11,7 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   integrations: [
+    markdownPages(),
     sitemap({
       filter: (page) => !page.includes('/404'),
       // Les slugs sont traduits : l'option i18n du plugin ne sait pas les relier,

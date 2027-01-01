@@ -5,8 +5,11 @@ export const DOWNLOAD = `${REPO}/releases/latest`;
 export const CHECKOUT = 'https://buy.polar.sh/polar_cl_noD3PCwR1KwI1IjUMjaVs1jwcJC5NiqlcEla42IKkh3';
 export const SUPPORT = 'support@lampcontrol.app';
 /** Doit rester égal à CFBundleShortVersionString (contrôlé par scripts/site.test.mjs). */
-export const VERSION = '2.0.0';
+export const VERSION = '2.0.1';
 export const PRICE = '5.99';
+/** Limites de l'offre gratuite et nombre de Mac par licence (LicenseEntitlements.swift). */
+export const FREE = { lights: 2, entities: 3 };
+export const LICENCE_MACS = 3;
 /**
  * Mentions légales, communes aux trois langues. Une valeur `null` s'affiche « À compléter » :
  * la renseigner avec l'information officielle, jamais avec une supposition.

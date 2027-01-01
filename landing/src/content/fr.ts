@@ -61,7 +61,7 @@ export const fr: Content = {
     day: {
       h2: 'La lumière suit l’heure',
       text: 'Avec Premium, l’éclairage adaptatif règle la luminosité et la température de blanc selon l’heure, avec une mise à jour toutes les 15 minutes. Il agit sur les lampes qui savent varier leur blanc.',
-      slider: 'Heure de la journée', brightness: 'luminosité', now: 'Il est', at: 'À', points: 'Les six points de contrôle par défaut', limit: 'Dans la version 2.0.0, l’éclairage adaptatif reste mal réglé sur Hue, LIFX et Tuya : la lumière y est trop faible ou son blanc ne correspond pas à l’heure.',
+      slider: 'Heure de la journée', brightness: 'luminosité', now: 'Il est', at: 'À', points: 'Les six points de contrôle par défaut', limit: 'Dans la version 2.0.1, l’éclairage adaptatif reste mal réglé sur Hue, LIFX et Tuya : la lumière y est trop faible ou son blanc ne correspond pas à l’heure.',
     },
     offer: {
       h2: 'Gratuit avec deux lampes, 5,99 € pour toutes',
@@ -394,7 +394,7 @@ export const fr: Content = {
         { label: 'Les mises à jour ne se proposent pas', value: 'Les versions 1.3.0 à 1.3.2 ne savent pas se mettre à jour seules. Installez une fois la dernière version à la main, les suivantes seront automatiques.' },
         { label: 'Une lampe n’apparaît pas', value: 'Vérifiez qu’elle répond dans l’app de son fabricant. L’offre gratuite affiche deux lampes : les autres sont masquées.' },
         { label: 'Une lampe locale ne répond plus', value: 'Son adresse IP a pu changer. Réservez-lui une adresse dans votre box et ajoutez-la à nouveau.' },
-        { label: 'Éclairage adaptatif faux sur Hue, LIFX ou Tuya', value: 'Dans la version 2.0.0, l’app envoie encore à ces trois marques des valeurs dans la mauvaise unité. La lumière est trop faible ou son blanc ne correspond pas à l’heure. Désactivez l’éclairage adaptatif si vous le constatez.' },
+        { label: 'Éclairage adaptatif faux sur Hue, LIFX ou Tuya', value: 'Dans la version 2.0.1, l’app envoie encore à ces trois marques des valeurs dans la mauvaise unité. La lumière est trop faible ou son blanc ne correspond pas à l’heure. Désactivez l’éclairage adaptatif si vous le constatez.' },
         { label: 'Aucun appareil local ne répond', value: 'Depuis macOS 15, vérifiez que LampControl est autorisé dans Réglages Système, Confidentialité et sécurité, Réseau local.' },
         { label: 'Un raccourci ne fait rien', value: 'Les ambiances agissent sur les lampes couleur en ligne. Vérifiez aussi que le raccourci est activé dans Réglages, Raccourcis.' },
       ],
@@ -419,9 +419,10 @@ export const fr: Content = {
     title: 'Nouveautés de LampControl : le journal des versions',
     description: 'Toutes les versions de LampControl pour macOS : nouvelles marques, raccourcis globaux, éclairage adaptatif, automations et corrections.',
     h1: 'Nouveautés',
-    answer: 'La dernière version publiée de LampControl est la 2.0.0, sortie le 26 décembre 2026. Voici l’essentiel de chaque version.',
+    answer: 'La dernière version publiée de LampControl est la 2.0.1, sortie le 26 décembre 2026. Voici l’essentiel de chaque version.',
     full: 'Journal complet sur GitHub',
     releases: [
+      { version: '2.0.1', date: '2026-12-26', items: ['Mise à jour de sécurité du moteur de mises à jour automatiques, Sparkle 2.11.1.'] },
       { version: '2.0.0', date: '2026-12-26', items: ['Home Assistant : lumières, prises, climat, volets, aspirateurs, ventilateurs, scènes et scripts, avec leur état en direct.', 'Shelly, Gen1 et suivantes, et Elgato Key Light sur le réseau local.', 'Les automations Premium commandent aussi ces appareils.', 'L’offre gratuite garde ses deux lampes et ajoute trois entités Home Assistant.', 'Nanoleaf et WiZ se synchronisent même s’ils sont les seules marques configurées.', 'Les automations créées après le lancement partent sans relancer l’app, et une marque en panne ne masque plus les autres.'] },
       { version: '1.4.0', date: '2026-12-26', items: ['Premium est vendu par Polar : un paiement de 5,99 €, une licence à vie, trois Mac.', 'L’Early Access est terminé. Les installations de la bêta repassent à l’offre gratuite.', 'Le bouton d’achat n’essaie plus d’activer une clé vide.'] },
       { version: '1.3.3', date: '2026-05-14', items: ['Les mises à jour automatiques fonctionnent à nouveau. Elles étaient en panne depuis la 1.3.0.', 'Les réglages de vérification et d’installation automatiques sont conservés d’un lancement à l’autre.', 'L’app cherche une mise à jour au lancement.'] },

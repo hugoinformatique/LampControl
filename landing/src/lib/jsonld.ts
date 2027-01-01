@@ -1,10 +1,11 @@
 import type { Content } from '../content/index.ts';
-import type { QA } from '../content/types.ts';
+import type { Meta, QA } from '../content/types.ts';
 import { CHECKOUT, DOWNLOAD, PRICE, REPO, SITE, SUPPORT, VERSION } from './site.ts';
 import { ROUTES, abs, type Lang, type PageKey } from './routes.ts';
 
 const ORG = `${SITE}/#organization`;
 const APP = `${SITE}/#app`;
+const WEBSITE = `${SITE}/#website`;
 
 export const organization = (t: Content) => ({
   '@type': 'Organization',
@@ -13,7 +14,29 @@ export const organization = (t: Content) => ({
   url: `${SITE}/`,
   logo: `${SITE}/icon-512.png`,
   email: SUPPORT,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SUPPORT, url: abs(ROUTES.support.en) },
   sameAs: ['https://github.com/hugoinformatique'],
+});
+
+export const webSite = (t: Content) => ({
+  '@type': 'WebSite',
+  '@id': WEBSITE,
+  name: 'LampControl',
+  url: `${SITE}/`,
+  description: t.home.description,
+  inLanguage: ['fr', 'en', 'es'],
+  publisher: { '@id': ORG },
+});
+
+export const webPage = (lang: Lang, key: PageKey, meta: Meta) => ({
+  '@type': key === 'support' ? 'ContactPage' : 'WebPage',
+  '@id': `${abs(ROUTES[key][lang])}#webpage`,
+  url: abs(ROUTES[key][lang]),
+  name: meta.title,
+  description: meta.description,
+  inLanguage: lang,
+  isPartOf: { '@id': WEBSITE },
+  publisher: { '@id': ORG },
 });
 
 /** Pas d'aggregateRating ni d'avis : aucune donnée de ce type n'existe. */

@@ -122,6 +122,7 @@ test('sitemap : les 45 pages, rien d’autre', () => {
   const locs = [...read('sitemap-0.xml').matchAll(/<loc>([^<]+)</g)].map((m) => m[1]);
   assert.deepEqual(locs.sort(), pages.map((p) => SITE + p.path).sort());
   assert.match(read('robots.txt'), /Sitemap: https:\/\/lampcontrol\.app\/sitemap-index\.xml/);
+  assert.match(read('robots.txt'), /^User-agent: \*\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: \/$/m);
 });
 
 test('llms.txt : liens valides ; llms-full.txt : toutes les pages', () => {
@@ -170,3 +171,71 @@ test('aucune ressource chargée depuis un autre domaine', () => each((p) => {
     .concat(tags(p.html, 'link').filter((l) => !['canonical', 'alternate'].includes(l.rel)).map((l) => l.href)).filter(Boolean);
   for (const src of loaded) assert.doesNotMatch(src, /^(https?:)?\/\//, `${p.path} charge ${src}`);
 }));
+
+test('Markdown : un index.md fidèle et annoncé pour chaque page', () => each((p) => {
+  const md = read(`${p.path.slice(1)}index.md`);
+  const flat = (s) => s.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
+  const h1 = flat(decode(p.html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, '')));
+  assert.ok(flat(md).includes(`# ${h1}`), `${p.path} : titre absent du Markdown`);
+  assert.doesNotMatch(md.replace(/```[\s\S]*?```/g, ''), /<\/?[a-z][^>]*>|\]\((?!https:|mailto:)|\)\[/, `${p.path} : balise, lien relatif ou liens collés`);
+  for (const q of node(p, 'FAQPage')?.mainEntity ?? []) assert.ok(flat(md).includes(flat(q.name)), `${p.path} : ${q.name}`);
+  assert.ok(tags(p.html, 'link').some((l) => l.type === 'text/markdown' && l.href === `${SITE}${p.path}index.md`), p.path);
+}));
+
+test('JSON-LD : site, page et contact décrits partout', () => each((p) => {
+  const site = node(p, 'WebSite');
+  const page = node(p, 'WebPage') ?? node(p, 'ContactPage');
+  assert.equal(page?.url, SITE + p.path);
+  assert.equal(page.isPartOf['@id'], site['@id']);
+  const org = node(p, 'Organization');
+  assert.equal(org.contactPoint.email, org.email);
+  assert.ok(byPath.has(org.contactPoint.url.replace(SITE, '')));
+}));
+
+test('facts.json : même version et mêmes prix que les pages, guides existants', () => {
+  const facts = JSON.parse(read('facts.json'));
+  const app = node(byPath.get('/'), 'SoftwareApplication');
+  assert.equal(facts.version, app.softwareVersion);
+  assert.deepEqual(facts.plans.map((x) => x.price), app.offers.map((o) => Number(o.price)));
+  assert.equal(facts.download, DOWNLOAD);
+  assert.equal(facts.plans[1].buy, CHECKOUT);
+  assert.equal(facts.brands.length, 9);
+  for (const { guide } of [...facts.brands, facts.otherBrands]) {
+    const url = new URL(guide);
+    const target = byPath.get(url.pathname);
+    assert.ok(target && (!url.hash || target.ids.has(url.hash.slice(1))), guide);
+  }
+});
+
+test('WebMCP : outils enregistrés sous les deux noms de l’API, réponses exactes', async () => {
+  const load = async (owner, run) => {
+    const tools = new Map();
+    const modelContext = { registerTool: async (tool) => { tools.set(tool.name, tool); } };
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    globalThis.document = owner === 'document' ? { modelContext } : {};
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: owner === 'navigator' ? { modelContext } : {} });
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = async (path) => new Response(read(path.slice(1)));
+    try {
+      await import(`../src/lib/webmcp.client.ts?${owner}`);
+      await run(tools);
+    } finally {
+      globalThis.fetch = realFetch;
+      delete globalThis.document;
+      if (before) Object.defineProperty(globalThis, 'navigator', before); else delete globalThis.navigator;
+    }
+  };
+  for (const owner of ['document', 'navigator']) await load(owner, async (tools) => {
+    assert.deepEqual([...tools.keys()], ['get_pricing_and_download', 'check_brand_support'], owner);
+    for (const tool of tools.values()) assert.ok(tool.description && tool.inputSchema.type === 'object' && tool.annotations.readOnlyHint);
+    const offer = await tools.get('get_pricing_and_download').execute({});
+    assert.deepEqual(offer.plans.map((x) => x.price), [0, 5.99]);
+    const check = (brand) => tools.get('check_brand_support').execute({ brand });
+    assert.deepEqual((await check('hue')).brands.map((b) => [b.name, b.internetNeeded]), [['Philips Hue', false]]);
+    assert.deepEqual((await check('Govee lights')).brands.map((b) => [b.name, b.internetNeeded]), [['Govee', true]]);
+    assert.equal((await check('Smart Life')).brands[0].name, 'Tuya / Smart Life');
+    assert.equal((await check('IKEA')).direct, false);
+    await assert.rejects(check(''));
+  });
+  await load('aucun', async (tools) => assert.equal(tools.size, 0));
+});

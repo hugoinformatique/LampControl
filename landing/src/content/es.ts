@@ -61,7 +61,7 @@ export const es: Content = {
     day: {
       h2: 'La luz sigue la hora',
       text: 'Con Premium, la iluminación adaptativa ajusta el brillo y la temperatura del blanco según la hora, con una actualización cada 15 minutos. Actúa sobre las luces que pueden variar su blanco.',
-      slider: 'Hora del día', brightness: 'de brillo', now: 'Son las', at: 'A las', points: 'Los seis puntos de control por defecto', limit: 'En la versión 2.0.0, la iluminación adaptativa sigue funcionando mal en Hue, LIFX y Tuya: la luz queda demasiado débil o su blanco no corresponde a la hora.',
+      slider: 'Hora del día', brightness: 'de brillo', now: 'Son las', at: 'A las', points: 'Los seis puntos de control por defecto', limit: 'En la versión 2.0.1, la iluminación adaptativa sigue funcionando mal en Hue, LIFX y Tuya: la luz queda demasiado débil o su blanco no corresponde a la hora.',
     },
     offer: { h2: 'Gratis con dos luces, 5,99 € para todas', text: 'Premium es una licencia de por vida, no una suscripción. Se activa en tres Mac.', compare: 'Comparar los dos planes' },
     trust: {
@@ -391,7 +391,7 @@ export const es: Content = {
         { label: 'No se ofrecen actualizaciones', value: 'Las versiones 1.3.0 a 1.3.2 no pueden actualizarse solas. Instala una vez la última versión a mano y las siguientes serán automáticas.' },
         { label: 'Una luz no aparece', value: 'Comprueba que responde en la app de su fabricante. El plan gratuito muestra dos luces: las demás quedan ocultas.' },
         { label: 'Una luz local ya no responde', value: 'Puede que haya cambiado su dirección IP. Resérvale una dirección en el router y añádela de nuevo.' },
-        { label: 'Luz adaptativa incorrecta en Hue, LIFX o Tuya', value: 'En la versión 2.0.0, la app sigue enviando a estas tres marcas valores en una unidad equivocada. La luz queda demasiado débil o su blanco no corresponde a la hora. Desactiva la iluminación adaptativa si lo notas.' },
+        { label: 'Luz adaptativa incorrecta en Hue, LIFX o Tuya', value: 'En la versión 2.0.1, la app sigue enviando a estas tres marcas valores en una unidad equivocada. La luz queda demasiado débil o su blanco no corresponde a la hora. Desactiva la iluminación adaptativa si lo notas.' },
         { label: 'Ningún dispositivo local responde', value: 'Desde macOS 15, comprueba que LampControl está autorizado en Ajustes del Sistema, Privacidad y seguridad, Red local.' },
         { label: 'Un atajo no hace nada', value: 'Los ambientes actúan sobre las luces de color en línea. Comprueba también que el atajo está activado en Ajustes, Atajos.' },
       ],
@@ -416,9 +416,10 @@ export const es: Content = {
     title: 'Novedades de LampControl: historial de versiones',
     description: 'Todas las versiones de LampControl para macOS: nuevas marcas, atajos globales, iluminación adaptativa, automatizaciones y correcciones.',
     h1: 'Novedades',
-    answer: 'La última versión publicada de LampControl es la 2.0.0, del 26 de diciembre de 2026. Esto es lo esencial de cada versión.',
+    answer: 'La última versión publicada de LampControl es la 2.0.1, del 26 de diciembre de 2026. Esto es lo esencial de cada versión.',
     full: 'Historial completo en GitHub',
     releases: [
+      { version: '2.0.1', date: '2026-12-26', items: ['Actualización de seguridad del motor de actualizaciones automáticas, Sparkle 2.11.1.'] },
       { version: '2.0.0', date: '2026-12-26', items: ['Home Assistant: luces, enchufes, clima, persianas, aspiradores, ventiladores, escenas y scripts, con su estado en directo.', 'Shelly, Gen1 y posteriores, y Elgato Key Light en la red local.', 'Las automatizaciones Premium también controlan estos dispositivos.', 'El plan gratuito conserva sus dos luces y añade tres entidades de Home Assistant.', 'Nanoleaf y WiZ se sincronizan aunque sean las únicas marcas configuradas.', 'Las automatizaciones creadas después de abrir la app funcionan sin reiniciarla, y una marca con fallos ya no oculta las demás.'] },
       { version: '1.4.0', date: '2026-12-26', items: ['Polar vende Premium: un pago de 5,99 €, una licencia de por vida, tres Mac.', 'El Early Access ha terminado. Las instalaciones de la beta vuelven al plan gratuito.', 'El botón de compra ya no intenta activar una clave vacía.'] },
       { version: '1.3.3', date: '2026-05-14', items: ['Las actualizaciones automáticas vuelven a funcionar. Estaban rotas desde la 1.3.0.', 'Los ajustes de comprobación e instalación automáticas se conservan entre inicios.', 'La app busca una actualización al iniciarse.'] },

@@ -13,12 +13,17 @@ ErrorDocument 404 /404.html
   # Ancien site : sitemap et image de partage ont changé d'adresse.
   RewriteRule ^sitemap\.xml$ /sitemap-index.xml [L,R=301]
   RewriteRule ^og-image\.svg$ /og-fr.png [L,R=301]
+  # Un agent qui demande du Markdown reçoit l'index.md écrit à côté de chaque page.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} ^/([a-z0-9-]+/)*$
+  RewriteRule ^ %{REQUEST_URI}index.md [L]
 </IfModule>
 
 <IfModule mod_mime.c>
   AddType font/woff2 .woff2
   AddType image/webp .webp
-  AddCharset utf-8 .txt .xml
+  AddType text/markdown .md
+  AddCharset utf-8 .txt .xml .md
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -32,11 +37,22 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(png|svg|ico)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
-  <FilesMatch "\.(html|txt|xml)$">
+  <FilesMatch "\.(html|txt|xml|md|json)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  # La même adresse a deux formats : les caches doivent les distinguer selon Accept.
+  <FilesMatch "^index\.(html|md)$">
+    Header append Vary "Accept"
+  </FilesMatch>
+  # Adresses relatives : index.md désigne la version Markdown de la page demandée.
+  <FilesMatch "^index\.html$">
+    Header set Link "<index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </FilesMatch>
+  <FilesMatch "^index\.md$">
+    Header set Link "<./>; rel=\"canonical\""
   </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/markdown text/xml application/xml application/javascript application/json image/svg+xml
 </IfModule>

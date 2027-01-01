@@ -4,12 +4,14 @@ import { CONTENT } from '../content/index.ts';
 import type { Meta } from '../content/types.ts';
 import { BRANDS, LANGS, ROUTES, abs, alternatesFor, type Lang, type PageKey } from '../lib/routes.ts';
 import { BRAND_NAME } from '../lib/light.ts';
+import { webPage, webSite } from '../lib/jsonld.ts';
 import { REPO, SITE, SUPPORT } from '../lib/site.ts';
 import Bulb from '../components/Bulb.astro';
 
 interface Props { lang: Lang; page?: PageKey; meta: Meta; graph?: object[] }
 const { lang, page, meta, graph = [] } = Astro.props;
 const t = CONTENT[lang];
+const nodes = page ? [webSite(t), webPage(lang, page, meta), ...graph] : graph;
 const url = page && abs(ROUTES[page][lang]);
 const og = `${SITE}/og-${lang}.png`;
 const links = [
@@ -28,6 +30,7 @@ const langHref = (l: Lang) => ROUTES[page ?? 'home'][l];
     {!page && <meta name="robots" content="noindex" />}
     {url && <link rel="canonical" href={url} />}
     {page && alternatesFor(page).map((a) => <link rel="alternate" hreflang={a.lang} href={a.url} />)}
+    {url && <link rel="alternate" type="text/markdown" href={`${url}index.md`} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -48,7 +51,7 @@ const langHref = (l: Lang) => ROUTES[page ?? 'home'][l];
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.home.h1} />
     <meta name="twitter:card" content="summary_large_image" />
-    {graph.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />}
+    {nodes.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replace(/</g, '\\u003c')} />}
     <script is:inline>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
   </head>
   <body>
@@ -89,6 +92,7 @@ const langHref = (l: Lang) => ROUTES[page ?? 'home'][l];
       <p class="legal">{t.footer.publisher}. {t.footer.trademarks}</p>
     </footer>
     <script>
+      import '../lib/webmcp.client.ts';
       const root = document.documentElement;
       const button = document.querySelector<HTMLButtonElement>('.theme')!;
       const isDark = () => (root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';

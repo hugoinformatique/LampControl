@@ -27,12 +27,27 @@ Node 22.12 ou plus récent.
 - **Couleurs, typographie, faisceaux** : `src/styles/global.css`. Principes dans [DESIGN-BRIEF.md](DESIGN-BRIEF.md).
 - **Données structurées** : `src/lib/jsonld.ts`.
 - **En-têtes, redirections, cache** : `public/.htaccess`.
+- **Lecture par les agents IA** : voir ci-dessous.
+
+## Lecture par les agents IA
+
+| Adresse | Contenu | Source |
+|---|---|---|
+| `index.md` à côté de chaque page | la page en Markdown, tirée du HTML au build | `src/lib/markdown.ts` |
+| `/llms.txt`, `/llms-full.txt` | résumé et version complète | `src/pages/` |
+| `/facts.json` | version, offres, marques | `src/pages/facts.json.ts` |
+| outils WebMCP | `get_pricing_and_download` et `check_brand_support`, en lecture seule | `src/lib/webmcp.client.ts` |
+
+- `.htaccess` sert `index.md` à l'adresse de la page quand la requête demande `Accept: text/markdown`, et annonce cette version dans l'en-tête `Link`. `npm run dev` et `npm run preview` ne lisent pas ce fichier.
+- WebMCP est en essai dans Chrome (`document.modelContext`). Sans cette API, le script ne fait rien. Chez les visiteurs, elle demande un jeton d'origin trial, absent du site à ce jour.
+- `Content-Signal` dans `public/robots.txt` autorise la recherche, les réponses des IA et l'entraînement des modèles (choix de Hugo, janvier 2027).
+- Pas de carte de serveur MCP (`/.well-known/mcp/server-card.json`) : LampControl n'a pas de serveur MCP.
 
 ## À chaque version de l'app
 
 1. Mettre `VERSION` à jour dans `src/lib/site.ts`. `npm test` échoue tant qu'elle diffère de `Info.plist`.
 2. Ajouter l'entrée en tête du changelog dans les trois fichiers de `src/content/`.
-3. Relire les lignes qui citent une version, par exemple « Dans la version 2.0.0 » (accueil, tarif, support) : `grep -rn "2\.0\.0" src/content`.
+3. Relire les lignes qui citent une version, par exemple « Dans la version 2.0.1 » (accueil, tarif, support) : `grep -rn "2\.0\.1" src/content`.
 
 ## Mise en ligne
 

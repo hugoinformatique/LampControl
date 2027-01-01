@@ -6,6 +6,17 @@ All notable changes to LampControl are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Landing page, for AI agents: a Markdown version of every page (`index.md`, or
+  `Accept: text/markdown`), `Link` headers, `facts.json`, two read-only WebMCP tools
+  (pricing and download, brand support), a `Content-Signal` line in `robots.txt`, and
+  `WebSite`, `WebPage` and `ContactPoint` structured data.
+
+### Fixed
+
+- The landing page now states version 2.0.1.
+
 ## [2.0.1] - 2026-12-26
 
 ### Security
