@@ -45,11 +45,19 @@ ErrorDocument 404 /404.html
     Header append Vary "Accept"
   </FilesMatch>
   # Adresses relatives : index.md désigne la version Markdown de la page demandée.
+  # Guillemets simples autour des valeurs : LiteSpeed enverrait les \" tels quels.
   <FilesMatch "^index\.html$">
-    Header set Link "<index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header set Link '<index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
   </FilesMatch>
   <FilesMatch "^index\.md$">
-    Header set Link "<./>; rel=\"canonical\""
+    Header set Link '<./>; rel="canonical"'
+  </FilesMatch>
+  # LiteSpeed ignore AddCharset : sans ceci, les accents de ces fichiers sont mal lus.
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </FilesMatch>
+  <FilesMatch "\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
   </FilesMatch>
 </IfModule>
 

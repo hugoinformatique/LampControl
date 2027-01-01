@@ -122,6 +122,7 @@ test('sitemap : les 45 pages, rien d’autre', () => {
   const locs = [...read('sitemap-0.xml').matchAll(/<loc>([^<]+)</g)].map((m) => m[1]);
   assert.deepEqual(locs.sort(), pages.map((p) => SITE + p.path).sort());
   assert.match(read('robots.txt'), /Sitemap: https:\/\/lampcontrol\.app\/sitemap-index\.xml/);
+  for (const f of ['sitemap-index.xml', 'sitemap-0.xml']) assert.match(read(f), /<lastmod>20\d\d-\d\d-\d\dT/, `${f} sans date`);
   assert.match(read('robots.txt'), /^User-agent: \*\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: \/$/m);
 });
 
@@ -181,6 +182,10 @@ test('Markdown : un index.md fidèle et annoncé pour chaque page', () => each((
   for (const q of node(p, 'FAQPage')?.mainEntity ?? []) assert.ok(flat(md).includes(flat(q.name)), `${p.path} : ${q.name}`);
   assert.ok(tags(p.html, 'link').some((l) => l.type === 'text/markdown' && l.href === `${SITE}${p.path}index.md`), p.path);
 }));
+
+test('.htaccess : aucun guillemet échappé, LiteSpeed les envoie tels quels', () => {
+  assert.doesNotMatch(read('.htaccess').replace(/^\s*#.*$/gm, ''), /\\"/);
+});
 
 test('JSON-LD : site, page et contact décrits partout', () => each((p) => {
   const site = node(p, 'WebSite');

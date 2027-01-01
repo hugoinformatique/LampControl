@@ -110,7 +110,8 @@ Le domaine pointe déjà vers 82.25.113.188 et le certificat couvre `lampcontrol
 
 ## Limites
 
-- Non testé : Safari et Firefox, vrais téléphones, VoiceOver, `.htaccess` sur un vrai serveur LiteSpeed.
+- Non testé : Safari et Firefox, vrais téléphones, VoiceOver.
+- LiteSpeed (vérifié en ligne le 1er janvier 2027) n'interprète pas les `\"` dans `Header set` et ignore `AddCharset`. Après un changement du `.htaccess`, relire les en-têtes en ligne : Apache ne montre pas ces écarts.
 - Les modes de concentration macOS n'apparaissent pas sur le site : le code de l'app ne les détecte pas encore.
 - `npm audit` signale 5 alertes dans les dépendances d'Astro. Elles ne concernent que la construction, rien n'est envoyé aux visiteurs. Le correctif proposé ferait revenir à Astro 5 : non appliqué.
 - Hors périmètre mais à reprendre : les README et les guides de l'app disent encore que la 2.0 n'est pas publiée, et le CHANGELOG la note « Unreleased ».
